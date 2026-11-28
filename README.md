@@ -9,7 +9,7 @@
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-0b3b8c?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-1d6fd6?logo=typescript&logoColor=white)
 ![Cost](https://img.shields.io/badge/running%20cost-%240-f5b700)
-![No AI](https://img.shields.io/badge/AI-none-0b3b8c)
+
 
 ![Rewind home page](docs/images/home.jpg)
 
