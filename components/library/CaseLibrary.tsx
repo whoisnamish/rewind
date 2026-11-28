@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { CaseVisual } from '@/components/visual/CaseVisual';
 import { useEffect, useMemo, useState } from 'react';
 import type { CaseSummary } from '@/lib/content/cases';
 import { load, type StoreData } from '@/lib/storage/store';
@@ -36,12 +37,13 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
           {shown.length} of {items.length} cases
         </p>
       </div>
-      <ul className="mt-6 grid gap-4 md:grid-cols-2">
+      <ul className="mt-6 grid gap-5 xl:grid-cols-2">
         {shown.map((c, i) => {
           const s = status(c.id);
           return (
             <li key={c.id} className="rise" style={{ ['--i' as string]: i }}>
-              <Link href={`/cases/${c.id}`} className="card card-hover group flex h-full flex-col p-6">
+              <Link href={`/cases/${c.id}`} className="card card-hover group grid h-full gap-6 p-6 lg:grid-cols-[1fr_minmax(0,0.9fr)]">
+                <div className="flex flex-col">
                 <div className="flex items-center justify-between gap-3">
                   <p className="t-eyebrow text-accent">{c.category === 'advisors-dilemma' ? "Bonus · Advisor's Dilemma" : c.meta.industry}</p>
                   {s && (
@@ -54,12 +56,14 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
                 <h2 className="t-title-2 mt-3">{c.meta.title}</h2>
                 <p className="t-subhead mt-1 font-semibold text-label-2">{c.meta.company}</p>
                 <p className="t-callout mt-3 flex-1 text-label-2">{c.meta.hook}</p>
-                <dl className="t-footnote mt-5 grid grid-cols-4 gap-2 border-t border-separator pt-4 text-label-2">
+                <dl className="t-footnote mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 border-t border-separator pt-4 text-label-2">
                   <div><dt className="sr-only">Era</dt><dd>{c.meta.era}</dd></div>
                   <div><dt className="sr-only">Region</dt><dd>{c.meta.region}</dd></div>
                   <div><dt className="sr-only">Difficulty</dt><dd className="capitalize">{c.meta.difficulty}</dd></div>
                   <div><dt className="sr-only">Time</dt><dd>~{c.meta.estimatedMinutes} min</dd></div>
                 </dl>
+                </div>
+                <CaseVisual t={c.teaser} size="md" />
               </Link>
             </li>
           );

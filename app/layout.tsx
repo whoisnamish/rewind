@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { Backdrop } from '@/components/site/Backdrop';
 import { SITE } from '@/lib/site';
+import { cases } from '@/lib/content/cases';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -22,11 +23,19 @@ export const viewport: Viewport = {
   ],
 };
 
+// Real figures for the drifting background, taken only from each case's first checkpoint so nothing is spoiled.
+const shortMonth = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const FIGURES = [
+  ...new Set(
+    cases.flatMap((c) => c.checkpoints[0].evidence.flatMap((e) => (e.stat ? [e.stat.value] : [])).concat(shortMonth(c.checkpoints[0].date))),
+  ),
+];
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col text-label">
-        <Backdrop />
+        <Backdrop figures={FIGURES} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

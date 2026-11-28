@@ -1,34 +1,30 @@
 import Link from 'next/link';
-import { cases } from '@/lib/content/cases';
-import { formatDate } from '@/lib/player/visibility';
+import { cases, teaserOf } from '@/lib/content/cases';
+import { CaseVisual } from '@/components/visual/CaseVisual';
+import { Marquee, type MarqueeItem } from '@/components/visual/Marquee';
 
 export default function Home() {
   const featured = cases[0];
-  const firstCp = featured.checkpoints[0];
-  const sample = firstCp.evidence.find((e) => e.stat) ?? firstCp.evidence[0];
-  // Real figures for the floating hero decoration, taken only from each case's first checkpoint so nothing is spoiled.
-  const figures = cases
-    .flatMap((c) => c.checkpoints[0].evidence.flatMap((e) => (e.stat ? [e.stat.value] : [])).concat(formatDate(c.checkpoints[0].date, 'month')))
-    .slice(0, FLOAT_SPOTS.length);
   return (
     <>
-      <section className="relative isolate flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center sm:px-6">
+      <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center sm:px-6">
         <div className="hero-beam -z-10" aria-hidden="true" />
-        <HeroDecor figures={figures} />
+        <div className="hero-beam hero-beam-2 -z-10" aria-hidden="true" />
+        <HeroSparks />
 
-        <p className="rise t-footnote inline-flex items-center gap-2 rounded-full border border-separator bg-surface/60 py-1 pr-1 pl-3 text-label-2 backdrop-blur" style={{ ['--i' as string]: 0 }}>
+        <p className="rise t-subhead inline-flex items-center gap-2 rounded-full border border-separator bg-surface/60 py-1 pr-1 pl-3 text-label-2 backdrop-blur" style={{ ['--i' as string]: 0 }}>
           Their history, your
           <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 font-semibold text-label">
             <RewindIcon className="h-3 w-3 text-accent" /> call
           </span>
         </p>
-        <h1 className="rise t-display hero-glow mt-6 max-w-5xl text-[clamp(2.6rem,7vw,5.5rem)]" style={{ ['--i' as string]: 1 }}>
+        <h1 className="rise t-display mt-6 max-w-6xl text-[clamp(3rem,8.5vw,7rem)]" style={{ ['--i' as string]: 1 }}>
           Make the call they made.
           <br />
           <span className="hero-gradient">Then rewind the tape.</span>
         </h1>
 
-        <ul className="rise t-footnote mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-label-2" style={{ ['--i' as string]: 2 }}>
+        <ul className="rise t-subhead mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-label-2" style={{ ['--i' as string]: 2 }}>
           {FEATURES.map(([label, icon]) => (
             <li key={label} className="inline-flex items-center gap-1.5">
               <FeatureIcon kind={icon} />
@@ -83,48 +79,44 @@ export default function Home() {
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-hi" aria-hidden="true" />
           Featured case
         </h2>
-        <Link href={`/cases/${featured.id}`} className="group card card-hover rise-on-scroll mt-3 grid gap-8 p-6 sm:p-8 md:grid-cols-[1.3fr_1fr]">
+        <Link href={`/cases/${featured.id}`} className="group card card-hover rise-on-scroll mt-3 grid items-stretch gap-8 p-6 sm:p-8 md:grid-cols-[1fr_1fr]">
           <div>
             <p className="t-eyebrow text-accent">{featured.meta.industry} · {featured.meta.era}</p>
             <p className="t-title-1 mt-2">{featured.meta.title}</p>
             <p className="t-subhead mt-1 font-semibold text-label-2">{featured.meta.company}</p>
             <p className="t-callout mt-4 max-w-xl text-label-2">{featured.meta.hook}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {[featured.meta.region, featured.meta.difficulty, `~${featured.meta.estimatedMinutes} min`].map((t) => (
+                <li key={t} className="t-footnote rounded-full bg-surface-2 px-3 py-1 font-semibold text-label-2 capitalize">{t}</li>
+              ))}
+            </ul>
             <span className="t-headline mt-6 inline-block text-accent transition-transform group-hover:translate-x-1">Open the case →</span>
           </div>
-          <div className="relative overflow-hidden rounded-2xl bg-surface-2 p-5" aria-hidden="true">
-            <div className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(closest-side,var(--glow-a),transparent)]" />
-            <p className="t-caption tabular text-label-2">{formatDate(sample.date, 'short')}</p>
-            <p className="t-headline mt-1">{sample.headline}</p>
-            {sample.stat && (
-              <p className="mt-3 flex items-baseline gap-2">
-                <span className="tabular text-[2rem] leading-none font-semibold tracking-[-0.02em]">{sample.stat.value}</span>
-                <span className="t-footnote text-label-2">{sample.stat.label}</span>
-              </p>
-            )}
-          </div>
+          <CaseVisual t={teaserOf(featured)} />
         </Link>
       </section>
 
       {/* Why different */}
-      <section aria-labelledby="why-h" className="mx-auto max-w-[88rem] px-4 py-12 pb-20 sm:px-6">
+      <section aria-labelledby="why-h" className="mx-auto max-w-[88rem] px-4 py-12 pb-24 sm:px-6">
         <h2 id="why-h" className="t-title-2">Why it is different</h2>
-        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ['Real dates', 'Nothing from the future leaks in.'],
-            ['Incentives', 'Who gains, who loses, and why.'],
-            ['Process over luck', 'Quality and outcome scored apart.'],
-            ['Calibration', 'See if you run overconfident.'],
-          ].map(([t, d]) => (
-            <div key={t} className="card rise-on-scroll p-5">
-              <dt className="t-headline">{t}</dt>
-              <dd className="t-subhead mt-1 text-label-2">{d}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-6">
+          <Marquee label="What makes Rewind different" items={WHY} />
+        </div>
       </section>
     </>
   );
 }
+
+const WHY: MarqueeItem[] = [
+  { title: 'Real dates', body: 'Nothing from the future leaks in.', icon: 'clock' },
+  { title: 'Incentives', body: 'Who gains, who loses, and why.', icon: 'people' },
+  { title: 'Process over luck', body: 'Quality and outcome scored apart.', icon: 'scale' },
+  { title: 'Calibration', body: 'See if you run overconfident.', icon: 'gauge' },
+  { title: 'Red herrings', body: 'True facts that pull you the wrong way.', icon: 'alert' },
+  { title: 'Primary sources', body: 'Filings and reports, linked on every card.', icon: 'doc' },
+  { title: 'Plain rules', body: 'No AI grading. Every score is explained.', icon: 'rules' },
+  { title: 'Free', body: 'No sign-up, nothing to install.', icon: 'gift' },
+];
 
 function StepVisual({ kind }: { kind: string }) {
   if (kind === 'timeline')
@@ -165,45 +157,16 @@ const FEATURES = [
   ['Scored on reasoning', 'target'],
 ] as const;
 
-/** Where the drifting figures sit: left %, top %, tilt, and whether to draw a box. Edges only, so text stays clear. */
-const FLOAT_SPOTS: { x: number; y: number; r: number; box?: boolean; wide?: boolean }[] = [
-  { x: 9, y: 26, r: -6 },
-  { x: 84, y: 20, r: 8, box: true },
-  { x: 10, y: 62, r: 4, box: true },
-  { x: 87, y: 56, r: -5 },
-  { x: 14, y: 84, r: 7 },
-  { x: 79, y: 82, r: -8, box: true },
-  { x: 22, y: 44, r: -3, wide: true },
-  { x: 72, y: 40, r: 5, wide: true },
-];
-
 const SPARKS = [
   [32, 18], [41, 30], [58, 14], [66, 27], [48, 9], [36, 66], [62, 70], [53, 78], [27, 52], [71, 58], [45, 88], [57, 40],
 ];
 
-function HeroDecor({ figures }: { figures: string[] }) {
+function HeroSparks() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       {SPARKS.map(([x, y], i) => (
-        <span key={i} className="hero-spark absolute h-[3px] w-[3px] rounded-full bg-label/70 shadow-[0_0_8px_var(--hero-glow)]" style={{ left: `${x}%`, top: `${y}%`, ['--d' as string]: i * 0.7 }} />
+        <span key={i} className="hero-spark absolute h-[3px] w-[3px] rounded-full bg-label/60" style={{ left: `${x}%`, top: `${y}%`, ['--d' as string]: i * 0.7 }} />
       ))}
-      {figures.map((f, i) => {
-        const p = FLOAT_SPOTS[i];
-        return (
-          <span
-            key={i}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 ${p.wide ? 'hidden xl:block' : 'hidden md:block'}`}
-            style={{ left: `${p.x}%`, top: `${p.y}%` }}
-          >
-            <span
-              className={`hero-float tabular block font-mono text-[clamp(1.25rem,2.2vw,2rem)] font-semibold whitespace-nowrap text-label-3/45 ${p.box ? 'rounded-lg border-2 border-label-3/30 px-2.5 py-1' : ''}`}
-              style={{ rotate: `${p.r}deg`, ['--d' as string]: i * 1.7, ['--r2' as string]: `${p.r > 0 ? -2 : 2}deg` }}
-            >
-              {f}
-            </span>
-          </span>
-        );
-      })}
     </div>
   );
 }

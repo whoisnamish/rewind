@@ -7,6 +7,9 @@ import { evidenceUpTo, formatDate, stakeholdersAt } from '@/lib/player/visibilit
 import { clearProgress, getProgress, saveProgress, storageAvailable, type CaseProgress, type SpoilerAnswer } from '@/lib/storage/store';
 import type { DecisionAnswer } from '@/lib/scoring/types';
 import { TimelineScrubber } from './TimelineScrubber';
+import { IconTile } from '@/components/visual/Icon';
+import { CheckpointLine } from '@/components/visual/CaseVisual';
+import { teaserOf } from '@/lib/content/teaser';
 import { EvidenceCard } from './EvidenceCard';
 import { StakeholderBoard } from './StakeholderBoard';
 import { DecisionFlow, emptyDraft } from './DecisionFlow';
@@ -121,7 +124,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
           Your browser is blocking storage, so progress won&apos;t be saved if you leave this page. Everything else works.
         </p>
       )}
-      <div className="chrome sticky top-14 z-30 -mx-4 border-b border-separator px-4 pt-4 pb-1 sm:-mx-6 sm:px-6">
+      <div className="chrome sticky top-16 z-30 -mx-4 border-b border-separator px-4 pt-4 pb-1 sm:-mx-6 sm:px-6">
         <div className="mb-3 flex items-baseline justify-between gap-3">
           <p className="t-footnote truncate text-label-2">
             <span className="font-semibold text-label">{c.meta.title}</span> · {c.meta.company}
@@ -247,7 +250,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
 function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void }) {
   const [spoiler, setSpoiler] = useState<SpoilerAnswer | null>(null);
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className={`mx-auto px-4 py-12 sm:px-6 sm:py-16 ${spoiler ? 'max-w-[72rem]' : 'max-w-2xl'}`}>
       <p className="t-eyebrow text-accent">
         {c.category === 'advisors-dilemma' ? "Bonus case · Advisor's Dilemma" : 'Case'} · {c.meta.industry}
       </p>
@@ -274,21 +277,55 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
           </div>
         </fieldset>
       ) : (
-        <section aria-labelledby="brief-h" className="mt-10">
+        <section aria-labelledby="brief-h" className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
           <h2 id="brief-h" className="sr-only">Brief</h2>
-          <p className="t-eyebrow tabular text-label-2">{formatDate(c.brief.date)}</p>
-          <p className="t-title-3 mt-3 font-normal leading-relaxed">{c.brief.text}</p>
-          <div className="card mt-8 border-l-4 border-l-accent p-5">
-            <p className="t-eyebrow text-accent">Your objective</p>
-            <p className="t-headline mt-1.5">{c.brief.objective}</p>
-            <p className="t-footnote mt-2 text-label-2">Asked by {c.brief.askedBy}. Misreading the objective is one of the most common ways to fail a case. Keep it in view.</p>
+          <div>
+            <p className="t-eyebrow tabular text-label-2">{formatDate(c.brief.date)}</p>
+            <p className="t-title-3 mt-3 font-normal leading-relaxed">{c.brief.text}</p>
+            <div className="card mt-8 flex gap-4 border-l-4 border-l-accent p-5">
+              <IconTile name="mark" />
+              <div>
+                <p className="t-eyebrow text-accent">Your objective</p>
+                <p className="t-headline mt-1.5">{c.brief.objective}</p>
+                <p className="t-footnote mt-2 text-label-2">Asked by {c.brief.askedBy}. Keep it in view.</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => onStart(spoiler)} className="pressable t-headline mt-10 hidden min-h-12 rounded-full btn-primary px-6 lg:inline-flex lg:items-center">
+              Open the case file <span aria-hidden="true" className="ml-1.5">→</span>
+            </button>
           </div>
-          <ul className="t-subhead mt-8 space-y-2 text-label-2">
-            <li>• You&apos;ll move through {c.checkpoints.length} dated checkpoints and see only what was public at each one.</li>
-            <li>• At {c.decisions.length} decision points you&apos;ll make the call, map who wins and loses, back it with evidence, and lock it. No going back.</li>
-            <li>• Then the tape rewinds and you see what really happened.</li>
-          </ul>
-          <button type="button" onClick={() => onStart(spoiler)} className="pressable t-headline mt-10 min-h-12 w-full rounded-full btn-primary px-6 sm:w-auto">
+
+          {/* What's ahead, as numbers rather than bullet points. */}
+          <aside aria-label="What's ahead" className="card p-5 lg:sticky lg:top-24">
+            <dl className="grid grid-cols-3 gap-3 text-center">
+              {[
+                [c.checkpoints.length, 'dated checkpoints'],
+                [c.decisions.length, 'calls to lock'],
+                [c.meta.estimatedMinutes, 'minutes'],
+              ].map(([n, l]) => (
+                <div key={l} className="rounded-xl bg-surface-2 px-2 py-4">
+                  <dd className="tabular figure-hi text-[2.5rem] leading-none font-bold tracking-[-0.03em]">{n}</dd>
+                  <dt className="t-caption mt-1.5 text-label-2">{l}</dt>
+                </div>
+              ))}
+            </dl>
+            <ol className="mt-5 space-y-3">
+              {([
+                ['clock', 'See only what was public at each date.'],
+                ['people', 'Map who wins and loses, then lock your call.'],
+                ['scale', 'Rewind the tape and see what really happened.'],
+              ] as const).map(([icon, t]) => (
+                <li key={t} className="t-subhead flex items-center gap-3 text-label-2">
+                  <IconTile name={icon} className="h-9 w-9" />
+                  {t}
+                </li>
+              ))}
+            </ol>
+            <div className="mt-5 border-t border-separator pt-4">
+              <CheckpointLine t={teaserOf(c)} />
+            </div>
+          </aside>
+          <button type="button" onClick={() => onStart(spoiler)} className="pressable t-headline min-h-12 w-full rounded-full btn-primary px-6 sm:w-auto lg:hidden">
             Open the case file
           </button>
         </section>

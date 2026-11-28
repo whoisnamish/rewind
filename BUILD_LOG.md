@@ -202,3 +202,17 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Featured case moved back to its own section under "How it works".
 - Methodology: three columns on wide screens (sticky contents list, text at a readable width, and a sticky "At a glance" card with the scoring weights read from the same constants).
 - All new motion stops under prefers-reduced-motion.
+
+## Phase 5e: Motion, type size and header (user feedback)
+- The light beam now swings: two cones rotate in opposite directions (11s and 15s) from the top of the hero.
+- Removed the text glow from the headline; the second line keeps a plain blue gradient.
+- Floating figures moved from the hero into the site-wide background, so they appear on every page and drift on both axes with a slight tilt. Visibility depends on the page: full on home (fading as you scroll past the hero), 55% on the library and record, 30% on text pages, 22% in a case. No figure repeats, and they are hidden on phones.
+- Type scale up one step everywhere (body 17 to 18px, headings larger); hero headline up to 7rem.
+- Header no longer has its own grey bar and border: it is transparent at the top and becomes a dark blur with a soft fading edge once you scroll.
+
+## Phase 5f: Visual context instead of text (user feedback)
+- "Why it is different" is now a looping marquee of eight icon cards moving left to right. It pauses on hover or keyboard focus, and under reduced motion turns into a static wrapped grid with the duplicate copy hidden.
+- Big yellow figures: the featured case, every library card and every evidence-card stat show their number large in the contrast colour, with a checkpoint line underneath (dots for checkpoints, diamonds for decisions). These use only the first checkpoint, through a small `teaserOf` helper that keeps the case files out of the browser bundle.
+- Case brief: bullet text replaced with three big-number tiles (checkpoints, calls to lock, minutes), three icon rows and the checkpoint line, beside the brief on wide screens.
+- Methodology: a no-lookahead diagram, a stacked bar for the 40/30/30 quality weights, Brier and calibration tiles, a 2x2 grid for outcome bias, and icon cards for the research rules.
+- New shared pieces: `components/visual/Icon.tsx`, `CaseVisual.tsx`, `Marquee.tsx`.

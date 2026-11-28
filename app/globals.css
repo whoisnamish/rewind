@@ -29,7 +29,7 @@
   --neutral: #5f5f66;
   --warn: #8a5a00;
   --warn-soft: rgb(176 112 0 / 0.12);
-  --chrome: rgb(251 251 253 / 0.72);
+  --chrome: rgb(251 251 253 / 0.6);
   /* Brand gradient: light blue to deep navy. Each stop passes 3:1 on the background for large text
      (#2384e8 3.7:1, #1d6fd6 4.7:1, #0b3b8c 10.1:1). Yellow is the contrast colour for primary actions. */
   --grad-a: #2384e8;
@@ -39,7 +39,6 @@
   --hi-2: #ffd23f;
   --on-hi: #0a2a66;
   --hi-text: #8a6400;
-  --hero-glow: rgb(35 132 232 / 0.22);
   --beam: rgb(35 132 232 / 0.16);
   --beam-core: rgb(35 132 232 / 0.10);
   --glow-a: rgb(35 132 232 / 0.16);
@@ -72,7 +71,7 @@
     --neutral: #a1a1a8;
     --warn: #ffc56b;
     --warn-soft: rgb(255 197 107 / 0.14);
-    --chrome: rgb(22 22 24 / 0.72);
+    --chrome: rgb(0 0 0 / 0.5);
     /* On black: #a8d4ff 13.5:1, #5aa2ff 8.1:1, #2f74e0 4.7:1. */
     --grad-a: #a8d4ff;
     --grad-b: #5aa2ff;
@@ -81,7 +80,6 @@
     --hi-2: #ffd23f;
     --on-hi: #0a2a66;
     --hi-text: #ffd23f;
-    --hero-glow: rgb(120 180 255 / 0.55);
     --beam: rgb(57 135 229 / 0.30);
     --beam-core: rgb(168 212 255 / 0.16);
     --glow-a: rgb(57 135 229 / 0.22);
@@ -137,23 +135,23 @@ html {
 }
 body {
   font-family: var(--font-sans);
-  font-size: 1.0625rem; /* 17px body, Apple's default reading size */
+  font-size: 1.125rem; /* 18px body: one step up from Apple's 17px for easier reading */
   line-height: 1.5;
   letter-spacing: -0.006em;
   font-optical-sizing: auto;
 }
 
 /* Size-specific tracking: tighter as type grows, never one value for every size. */
-.t-display { font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; }
-.t-title-1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; }
-.t-title-2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.018em; font-weight: 650; }
-.t-title-3 { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.012em; font-weight: 600; }
-.t-headline { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; font-weight: 600; }
-.t-callout { font-size: 1rem; line-height: 1.45; letter-spacing: -0.005em; }
-.t-subhead { font-size: 0.9375rem; line-height: 1.45; letter-spacing: 0; }
-.t-footnote { font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.004em; }
-.t-caption { font-size: 0.75rem; line-height: 1.35; letter-spacing: 0.012em; }
-.t-eyebrow { font-size: 0.75rem; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+.t-display { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; }
+.t-title-1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; }
+.t-title-2 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.018em; font-weight: 650; }
+.t-title-3 { font-size: 1.3125rem; line-height: 1.3; letter-spacing: -0.012em; font-weight: 600; }
+.t-headline { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.01em; font-weight: 600; }
+.t-callout { font-size: 1.0625rem; line-height: 1.45; letter-spacing: -0.005em; }
+.t-subhead { font-size: 1rem; line-height: 1.45; letter-spacing: 0; }
+.t-footnote { font-size: 0.875rem; line-height: 1.4; letter-spacing: 0.004em; }
+.t-caption { font-size: 0.8125rem; line-height: 1.35; letter-spacing: 0.012em; }
+.t-eyebrow { font-size: 0.8125rem; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
 .tabular { font-variant-numeric: tabular-nums; }
 
 /* Visible, consistent focus for keyboard users. */
@@ -171,6 +169,18 @@ body {
 }
 @media (prefers-reduced-transparency: reduce) {
   .chrome { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Site header: no bar of its own at the top; when scrolled, the page shows through a blur that fades out at the bottom edge. */
+.site-header { transition: background-color 300ms ease-out, backdrop-filter 300ms ease-out; }
+.site-header::after {
+  content: ""; position: absolute; inset: auto 0 -24px 0; height: 24px; pointer-events: none;
+  background: linear-gradient(var(--chrome), transparent); opacity: 0; transition: opacity 300ms ease-out;
+}
+.site-header.is-scrolled { background: var(--chrome); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.site-header.is-scrolled::after { opacity: 1; }
+@media (prefers-reduced-transparency: reduce) {
+  .site-header.is-scrolled { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* Press feedback on pointer-down, instantly. */
@@ -262,27 +272,56 @@ input[type="range"].confidence::-moz-range-thumb {
 /* ---------- Hero ---------- */
 /* A soft cone of light from the top, sparks and drifting figures. Decorative only. */
 .hero-beam {
-  position: absolute; top: -6rem; left: 50%; width: min(70rem, 140vw); height: 46rem; translate: -50% 0;
+  position: absolute; top: -4rem; left: 50%; width: min(64rem, 150vw); height: 52rem; translate: -50% 0;
+  transform-origin: 50% 0;
   background:
-    radial-gradient(ellipse 16% 75% at 50% 0%, var(--beam-core), transparent 70%),
-    radial-gradient(ellipse 38% 80% at 50% 0%, var(--beam), transparent 72%);
+    radial-gradient(ellipse 12% 78% at 50% 0%, var(--beam-core), transparent 70%),
+    radial-gradient(ellipse 30% 85% at 50% 0%, var(--beam), transparent 72%);
   pointer-events: none;
-  animation: beam 9s ease-in-out infinite alternate;
+  animation: beam-swing 11s ease-in-out infinite alternate;
 }
-@keyframes beam { from { opacity: 0.75; transform: scaleX(0.94); } to { opacity: 1; transform: scaleX(1.04); } }
-.hero-glow { text-shadow: 0 0 28px var(--hero-glow), 0 0 2px var(--hero-glow); }
+/* A second, fainter beam swings the other way so the light visibly turns. */
+.hero-beam-2 { opacity: 0.6; animation-duration: 15s; animation-direction: alternate-reverse; }
+@keyframes beam-swing { from { rotate: -16deg; } to { rotate: 16deg; } }
 .hero-gradient {
-  background: linear-gradient(90deg, var(--label) 0%, var(--grad-a) 55%, var(--grad-b));
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b) 60%, var(--grad-c));
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 22px var(--hero-glow));
 }
-.hero-float { animation: float 14s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0) * -1s); }
-@keyframes float { to { transform: translate3d(0, -18px, 0) rotate(var(--r2, 0deg)); } }
 .hero-spark { animation: spark 4s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1s); }
 @keyframes spark { 50% { opacity: 0.15; } }
 
+/* Floating figures: fixed behind every page; each page sets how visible they are. */
+.figures { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--fig, 1) * var(--fig-scroll, 1)); transition: opacity 600ms ease-out; }
+.figure {
+  position: absolute; translate: -50% -50%;
+  animation: drift var(--dur, 16s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--d, 0) * -1s);
+}
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50%  { transform: translate3d(var(--dx, 20px), calc(var(--dy, -40px) * 0.5), 0) rotate(calc(var(--r, 0deg) * -0.5)); }
+  100% { transform: translate3d(calc(var(--dx, 20px) * -0.6), var(--dy, -40px), 0) rotate(calc(var(--r, 0deg) + 6deg)); }
+}
+
+/* ---------- Marquee ---------- */
+/* Two identical runs side by side; moving the track by half its width loops seamlessly (left to right). */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-dur, 50s) linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* Big figure in the contrast colour. */
+.figure-hi { color: var(--hi-text); }
+
 /* ---------- Entrance ---------- */
 .rise { animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+/* Kept for the small scroll arrow. */
+.hero-float { animation: bob 2.4s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translate3d(0, 5px, 0); } }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
 /* Sections further down rise as they scroll into view, where the browser supports it. */
 @supports (animation-timeline: view()) {
@@ -296,7 +335,11 @@ input[type="range"].confidence::-moz-range-thumb {
 @keyframes pulse { 50% { transform: scale(1.25); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop-glow, .text-gradient, .pulse-dot, .hero-beam, .hero-float, .hero-spark { animation: none !important; }
+  .backdrop-glow, .text-gradient, .pulse-dot, .hero-beam, .hero-float, .hero-spark, .figure { animation: none !important; }
+  /* No movement: the marquee becomes a wrapped grid and its duplicate run is hidden. */
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; flex-wrap: wrap; gap: 1rem 0; }
+  .marquee-dup { display: none; }
   .rise, .rise-on-scroll { animation: none !important; }
   .draw-line { animation: none !important; stroke-dashoffset: 0; }
   .card-hover:hover { transform: none; }

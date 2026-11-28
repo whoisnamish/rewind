@@ -9,11 +9,19 @@ import { Logo } from './Logo';
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   // Close the phone menu whenever the route changes or Escape is pressed.
   // eslint-disable-next-line react-hooks/set-state-in-effect -- sync menu state to navigation
   useEffect(() => setOpen(false), [pathname]);
+  // Transparent over the top of the page; a soft blur once content scrolls under it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -22,11 +30,11 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="chrome sticky top-0 z-40 border-b border-separator">
-      <nav aria-label="Main" className="mx-auto flex h-14 max-w-[88rem] items-center gap-2 px-4 sm:px-6">
+    <header className={`site-header sticky top-0 z-40 ${scrolled || open ? 'is-scrolled' : ''}`}>
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[88rem] items-center gap-2 px-4 sm:px-6">
         <Link href="/" className="pressable mr-auto flex items-center gap-2 rounded-lg py-1 pr-2 font-semibold tracking-tight" aria-label="Rewind home">
           <Logo />
-          <span className="text-[1.0625rem]">Rewind</span>
+          <span className="text-[1.1875rem]">Rewind</span>
         </Link>
 
         {/* Tablet and up: inline links */}

@@ -15,9 +15,13 @@ export function getCase(id: string): Case | undefined {
   return cases.find((c) => c.id === id);
 }
 
+import { teaserOf, type CaseTeaser } from './teaser';
+export { teaserOf, type CaseTeaser };
+
 export type CaseSummary = Pick<Case, 'id' | 'category' | 'meta'> & {
   checkpoints: number;
   decisions: number;
+  teaser: CaseTeaser;
 };
 
 export function caseSummaries(): CaseSummary[] {
@@ -27,5 +31,6 @@ export function caseSummaries(): CaseSummary[] {
     meta: c.meta,
     checkpoints: c.checkpoints.length,
     decisions: c.decisions.length,
+    teaser: teaserOf(c),
   }));
 }

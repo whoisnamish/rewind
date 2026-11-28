@@ -46,7 +46,7 @@ export function EvidenceCard({
       </h3>
       {e.stat && (
         <p className="mt-3 flex items-baseline gap-2">
-          <span className="tabular text-[1.75rem] font-semibold leading-none tracking-[-0.02em]">{e.stat.value}</span>
+          <span className="tabular figure-hi text-[2.25rem] font-bold leading-none tracking-[-0.03em]">{e.stat.value}</span>
           <span className="t-footnote text-label-2">{e.stat.label}</span>
         </p>
       )}
