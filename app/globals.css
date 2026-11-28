@@ -39,8 +39,9 @@
   --hi-2: #ffd23f;
   --on-hi: #0a2a66;
   --hi-text: #8a6400;
-  --grid-line: rgb(10 30 80 / 0.1);
-  --grid-spot: rgb(10 91 211 / 0.35);
+  --hero-glow: rgb(35 132 232 / 0.22);
+  --beam: rgb(35 132 232 / 0.16);
+  --beam-core: rgb(35 132 232 / 0.10);
   --glow-a: rgb(35 132 232 / 0.16);
   --glow-b: rgb(11 59 140 / 0.14);
   --glow-c: rgb(245 183 0 / 0.12);
@@ -80,8 +81,9 @@
     --hi-2: #ffd23f;
     --on-hi: #0a2a66;
     --hi-text: #ffd23f;
-    --grid-line: rgb(255 255 255 / 0.1);
-    --grid-spot: rgb(90 162 255 / 0.45);
+    --hero-glow: rgb(120 180 255 / 0.55);
+    --beam: rgb(57 135 229 / 0.30);
+    --beam-core: rgb(168 212 255 / 0.16);
     --glow-a: rgb(57 135 229 / 0.22);
     --glow-b: rgb(20 70 170 / 0.24);
     --glow-c: rgb(255 210 63 / 0.10);
@@ -211,30 +213,7 @@ input[type="range"].confidence::-moz-range-thumb {
 /* ---------- Living background ---------- */
 .backdrop {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-  --mx: 50vw; --my: 30vh; --spot: 0;
 }
-.backdrop-grid {
-  position: absolute; inset: -64px;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  /* Fade out towards the bottom so long pages stay calm. */
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 85%);
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 85%);
-  animation: grid-drift 48s linear infinite;
-}
-.backdrop-grid-spot {
-  background-image:
-    linear-gradient(to right, var(--grid-spot) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-spot) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(circle 220px at calc(var(--mx) + 64px) calc(var(--my) + 64px), #000, transparent 70%);
-  mask-image: radial-gradient(circle 220px at calc(var(--mx) + 64px) calc(var(--my) + 64px), #000, transparent 70%);
-  opacity: var(--spot);
-  transition: opacity 400ms ease-out;
-}
-@keyframes grid-drift { to { transform: translate3d(48px, 48px, 0); } }
-
 .backdrop-glow {
   position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
   will-change: transform;
@@ -280,6 +259,28 @@ input[type="range"].confidence::-moz-range-thumb {
   .card-hover:hover::before { opacity: 1; }
 }
 
+/* ---------- Hero ---------- */
+/* A soft cone of light from the top, sparks and drifting figures. Decorative only. */
+.hero-beam {
+  position: absolute; top: -6rem; left: 50%; width: min(70rem, 140vw); height: 46rem; translate: -50% 0;
+  background:
+    radial-gradient(ellipse 16% 75% at 50% 0%, var(--beam-core), transparent 70%),
+    radial-gradient(ellipse 38% 80% at 50% 0%, var(--beam), transparent 72%);
+  pointer-events: none;
+  animation: beam 9s ease-in-out infinite alternate;
+}
+@keyframes beam { from { opacity: 0.75; transform: scaleX(0.94); } to { opacity: 1; transform: scaleX(1.04); } }
+.hero-glow { text-shadow: 0 0 28px var(--hero-glow), 0 0 2px var(--hero-glow); }
+.hero-gradient {
+  background: linear-gradient(90deg, var(--label) 0%, var(--grad-a) 55%, var(--grad-b));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px var(--hero-glow));
+}
+.hero-float { animation: float 14s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0) * -1s); }
+@keyframes float { to { transform: translate3d(0, -18px, 0) rotate(var(--r2, 0deg)); } }
+.hero-spark { animation: spark 4s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1s); }
+@keyframes spark { 50% { opacity: 0.15; } }
+
 /* ---------- Entrance ---------- */
 .rise { animation: rise 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
@@ -295,7 +296,7 @@ input[type="range"].confidence::-moz-range-thumb {
 @keyframes pulse { 50% { transform: scale(1.25); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop-grid, .backdrop-glow, .text-gradient, .pulse-dot { animation: none !important; }
+  .backdrop-glow, .text-gradient, .pulse-dot, .hero-beam, .hero-float, .hero-spark { animation: none !important; }
   .rise, .rise-on-scroll { animation: none !important; }
   .draw-line { animation: none !important; stroke-dashoffset: 0; }
   .card-hover:hover { transform: none; }

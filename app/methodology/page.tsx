@@ -11,33 +11,29 @@ const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 export default function MethodologyPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <p className="t-eyebrow text-accent">Methodology</p>
-      <h1 className="t-title-1 mt-1">How Rewind works, and how it scores you</h1>
-      <p className="t-callout mt-3 text-label-2">
-        Every number on this page is read from the same constants the scoring code uses, so this page can&apos;t drift out of date. The scoring is plain rules: no AI, no grading by a person.
-      </p>
+    <div className="mx-auto max-w-[88rem] px-4 py-12 sm:px-6 sm:py-16">
+      <header className="max-w-3xl">
+        <p className="t-eyebrow text-accent">Methodology</p>
+        <h1 className="t-title-1 mt-1">How Rewind works, and how it scores you</h1>
+        <p className="t-callout mt-3 text-label-2">
+          Every number on this page is read from the same constants the scoring code uses, so this page can&apos;t drift out of date. The scoring is plain rules: no AI, no grading by a person.
+        </p>
+      </header>
 
-      <nav aria-label="On this page" className="card mt-8 p-5">
-        <p className="t-footnote font-semibold text-label-2">On this page</p>
-        <ol className="t-subhead mt-2 grid gap-1 sm:grid-cols-2">
-          {[
-            ['no-lookahead', 'The no-lookahead rule'],
-            ['quality', 'Decision quality'],
-            ['outcome', 'Outcome match'],
-            ['calibration', 'Calibration'],
-            ['so-what', 'The so-what bonus'],
-            ['bias', 'Outcome bias and the 2x2'],
-            ['research', 'How cases are researched'],
-            ['limits', 'Limitations'],
-          ].map(([id, label]) => (
-            <li key={id}>
-              <a className="text-accent underline-offset-2 hover:underline" href={`#${id}`}>{label}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      {/* Three columns on wide screens: contents, the text at a readable width, and a summary. */}
+      <div className="mt-10 grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,46rem)_19rem] xl:justify-between">
+        <nav aria-label="On this page" className="rounded-2xl bg-surface p-5 shadow-sm lg:sticky lg:top-24 lg:self-start lg:bg-transparent lg:p-0 lg:shadow-none">
+          <p className="t-footnote font-semibold text-label-2">On this page</p>
+          <ol className="t-subhead mt-2 grid gap-1 sm:grid-cols-2 lg:mt-3 lg:grid-cols-1 lg:gap-0 lg:border-l lg:border-separator">
+            {TOC.map(([id, label]) => (
+              <li key={id}>
+                <a className="block py-1 text-accent underline-offset-2 hover:underline lg:-ml-px lg:border-l lg:border-transparent lg:pl-3 lg:text-label-2 lg:no-underline lg:hover:border-accent lg:hover:text-label" href={`#${id}`}>{label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
+        <article className="min-w-0 [&>section:first-child]:mt-0">
       <Section id="no-lookahead" title="The no-lookahead rule">
         <p>
           A case is only fair if you can&apos;t see the future. Every evidence card, stakeholder update and source has a date, and nothing may be dated after the checkpoint where it appears. If a source is published later than the checkpoint, even when it describes earlier events, it can&apos;t be used there.
@@ -126,7 +122,60 @@ export default function MethodologyPage() {
           Found an error in a case? See the <Link href="/about" className="text-accent underline-offset-2 hover:underline">About page</Link> for how to report it.
         </p>
       </Section>
-    </article>
+        </article>
+
+        <AtAGlance />
+      </div>
+    </div>
+  );
+}
+
+const TOC = [
+  ['no-lookahead', 'The no-lookahead rule'],
+  ['quality', 'Decision quality'],
+  ['outcome', 'Outcome match'],
+  ['calibration', 'Calibration'],
+  ['so-what', 'The so-what bonus'],
+  ['bias', 'Outcome bias and the 2x2'],
+  ['research', 'How cases are researched'],
+  ['limits', 'Limitations'],
+] as const;
+
+/** A sticky summary of the scoring numbers, shown beside the text on wide screens. */
+function AtAGlance() {
+  const parts = [
+    ['Evidence', WEIGHTS.evidence],
+    ['Incentives', WEIGHTS.incentives],
+    ['Coherence', WEIGHTS.coherence],
+  ] as const;
+  return (
+    <aside aria-label="Scoring at a glance" className="hidden xl:block">
+      <div className="card sticky top-24 p-5">
+        <p className="t-eyebrow text-hi-text">At a glance</p>
+        <p className="t-headline mt-3">Decision quality</p>
+        <ul className="mt-3 space-y-3">
+          {parts.map(([label, w]) => (
+            <li key={label}>
+              <div className="t-footnote flex justify-between text-label-2">
+                <span>{label}</span>
+                <span className="tabular font-semibold text-label">{pct(w)}</span>
+              </div>
+              <div className="mt-1 h-1.5 rounded-full bg-surface-2">
+                <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--grad-a),var(--grad-c))]" style={{ width: pct(w) }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <dl className="t-footnote mt-5 space-y-2 border-t border-separator pt-4">
+          <div className="flex justify-between gap-3"><dt className="text-label-2">Good decision</dt><dd className="tabular font-semibold">{THRESHOLDS.goodDecision}+</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-label-2">Good outcome</dt><dd className="tabular font-semibold">{THRESHOLDS.goodOutcome}+</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-label-2">Confidence range</dt><dd className="tabular font-semibold">{pct(CONFIDENCE.min)} to {pct(CONFIDENCE.max)}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-label-2">Evidence picks</dt><dd className="tabular font-semibold">{EVIDENCE.minPicks} to {EVIDENCE.maxPicks}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-label-2">Red herring</dt><dd className="tabular font-semibold">−{EVIDENCE.redHerringPenalty} pts</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-label-2">So-what bonus</dt><dd className="tabular font-semibold">up to +{SO_WHAT.maxBonus}</dd></div>
+        </dl>
+      </div>
+    </aside>
   );
 }
 

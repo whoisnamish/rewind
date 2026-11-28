@@ -194,3 +194,11 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Evidence cards: removed the kind label (Filing, Event...) and the source line. Sources are now small "Source ↗" chips in the card's top row, so every card is still cited. With no decision on screen, evidence fills the width in 2 or 3 columns.
 - Home: removed the eyebrow pill, cut the subtitle to one line, shortened the step and "why it is different" copy, and moved the featured case beside the headline.
 - TomTom research paused partway (2006 to 2009 annual reports extracted).
+
+## Phase 5d: New hero and methodology layout (user feedback)
+- Hero rebuilt as a full-height, centred stage: a soft light beam from the top, faint sparks, a glowing headline, four feature chips, a yellow "Start a case" button with an arrow chip, and "Scroll to explore" at the bottom.
+- The drifting figures around the headline are real numbers from each case's first checkpoint only, so they decorate without spoiling anything.
+- Dropped the interactive grid and pointer spotlight. The background is now just the slow colour glows, which also removes a pointermove listener.
+- Featured case moved back to its own section under "How it works".
+- Methodology: three columns on wide screens (sticky contents list, text at a readable width, and a sticky "At a glance" card with the scoring weights read from the same constants).
+- All new motion stops under prefers-reduced-motion.
