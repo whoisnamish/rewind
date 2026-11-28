@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CasesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-[88rem] px-4 py-12 sm:px-6 sm:py-16">
       <p className="t-eyebrow text-accent">Case library</p>
       <h1 className="t-title-1 mt-1">Pick a moment in history</h1>
       <p className="t-callout mt-3 max-w-2xl text-label-2">

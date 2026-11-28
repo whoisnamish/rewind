@@ -186,3 +186,11 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - **Contrast:** the white button text is checked at 5.7:1 and 5.4:1. Each gradient text stop passes 3:1 for large text in both themes.
 - **Layout:** the decision panel's layout follows its own width (container queries), so it works in the narrow side column and on phones.
 - **Checked in the browser:** desktop dark and mobile light. Draft progress survives a reload with the new step order.
+
+## Phase 5c: Layout and colour pass (user feedback)
+- Colour: dropped the purple. Gradients now run light blue to deep navy; yellow is the contrast colour for primary buttons and the step markers. Navy text on yellow is 7.6:1 to 9.5:1; every gradient stop passes 3:1 for large text in both themes.
+- Width: containers widened from 72rem to 88rem so wide screens have less empty space at the sides.
+- Case player: stakeholders moved out of the right column into a full-width row (5 across on desktop). Each card shows name, group and what they want; role and pay sit behind a "More" toggle.
+- Evidence cards: removed the kind label (Filing, Event...) and the source line. Sources are now small "Source ↗" chips in the card's top row, so every card is still cited. With no decision on screen, evidence fills the width in 2 or 3 columns.
+- Home: removed the eyebrow pill, cut the subtitle to one line, shortened the step and "why it is different" copy, and moved the featured case beside the headline.
+- TomTom research paused partway (2006 to 2009 annual reports extracted).

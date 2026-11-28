@@ -27,44 +27,52 @@ function initials(name: string) {
 
 export function StakeholderBoard({ people }: { people: StakeholderView[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2" aria-label="Stakeholders">
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]" aria-label="Stakeholders">
       {people.map((p) => (
-        <li key={p.id} className="card flex gap-3 p-4">
-          <span
-            aria-hidden="true"
-            className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-[0.8125rem] font-semibold ${
-              p.group === 'disruptor' ? 'bg-loses-soft text-loses' : 'bg-surface-2 text-label-2'
-            }`}
-          >
-            {initials(p.name)}
-          </span>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h3 className="t-headline">{p.name}</h3>
-              {p.isNew && <span className="t-caption rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent">New</span>}
+        <li key={p.id} className="card flex flex-col p-4">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[0.75rem] font-semibold ${
+                p.group === 'disruptor' ? 'bg-loses-soft text-loses' : 'bg-surface-2 text-label-2'
+              }`}
+            >
+              {initials(p.name)}
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="t-headline leading-tight">{p.name}</h3>
+                {p.isNew && <span className="t-caption shrink-0 rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent">New</span>}
+              </div>
+              <p className="t-caption font-semibold text-label-2">{GROUP_LABEL[p.group]}</p>
             </div>
-            <p className="t-footnote text-label-2">
-              <span className="font-semibold">{GROUP_LABEL[p.group]}</span> · {p.role}
+          </div>
+          <p className="t-subhead mt-3">
+            <span className="font-semibold">Wants: </span>
+            {p.wants}
+          </p>
+          {p.latestChange && (
+            <p className={`t-footnote mt-2 rounded-lg px-2.5 py-1.5 ${p.latestChange.isNew ? 'bg-accent-soft text-label' : 'bg-surface-2 text-label-2'}`}>
+              <time className="tabular font-semibold" dateTime={p.latestChange.date}>
+                {formatDate(p.latestChange.date, 'short')}:
+              </time>{' '}
+              {p.latestChange.change}
             </p>
-            <p className="t-subhead mt-2">
-              <span className="font-semibold">Wants: </span>
-              {p.wants}
-            </p>
+          )}
+          {/* Role and pay are useful but secondary, so they sit one tap away. */}
+          <details className="group mt-auto pt-3">
+            <summary className="t-footnote cursor-pointer list-none font-semibold text-accent [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">More</span>
+              <span className="hidden group-open:inline">Less</span>
+            </summary>
+            <p className="t-footnote mt-2 text-label-2">{p.role}</p>
             {p.pay && (
               <p className="t-footnote mt-1.5 text-label-2">
                 <span className="font-semibold text-label">Pay: </span>
                 {p.pay}
               </p>
             )}
-            {p.latestChange && (
-              <p className={`t-footnote mt-2 rounded-lg px-2.5 py-1.5 ${p.latestChange.isNew ? 'bg-accent-soft text-label' : 'bg-surface-2 text-label-2'}`}>
-                <time className="tabular font-semibold" dateTime={p.latestChange.date}>
-                  {formatDate(p.latestChange.date, 'short')}:
-                </time>{' '}
-                {p.latestChange.change}
-              </p>
-            )}
-          </div>
+          </details>
         </li>
       ))}
     </ul>

@@ -107,6 +107,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
 
   const draft = pendingDecision ? (p.draft?.decisionId === pendingDecision.id ? p.draft : emptyDraft(pendingDecision)) : undefined;
   const showDecide = !!pendingDecision && viewing === p.reached;
+  const hasSide = (showDecide && !!draft && !!pendingDecision) || (!!lockedAnswer && !!lockedHere);
   const tabs: { id: Tab; label: string }[] = [
     { id: 'evidence', label: 'Evidence' },
     { id: 'stakeholders', label: 'Stakeholders' },
@@ -114,7 +115,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-32 sm:px-6">
+    <div className="mx-auto max-w-[88rem] px-4 pb-32 sm:px-6">
       {!canSave && (
         <p role="status" className="t-footnote mt-4 rounded-xl bg-warn-soft px-3 py-2">
           Your browser is blocking storage, so progress won&apos;t be saved if you leave this page. Everything else works.
@@ -170,7 +171,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
           ))}
         </div>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className={`mt-6 grid gap-8 xl:gap-10 ${hasSide ? 'lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]' : ''}`}>
           <section id="panel-evidence" aria-labelledby="h-evidence" className={tab === 'evidence' ? '' : 'hidden lg:block'}>
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 id="h-evidence" className="t-title-3">Evidence</h2>
@@ -182,14 +183,14 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
                 ))}
               </div>
             </div>
-            <div className="grid gap-3">
+            <div className={`grid gap-3 ${hasSide ? '' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
               {shownEvidence.map((e) => (
                 <EvidenceCard key={e.id} e={e} sources={sources} isNew={scope === 'all' && e.checkpointIndex === viewing && viewing > 0} />
               ))}
             </div>
           </section>
 
-          <div className="space-y-8">
+          {hasSide && <div className="space-y-8">
             {showDecide && draft && pendingDecision && (
               <div id="panel-decide" className={tab === 'decide' ? '' : 'hidden lg:block'}>
                 <DecisionFlow c={c} decision={pendingDecision} evidence={allEvidence} draft={draft} onDraft={(d) => update({ ...p, draft: d })} onLock={lock} />
@@ -202,17 +203,19 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
                 <p className="t-subhead mt-1 text-label-2">&ldquo;{lockedAnswer.soWhat}&rdquo; · {Math.round(lockedAnswer.confidence * 100)}% confident</p>
               </div>
             )}
-            <section id="panel-stakeholders" aria-labelledby="h-stakeholders" className={tab === 'stakeholders' ? '' : 'hidden lg:block'}>
-              <h2 id="h-stakeholders" className="t-title-3 mb-3">Stakeholders</h2>
-              <StakeholderBoard people={people} />
-            </section>
-          </div>
+          </div>}
         </div>
+
+        {/* Full-width row so the people sit side by side instead of stacking in one column. */}
+        <section id="panel-stakeholders" aria-labelledby="h-stakeholders" className={`mt-10 ${tab === 'stakeholders' ? '' : 'hidden lg:block'}`}>
+          <h2 id="h-stakeholders" className="t-title-3 mb-3">Stakeholders</h2>
+          <StakeholderBoard people={people} />
+        </section>
       </div>
 
       {/* Floating action bar */}
       <div className="chrome fixed inset-x-0 bottom-0 z-30 border-t border-separator" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <p className="t-footnote text-label-2" aria-live="polite">
             {viewing < p.reached
               ? 'You are looking back. Your decisions here are locked.'

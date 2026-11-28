@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="chrome sticky top-0 z-40 border-b border-separator">
-      <nav aria-label="Main" className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
+      <nav aria-label="Main" className="mx-auto flex h-14 max-w-[88rem] items-center gap-2 px-4 sm:px-6">
         <Link href="/" className="pressable mr-auto flex items-center gap-2 rounded-lg py-1 pr-2 font-semibold tracking-tight" aria-label="Rewind home">
           <Logo />
           <span className="text-[1.0625rem]">Rewind</span>

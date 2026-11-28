@@ -8,35 +8,55 @@ export default function Home() {
   const sample = firstCp.evidence.find((e) => e.stat) ?? firstCp.evidence[0];
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-        <p className="rise t-eyebrow inline-flex items-center gap-2 rounded-full border border-separator bg-surface/70 px-3 py-1 text-accent backdrop-blur" style={{ ['--i' as string]: 0 }}>
-          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-          Strategy cases from real history
-        </p>
-        <h1 className="rise t-display mt-4 max-w-4xl" style={{ ['--i' as string]: 1 }}>
-          Make the call they made. <span className="text-gradient">Then rewind the tape.</span>
-        </h1>
-        <p className="rise t-title-3 mt-6 max-w-2xl font-normal text-label-2" style={{ ['--i' as string]: 2 }}>
-          Step through real business disruptions seeing only what was known at the time. Make the call, map who wins and loses, then find out what actually happened, and why.
-        </p>
-        <div className="rise mt-10 flex flex-wrap gap-3" style={{ ['--i' as string]: 3 }}>
-          <Link href={`/cases/${featured.id}`} className="pressable t-headline inline-flex min-h-12 items-center rounded-full btn-primary px-6">
-            Start a case <span aria-hidden="true" className="ml-1.5">→</span>
-          </Link>
-          <Link href="/cases" className="pressable t-headline inline-flex min-h-12 items-center rounded-full border border-separator bg-surface/70 px-6 backdrop-blur">
-            Browse the library
-          </Link>
+      <section className="mx-auto grid max-w-[88rem] items-center gap-12 px-4 pt-16 pb-12 sm:px-6 sm:pt-24 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <h1 className="rise t-display max-w-4xl" style={{ ['--i' as string]: 0 }}>
+            Make the call they made. <span className="text-gradient">Then rewind the tape.</span>
+          </h1>
+          <p className="rise t-title-3 mt-6 max-w-xl font-normal text-label-2" style={{ ['--i' as string]: 1 }}>
+            Real business decisions, replayed with only what was known at the time.
+          </p>
+          <div className="rise mt-10 flex flex-wrap gap-3" style={{ ['--i' as string]: 2 }}>
+            <Link href={`/cases/${featured.id}`} className="pressable t-headline inline-flex min-h-12 items-center rounded-full btn-primary px-6">
+              Start a case <span aria-hidden="true" className="ml-1.5">→</span>
+            </Link>
+            <Link href="/cases" className="pressable t-headline inline-flex min-h-12 items-center rounded-full border border-separator bg-surface/70 px-6 backdrop-blur">
+              Browse the library
+            </Link>
+          </div>
         </div>
+
+        {/* Featured case, shown beside the headline on wide screens. */}
+        <Link href={`/cases/${featured.id}`} className="rise group card card-hover block p-6 sm:p-7" style={{ ['--i' as string]: 3 }} aria-label={`Featured case: ${featured.meta.title}, ${featured.meta.company}`}>
+          <p className="t-eyebrow flex items-center gap-2 text-hi-text">
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-hi" aria-hidden="true" />
+            Featured case
+          </p>
+          <p className="t-title-2 mt-2">{featured.meta.title}</p>
+          <p className="t-subhead font-semibold text-label-2">{featured.meta.company} · {featured.meta.era}</p>
+          <div className="relative mt-5 overflow-hidden rounded-2xl bg-surface-2 p-5" aria-hidden="true">
+            <div className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(closest-side,var(--glow-a),transparent)]" />
+            <p className="t-caption tabular text-label-2">{formatDate(sample.date, 'short')}</p>
+            <p className="t-headline mt-1">{sample.headline}</p>
+            {sample.stat && (
+              <p className="mt-3 flex items-baseline gap-2">
+                <span className="tabular text-[2rem] leading-none font-semibold tracking-[-0.02em]">{sample.stat.value}</span>
+                <span className="t-footnote text-label-2">{sample.stat.label}</span>
+              </p>
+            )}
+          </div>
+          <span className="t-headline mt-5 inline-block text-accent transition-transform group-hover:translate-x-1">Open the case →</span>
+        </Link>
       </section>
 
       {/* How it works */}
-      <section aria-labelledby="how-h" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 id="how-h" className="t-title-2">How a case plays</h2>
+      <section aria-labelledby="how-h" className="mx-auto max-w-[88rem] px-4 py-12 sm:px-6">
+        <h2 id="how-h" className="t-title-2">How it works</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-3">
           {[
-            { n: '1', t: 'Investigate', d: 'Move through dated checkpoints. New evidence appears with its source. Some of it is noise.', visual: 'timeline' },
-            { n: '2', t: 'Decide', d: 'Pick your move, map who wins and who loses, choose your evidence, set your confidence and write your "so what". Then lock it.', visual: 'decide' },
-            { n: '3', t: 'Rewind', d: 'See what the company really did, what happened next, and score your reasoning separately from the outcome.', visual: 'rewind' },
+            { n: '1', t: 'Investigate', d: 'Dated evidence, some of it noise.', visual: 'timeline' },
+            { n: '2', t: 'Decide', d: 'Pick a move, map who wins, set your confidence.', visual: 'decide' },
+            { n: '3', t: 'Rewind', d: 'See what really happened. Reasoning and luck scored apart.', visual: 'rewind' },
           ].map((s) => (
             <li key={s.n} className="card card-hover rise-on-scroll p-6">
               <StepVisual kind={s.visual} />
@@ -49,53 +69,21 @@ export default function Home() {
       </section>
 
       {/* Why different */}
-      <section aria-labelledby="why-h" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 id="why-h" className="t-title-2">Why this is different from case prep</h2>
-            <p className="t-callout mt-3 text-label-2">
-              Most practice cases are invented, tidy, and treat the client as one rational actor. Real decisions are messy, made with partial information by people with competing incentives.
-            </p>
-          </div>
-          <dl className="grid gap-5 sm:grid-cols-2">
-            {[
-              ['Real companies, real dates', 'Every fact is from a public source dated before the decision. Nothing from the future leaks in, and a test checks it.'],
-              ['Incentives, not just logic', 'You map who gains and who loses before every call: CEOs and their pay, boards, lenders, activists, unions, the disruptor.'],
-              ['Process over luck', 'Decision quality and outcome are scored separately, so you learn from your reasoning rather than from hindsight.'],
-              ['Honest about confidence', 'You set a confidence level each time. Over many cases you see if you run overconfident.'],
-            ].map(([t, d]) => (
-              <div key={t}>
-                <dt className="t-headline">{t}</dt>
-                <dd className="t-subhead mt-1 text-label-2">{d}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Featured */}
-      <section aria-labelledby="featured-h" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 id="featured-h" className="t-eyebrow text-label-2">Featured case</h2>
-        <Link href={`/cases/${featured.id}`} className="group card card-hover rise-on-scroll mt-3 grid gap-8 p-6 sm:p-8 md:grid-cols-[1.3fr_1fr]">
-          <div>
-            <p className="t-eyebrow text-accent">{featured.meta.industry} · {featured.meta.era}</p>
-            <p className="t-title-1 mt-2">{featured.meta.title}</p>
-            <p className="t-subhead mt-1 font-semibold text-label-2">{featured.meta.company}</p>
-            <p className="t-callout mt-4 text-label-2">{featured.meta.hook}</p>
-            <span className="t-headline mt-6 inline-block text-accent transition-transform group-hover:translate-x-1">Open the case file →</span>
-          </div>
-          <div className="relative overflow-hidden rounded-2xl bg-surface-2 p-5" aria-hidden="true">
-            <div className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(closest-side,var(--glow-b),transparent)]" />
-            <p className="t-caption tabular text-label-2">{formatDate(sample.date, 'short')} · evidence card</p>
-            <p className="t-headline mt-1">{sample.headline}</p>
-            {sample.stat && (
-              <p className="mt-3 flex items-baseline gap-2">
-                <span className="tabular text-[2rem] leading-none font-semibold tracking-[-0.02em]">{sample.stat.value}</span>
-                <span className="t-footnote text-label-2">{sample.stat.label}</span>
-              </p>
-            )}
-          </div>
-        </Link>
+      <section aria-labelledby="why-h" className="mx-auto max-w-[88rem] px-4 py-12 pb-20 sm:px-6">
+        <h2 id="why-h" className="t-title-2">Why it is different</h2>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['Real dates', 'Nothing from the future leaks in.'],
+            ['Incentives', 'Who gains, who loses, and why.'],
+            ['Process over luck', 'Quality and outcome scored apart.'],
+            ['Calibration', 'See if you run overconfident.'],
+          ].map(([t, d]) => (
+            <div key={t} className="card rise-on-scroll p-5">
+              <dt className="t-headline">{t}</dt>
+              <dd className="t-subhead mt-1 text-label-2">{d}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );
