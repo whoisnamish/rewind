@@ -29,7 +29,7 @@
   --neutral: #5f5f66;
   --warn: #8a5a00;
   --warn-soft: rgb(176 112 0 / 0.12);
-  --chrome: rgb(251 251 253 / 0.6);
+  --chrome: rgb(251 251 253 / 0.84);
   /* Brand gradient: light blue to deep navy. Each stop passes 3:1 on the background for large text
      (#2384e8 3.7:1, #1d6fd6 4.7:1, #0b3b8c 10.1:1). Yellow is the contrast colour for primary actions. */
   --grad-a: #2384e8;
@@ -71,7 +71,7 @@
     --neutral: #a1a1a8;
     --warn: #ffc56b;
     --warn-soft: rgb(255 197 107 / 0.14);
-    --chrome: rgb(0 0 0 / 0.5);
+    --chrome: rgb(8 10 16 / 0.84);
     /* On black: #a8d4ff 13.5:1, #5aa2ff 8.1:1, #2f74e0 4.7:1. */
     --grad-a: #a8d4ff;
     --grad-b: #5aa2ff;
@@ -272,7 +272,7 @@ input[type="range"].confidence::-moz-range-thumb {
 /* ---------- Hero ---------- */
 /* A soft cone of light from the top, sparks and drifting figures. Decorative only. */
 .hero-beam {
-  position: absolute; top: -4rem; left: 50%; width: min(64rem, 150vw); height: 52rem; translate: -50% 0;
+  position: absolute; top: -2rem; left: 50%; width: min(64rem, 150vw); height: 52rem; translate: -50% 0;
   transform-origin: 50% 0;
   background:
     radial-gradient(ellipse 12% 78% at 50% 0%, var(--beam-core), transparent 70%),

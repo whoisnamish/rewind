@@ -1,17 +1,25 @@
+<div align="center">
+
 # Rewind
 
 **Make the call they made. Then rewind the tape.**
+
+[![CI](https://github.com/whoisnamish/rewind/actions/workflows/ci.yml/badge.svg)](https://github.com/whoisnamish/rewind/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1d6fd6.svg)](LICENSE)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-0b3b8c?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-1d6fd6?logo=typescript&logoColor=white)
+![Cost](https://img.shields.io/badge/running%20cost-%240-f5b700)
+![No AI](https://img.shields.io/badge/AI-none-0b3b8c)
+
+![Rewind home page](docs/images/home.jpg)
+
+</div>
 
 Rewind is a free web app for practising business judgment on real history. You step through a real company's crisis seeing only what was public at the time, decide what you would do, and then watch what actually happened. It scores your reasoning separately from your luck.
 
 **Live site:** coming soon (deploying to Vercel next)
 
-[![CI](https://github.com/whoisnamish/rewind/actions/workflows/ci.yml/badge.svg)](https://github.com/whoisnamish/rewind/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-![The rewind: your calls next to what the company really did](docs/images/6-rewind.jpg)
-
-> **Status: work in progress.** Two of the four main cases are written and playable (Blockbuster and Fujifilm). Britannica, Better Place and the bonus McKinsey/Purdue case are being researched. The screenshots on this page come from the app running locally, and an animated GIF of the rewind will replace the image above once the site is live.
+> **Status: work in progress.** Two of the four main cases are written and playable (Blockbuster and Fujifilm). TomTom, Better Place and the bonus McKinsey/Purdue case are being researched. The screenshots on this page come from the app running locally, and an animated GIF of the rewind will be added once the site is live.
 
 ---
 
@@ -49,13 +57,19 @@ What interviewers actually grade is the reasoning: how you structure a problem, 
 
 A case in Rewind plays in six steps.
 
-**1. Spoiler check.** Before anything else, you say whether you already know how the story ended. It doesn't change your score, but My Record later compares how you do on cases you knew versus cases you didn't.
+```mermaid
+flowchart LR
+  A["1 Spoiler check"] --> B["2 Brief"] --> C["3 Timeline"] --> D["4 Who wins"] --> E["5 Lock the call"] --> F["6 Rewind and debrief"]
+  E -. next checkpoint .-> C
+```
 
-![Spoiler check](docs/images/1-spoiler.jpg)
+**1. Spoiler check.** Before anything else, you say whether you already know how the story ended. It doesn't change your score, but My Record later compares how you do on cases you knew versus cases you didn't.
 
 **2. Drop in.** A short brief (under 120 words) puts you in the room on a real date, with a real person asking for your advice and a clear objective.
 
-![The brief](docs/images/2-brief.jpg)
+| Spoiler check | The brief |
+|---|---|
+| ![Spoiler check](docs/images/1-spoiler.jpg) | ![The brief](docs/images/2-brief.jpg) |
 
 **3. Replay the timeline.** You move forward through 4 to 7 dated checkpoints. Each one adds 3 to 6 evidence cards, every card with its date and a linked source. Some cards are red herrings: true facts that looked important at the time but weren't. You can scrub back to earlier checkpoints, but the future stays locked.
 
@@ -63,15 +77,21 @@ A case in Rewind plays in six steps.
 
 **4. Read the incentives.** At each decision you go through the stakeholders one at a time and mark how each option would land for them: wins, neutral or loses. Their pay structures and what they wanted at the time are on their cards.
 
-![Mapping who wins and who loses](docs/images/4-incentives.jpg)
+| Who wins, who loses | The stakeholder board |
+|---|---|
+| ![Tagging how each option lands for each stakeholder](docs/images/5b-people.jpg) | ![The stakeholder board](docs/images/4-incentives.jpg) |
 
 **5. Make the call.** You choose one of 3 or 4 options (one of them is what the company really did), pick the 2 or 3 evidence cards that drove your choice, set how confident you are, and write a one-line "so what". Then you lock it. There is no going back.
 
-![Making the call](docs/images/5-decision.jpg)
+| Choose | Commit |
+|---|---|
+| ![Choosing an option](docs/images/5-decision.jpg) | ![Setting confidence and writing the so-what](docs/images/5c-commit.jpg) |
 
 **6. Rewind and debrief.** The tape rewinds, then plays forward: your call next to theirs, what happened next, and the signals you missed. The debrief gives you three scores and places you on the outcome-bias 2x2.
 
-![The debrief](docs/images/7-debrief.jpg)
+| The rewind | The debrief |
+|---|---|
+| ![Your calls next to what the company really did](docs/images/6-rewind.jpg) | ![Three scores and the outcome-bias 2x2](docs/images/7-debrief.jpg) |
 
 ## The core concept: decision quality vs outcome
 
@@ -125,7 +145,7 @@ The full diary, written as I went, is in [BUILD_LOG.md](BUILD_LOG.md). Here is t
   - visible conflicts between stakeholders
   - an ending most people don't know, or a lesser-known moment inside a famous story
   - variety across industry, decade, region and outcome
-- **Key decision:** picked Britannica, Fujifilm, Blockbuster and Better Place. Between them they cover an incumbent that misread the threat, one that reinvented itself, a good response that was reversed, and a disruptor that failed. I added a bonus "Advisor's Dilemma" case on McKinsey's work for Purdue Pharma, kept separate so the disruption theme stays clean.
+- **Key decision:** picked Britannica, Fujifilm, Blockbuster and Better Place. (Britannica was later swapped for TomTom, because I could not reliably get at its early-1990s primary sources online.) Between them they cover an incumbent that misread the threat, one that reinvented itself, a good response that was reversed, and a disruptor that failed. I added a bonus "Advisor's Dilemma" case on McKinsey's work for Purdue Pharma, kept separate so the disruption theme stays clean.
 - **What changed:** "avoid famous endings" turned into "pick a moment inside the story that most people never heard about". Everyone knows Blockbuster died, but few know about Total Access or the fight over the CEO's bonus.
 
 ### Researching each case
@@ -151,10 +171,11 @@ The full diary, written as I went, is in [BUILD_LOG.md](BUILD_LOG.md). Here is t
   - System fonts and size-specific letter spacing.
   - Translucent blur only on the floating header and bottom bar.
   - Springs with no bounce, and motion that enters and leaves along the same path.
-  - A slowly drifting grid background and soft gradients.
+  - A blue-to-navy palette with yellow saved for primary actions and key figures.
+  - A swinging light beam on the home page, and real figures from the cases drifting in the background, fainter on pages where you read or decide.
   - Colour-blind-safe chart colours checked with a validator script, not by eye.
   - With "reduce motion" switched on, slides become simple fades.
-- **What changed after playtesting:** the first decision flow asked you to tag every stakeholder for every option in one big grid before you had even chosen anything. It felt heavy, and the step changes were easy to miss. I reordered it to choose first, then test that choice against one stakeholder at a time. I also added a sliding stepper, and the main button now names the next step and says what is still missing.
+- **What changed after playtesting:** the first decision flow asked you to tag every stakeholder for every option in one big grid before you had even chosen anything. It felt heavy, and the step changes were easy to miss. I reordered it to choose first, then test that choice against one stakeholder at a time. I also added a sliding stepper, and the main button now names the next step and says what is still missing. A later pass swapped walls of text for visuals: big yellow figures, checkpoint lines, a looping strip of feature cards and diagrams on the methodology page.
 - **What I learned:** the order of questions changes how hard a task feels, even when the questions are identical.
 
 ### Testing, validation and QA
@@ -176,7 +197,7 @@ The full diary, written as I went, is in [BUILD_LOG.md](BUILD_LOG.md). Here is t
 |---|---|---|---|---|---|---|
 | **Be Kind, Rewind** | Blockbuster Inc. | Video rental and retail | 2005-2007 | United States | Fight for online rental or retreat; how far to push Total Access; what a new CEO does with it | The world's biggest rental chain has just killed its own late fees, and now it has to outrun a mail-order upstart with a debt load it didn't have a year ago. |
 | **After Film** | Fuji Photo Film Co. (Fujifilm) | Imaging and materials | 2003-2008 | Japan | What to build the company around; what to do with the film factories; where to invest next | Film still pays the bills at one of Japan's best-run companies, but digital cameras are booming. |
-| Britannica *(in research)* | Encyclopaedia Britannica | Publishing | Early 1990s | United States | Coming soon | A door-to-door sales machine meets the CD-ROM. |
+| TomTom *(in research)* | TomTom | Navigation devices | 2007-2009 | Netherlands | Coming soon | The sat-nav leader bets on owning the map just as phones start to give navigation away. |
 | Better Place *(in research)* | Better Place | Electric vehicles | 2008-2012 | Israel and Denmark | Coming soon | A battery-swap network that needed the whole world to change at once. |
 | Advisor's Dilemma *(bonus, in research)* | McKinsey and Purdue Pharma | Consulting | 2000s-2010s | United States | Coming soon | What an adviser owes to people who aren't the client. |
 

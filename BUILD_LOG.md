@@ -216,3 +216,13 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Case brief: bullet text replaced with three big-number tiles (checkpoints, calls to lock, minutes), three icon rows and the checkpoint line, beside the brief on wide screens.
 - Methodology: a no-lookahead diagram, a stacked bar for the 40/30/30 quality weights, Brier and calibration tiles, a 2x2 grid for outcome bias, and icon cards for the research rules.
 - New shared pieces: `components/visual/Icon.tsx`, `CaseVisual.tsx`, `Marquee.tsx`.
+
+## Phase 5g: HD screenshots and README polish
+- README screenshots retaken at 2880x1800 (1440x900 at 2x) with a Playwright script that plays the Blockbuster case end to end in headless Chromium. The old ones were 800px wide. The script and browser live outside the project, so nothing was added to package.json.
+- Two real bugs surfaced while capturing: the light beam was cut off under the transparent header (the hero now extends up behind it), and the sticky header and timeline bars were so see-through that text scrolled behind them stayed readable (raised to 84% opacity).
+- README: centred title with badges and the home page as a banner, a small flow diagram of the six steps, and screenshots paired side by side. Britannica replaced by TomTom in the status note and case table, with the reason for the swap.
+
+## Phase 5h: logo
+- New mark: six notched arrows around a hexagon, all running counter-clockwise like a tape winding back. Navy on a yellow tile.
+- The style (flat, chunky, sharp-cornered shapes on yellow) came from a reference logo the user liked. I drew an original mark rather than copying it, because the reference is another company's brand.
+- One source of truth in `lib/brand.ts`. The header lockup, favicon (`app/icon.svg`, `favicon.ico`, `apple-icon.png`), share images and the SVGs in `public/brand/` all draw from it.

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { NAV } from '@/lib/site';
-import { Logo } from './Logo';
+import { Lockup } from './Logo';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -32,9 +32,8 @@ export function SiteHeader() {
   return (
     <header className={`site-header sticky top-0 z-40 ${scrolled || open ? 'is-scrolled' : ''}`}>
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-[88rem] items-center gap-2 px-4 sm:px-6">
-        <Link href="/" className="pressable mr-auto flex items-center gap-2 rounded-lg py-1 pr-2 font-semibold tracking-tight" aria-label="Rewind home">
-          <Logo />
-          <span className="text-[1.1875rem]">Rewind</span>
+        <Link href="/" className="pressable mr-auto flex items-center rounded-lg py-1 pr-2" aria-label="Rewind home">
+          <Lockup />
         </Link>
 
         {/* Tablet and up: inline links */}

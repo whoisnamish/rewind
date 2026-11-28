@@ -7,7 +7,7 @@ export default function Home() {
   const featured = cases[0];
   return (
     <>
-      <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center sm:px-6">
+      <section className="relative isolate -mt-16 flex min-h-svh flex-col items-center justify-center overflow-hidden px-4 pt-36 pb-20 text-center sm:px-6">
         <div className="hero-beam -z-10" aria-hidden="true" />
         <div className="hero-beam hero-beam-2 -z-10" aria-hidden="true" />
         <HeroSparks />
