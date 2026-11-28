@@ -1,0 +1,71 @@
+'use client';
+
+import { motion, useReducedMotion } from 'motion/react';
+import type { Case } from '@/lib/schema/case';
+import { formatDate } from '@/lib/player/visibility';
+
+/**
+ * The signature element. Past checkpoints can be revisited (read-only), the current one is
+ * highlighted, future ones are locked. The progress fill and the "you are here" marker move
+ * on a critically damped spring (no overshoot), per Apple's default for non-gesture motion.
+ */
+export function TimelineScrubber({
+  c,
+  reached,
+  viewing,
+  onView,
+}: {
+  c: Case;
+  reached: number;
+  viewing: number;
+  onView: (i: number) => void;
+}) {
+  const reduce = useReducedMotion();
+  const n = c.checkpoints.length;
+  const spring = reduce ? { duration: 0 } : { type: 'spring' as const, bounce: 0, duration: 0.45 };
+  const pct = n > 1 ? (reached / (n - 1)) * 100 : 100;
+
+  return (
+    <nav aria-label="Case timeline" className="relative">
+      <div className="relative mx-3 h-[3px] rounded-full bg-surface-2 sm:mx-6" aria-hidden="true">
+        <motion.div className="absolute inset-y-0 left-0 rounded-full bg-accent" initial={false} animate={{ width: `${pct}%` }} transition={spring} />
+      </div>
+      <ol className="-mt-[9px] flex justify-between">
+        {c.checkpoints.map((cp, i) => {
+          const locked = i > reached;
+          const current = i === viewing;
+          const hasDecision = !!cp.decisionId;
+          return (
+            <li key={cp.id} className="relative flex w-0 flex-1 flex-col items-center first:items-start last:items-end">
+              <button
+                type="button"
+                disabled={locked}
+                onClick={() => onView(i)}
+                aria-current={current ? 'step' : undefined}
+                aria-label={`Checkpoint ${i + 1} of ${n}, ${formatDate(cp.date, 'month')}, ${cp.title}${hasDecision ? ', decision point' : ''}${locked ? ', locked' : ''}`}
+                className="group flex min-h-11 min-w-11 flex-col items-center gap-1.5 rounded-xl px-1 pt-0 pb-1 disabled:cursor-not-allowed"
+              >
+                <span className="relative grid h-[21px] w-[21px] place-items-center">
+                  {current && (
+                    <motion.span layoutId="playhead" transition={spring} className="absolute inset-0 rounded-full bg-accent-soft ring-2 ring-accent" />
+                  )}
+                  <span
+                    className={`relative block rounded-full transition-colors ${hasDecision ? 'h-[11px] w-[11px] rotate-45 rounded-[3px]' : 'h-[9px] w-[9px]'} ${
+                      locked ? 'bg-surface-2 ring-1 ring-separator' : 'bg-accent'
+                    }`}
+                  />
+                </span>
+                <span className={`t-caption tabular whitespace-nowrap ${current ? 'font-semibold text-label' : locked ? 'text-label-3' : 'text-label-2 group-hover:text-label'}`}>
+                  {formatDate(cp.date, 'month').replace(/^(\w{3})\w*/, '$1')}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="sr-only" aria-live="polite">
+        Viewing checkpoint {viewing + 1} of {n}: {c.checkpoints[viewing].title}.
+      </p>
+    </nav>
+  );
+}

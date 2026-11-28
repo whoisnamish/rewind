@@ -1,0 +1,188 @@
+# Rewind Build Log
+
+One dated entry per phase or major decision. Written as things happen, not reconstructed later.
+
+---
+
+## 2026-11-28 · Step 0: Installing the design skills
+
+**What was done**
+- Ran `npx skills add dickwu/apple-design-skill` and `npx skills add https://github.com/emilkowalski/skills --skill apple-design`. Both installed and both passed the installer's security scan (Gen: Safe, Socket: 0 alerts, Snyk: Low Risk).
+- Read both skills in full.
+
+**Problem hit**
+- Both skills are named `apple-design`, so the second install overwrote the first in the same folder.
+- Fix: restored the first one (dickwu's) under a new folder name, `.agents/skills/apple-design-hig`, so both now sit side by side:
+  - `apple-design` = Emil Kowalski's skill: motion and interaction feel (springs, interruptible animation, momentum, materials, typography tracking, reduced motion, Apple's eight design principles).
+  - `apple-design-hig` = dickwu's skill: a design reviewer built on 123 pages of Apple's Human Interface Guidelines, with five audit lenses (accessibility, platform conventions, visual craft, interaction, writing) and an "avoid looking like a template" craft check.
+
+**Where the two skills conflict, and what I'll follow**
+1. **Platform conventions.** The HIG skill is written for native iOS and macOS apps (tab bars for top-level navigation, menu bar commands, settings windows). Rewind is a website. The HIG skill itself says a web app gets the principles and foundations (accessibility, color, type, layout, writing) but not the native platform conventions. I follow that: no fake iOS tab bar, normal web navigation.
+2. **How much motion.** Emil's skill pushes springs and fluid motion for anything touchable. The HIG skill says motion should be "brief" and "rare on frequent interactions." I follow the HIG rule for repeated actions (tagging stakeholders, ticking evidence: instant feedback, almost no animation) and Emil's spring approach for the few moments that deserve it (the timeline scrubber and the rewind reveal).
+3. **Typeface.** Emil's skill says default to the system font. The HIG craft lens warns against looking templated and allows brand personality in display text. I use the system font for all UI and body text, and keep any personality in one place (the rewind moment), not in a decorative font.
+4. **Translucent bars.** Emil's skill encourages blurred translucent nav bars. The HIG skill allows blur only on the floating control layer, never on content. These agree once combined: blur only on the sticky header and the player's control bar, never on cards.
+
+**What to understand from this step (beginner notes)**
+- A "skill" is a set of written instructions an AI coding assistant loads before doing a type of task. Installing two gives two sets of rules, and sometimes they disagree, so the decision on each conflict is written down here.
+- Name collisions happen with packages. Always check what actually landed on disk after installing.
+
+---
+
+## 2026-11-28 · Phase 1: Case selection (shortlist)
+
+**What was done**
+- Built a shortlist of 10 real disruption cases and scored each against the brief's criteria. Full table and reasoning: `docs/CASE_SHORTLIST.md`.
+- Ran quick fact checks on the four front-runners (Better Place timeline, Blockbuster Total Access subscriber numbers, Fujifilm restructuring dates, Britannica sales and sale price).
+
+**Decisions and alternatives**
+- Recommended: Encyclopaedia Britannica (1990 to 1995), Fujifilm (2003 to 2006), Blockbuster (2004 to 2007), Better Place (2008 to 2012).
+- Main alternatives held in reserve: TomTom (2008 to 2010) and Adobe (2011 to 2013).
+
+**Problems hit**
+- Fact checks already caught two traps: (1) Fujifilm's 2004 VISION75 plan and its January 2006 restructuring are separate events and must not be merged; (2) Britannica's sale is dated December 1995 by some sources and 1996 by others, and the price is about $130 million only per one academic source. Both will be pinned down from primary sources in the research phase.
+- Britannica was a private company, so there are no annual filings. Evidence will lean on contemporary news and academic case studies. Flagged as the main weakness of that case.
+
+**What to understand from this phase**
+- Picking cases is a judgment call, so the criteria are written down first and every case is scored against them. That way the choice can be defended in an interview.
+- "Avoid endings everyone knows" does not mean avoid famous companies. It means choose a moment inside the story that most people never heard about.
+
+**Status:** paused for approval of the shortlist.
+
+---
+
+## 2026-11-28 · Phase 1 (cont.): Case list approved, folder moved
+
+**Decisions**
+- Shortlist approved as recommended: Britannica, Fujifilm, Blockbuster, Better Place.
+- Added a fifth, bonus case at the user's request: McKinsey's work for Purdue Pharma, labelled as an "Advisor's Dilemma" case so the disruption theme stays clean. Recommended Purdue over the bankruptcy-disclosure and South Africa cases because it has the most primary documentation (court filings, settlements, a Congressional report).
+- Project moved from a temporary folder to `Desktop/Rewind Project`. The first attempt (`Desktop/Rewind`) could not be resolved by the app, so a fresh folder was created.
+
+**Problem hit**
+- The `.claude/skills` links did not copy across (the app never copies `.claude` folders for safety), so they were recreated.
+
+---
+
+## 2026-11-28 · Phase 2: First full case (Blockbuster)
+
+**What was done**
+- Researched Blockbuster 2005–2007 from primary sources: Blockbuster's 10-Ks, 10-Qs, 8-Ks and proxy statements, and Netflix's 10-Ks and 10-Qs, all from SEC EDGAR, plus a few news reports for dated events.
+- Wrote the case directly in the final data format (`content/cases/blockbuster.json`): 5 checkpoints, 28 evidence cards (4 red herrings), 9 stakeholders, 3 decisions with 4 options each, incentive answer keys, coherence maps, outcome scores, model "so what" lines, and the rewind.
+- Wrote `scripts/preview-case.mjs`, an early validator that also turns a case file into a readable review document (`docs/case-previews/blockbuster.md`).
+
+**Decisions and alternatives**
+- Moved the start date from December 2004 to April 2005. The December framing ("should we end late fees?") needed Q3 2004 numbers that only exist in a filing I hadn't read, and every card must cite a document that existed at that moment. Starting after the 10-K was filed meant every card could cite the real annual report.
+- Every evidence card must cite a source *published* on or before its checkpoint, not just describe an event from before it. Example: Netflix's 2004 subscriber count is cited from Netflix's March 2005 10-K, not from its 2008 10-K, even though both contain the number.
+- Incentive answer keys allow "also accepted" answers where reasonable people could disagree (for example, whether staying the course helps or hurts Antioco, whose bonus was paid on operating income).
+- Outcome scores are the author's reading of history, and the methodology page will say so.
+
+**Problems hit and fixes**
+- **The validator caught a real leak on its first run:** the Movielink acquisition was filed on August 14, 2007, but checkpoint 5 was dated August 12. Moved the checkpoint to August 15. This is exactly why the check is automated rather than done by eye.
+- Several checkpoints had 7–8 evidence cards, above the brief's 3–6. Cut the five weakest (mostly duplicates or low-value red herrings) and tightened the check.
+- Removed a claim that Netflix's mid-2007 subscriber dip was its "first ever", because nothing I read verified "first".
+- Different filings give different numbers for the same thing (Netflix's 2004 revenue is $506.2M in its 2004 report but $500.6M in later restated reports). Rule adopted: use the number **as reported at the time**, because that's what a decision-maker could see.
+- Some figures were only seen in a summary of a long filing, not word for word. They're listed in `docs/research/blockbuster-verify.md` for a final check before launch.
+
+**What to understand from this phase**
+- "No hindsight" is harder than it sounds. A fact can be old while the document you'd cite for it is new. The rule has to check the source's publication date, not only the event date.
+- The best incentive insight came from a boring document: the proxy statement showed the CEO's bonus was tied to operating income, the exact number his online strategy pushed down.
+
+**Status:** paused for approval of the case's content quality and tone. Approved ("Approved, continue").
+
+---
+
+## 2026-11-28 · Phase 3: App scaffold, schema and scoring
+
+**What was done**
+- Created the Next.js 16 app (TypeScript, Tailwind v4, App Router) with Cache Components switched on, plus Zod for the case schema, Vitest for tests, and `motion` for the two animations that matter (the timeline playhead and the rewind).
+- `lib/schema/case.ts` describes exactly what a case file may contain (word and character limits, 4 to 7 checkpoints, 3 to 6 cards each, 2 to 3 decisions, exactly one "what actually happened" option per decision, and so on).
+- `lib/schema/integrity.ts` checks the things a schema can't: no evidence, source, stakeholder or update dated after its checkpoint; checkpoints in order; every decision linked; every key card visible by the time you decide; every stakeholder in an answer key already introduced.
+- `scripts/validate-cases.ts` runs both checks on every case file. It runs before every build (`prebuild`) and will run in CI.
+- `lib/scoring/` holds pure scoring functions with all weights in one file (`weights.ts`), and `lib/storage/store.ts` wraps localStorage.
+- 49 automated tests: scoring (including no evidence, all red herrings, 50% vs 95% confidence), schema and integrity checks per case, a leak test that injects a future-dated card and expects it to be caught, and storage (resume, corrupted data, storage that throws).
+
+**Decisions and alternatives**
+- **No chart or UI library.** Three small charts and a handful of controls don't justify the download size, which matters for the Lighthouse target.
+- **The no-lookahead rule is enforced twice:** once on the data (build fails), and again at runtime (the player filters cards by date), so one mistake can't leak the future.
+- **Weights live in one file that the Methodology page imports,** so the explanation can never disagree with the code.
+- **Month-only dates count as the last day of the month.** That is the strict reading: it can only make the leak check fail more often, never less.
+- **Storage falls back to memory** when localStorage is blocked (private browsing), so the app still works, it just doesn't remember.
+
+**Problems hit and fixes**
+- `npm` refused to install because Vitest 5 needs a newer `@types/node`; upgraded to v24.
+- TypeScript couldn't find `PageProps`; in this Next.js version those types are generated, so `next typegen` has to run first.
+- The build rejected `dynamicParams`, which is gone when Cache Components is on. The bundled docs point to `generateStaticParams` plus a `<Suspense>` boundary around anything that reads the URL.
+
+**What to understand from this phase**
+- A "pure function" always gives the same output for the same input and touches nothing else. That's what makes scoring testable: no browser, no clock, no randomness.
+- Validating data before every build turns a research mistake into a failed build instead of a wrong fact on the live site.
+
+---
+
+## 2026-11-28 · Phase 4: The player, rewind, debrief and the rest of the pages
+
+**What was done**
+- Built the case player: spoiler check, brief, a sticky timeline you can scrub back through (future checkpoints stay locked), evidence and stakeholder panels, and the four-step decision flow (read the incentives, make the call, show your evidence, commit with a confidence level and a so-what). Locking asks for a second confirmation.
+- Built the rewind (the playhead sweeps back to the start, then plays forward through "you chose / they chose" and what happened next) and the debrief (three scores, the outcome-bias 2x2, a per-decision breakdown, so-what self-check, missed signals, lesson, share links).
+- Added My Record (summary, quality vs outcome over time, calibration, spoiled vs unspoiled, every attempt, reset with confirmation), Methodology, About (with placeholders for you), Disclaimer, a shared-result page with its own social preview image, a site-wide preview image, 404 and error pages, sitemap and robots.txt.
+- Played the Blockbuster case end to end in the browser at desktop and phone sizes.
+
+**Decisions and alternatives**
+- **Design skills, applied:** springs with no bounce for the playhead and rewind only; quick fades elsewhere; the translucent blurred material only on the floating header and bottom bar; system fonts; visible focus rings. Reduced motion swaps the rewind sweep for simple fades.
+- **On phones the player uses three tabs** (Evidence, Stakeholders, Decide) instead of squeezing two columns, and the benefits/neutral/loses controls stack per option so they stay thumb-sized.
+- **Chart colours were checked with a colour-blindness validator**, not by eye. The bright accent blue failed the dark-mode lightness check, so the charts use a slightly deeper blue in dark mode.
+- **Share links carry only three numbers** (for example `q72-o45-b18`). No personal data, no database, and anyone can read what's being shared.
+- **Share pages and My Record are excluded from search engines** in robots.txt; they're personal.
+
+**Problems hit and fixes (found by actually playing it)**
+- The header links overflowed on a 375px phone ("Methodology" was cut off). Replaced them with a Menu button below the tablet breakpoint.
+- Starting a case or reaching the debrief kept the previous scroll position, so the player could open halfway down the page. Now each stage starts at the top, and moving keyboard focus no longer makes the page jump.
+- Pressing "Skip animation" during the rewind left the playhead stuck mid-tape (it read 2008, not 2011), because a spring animation was still running. Fixed by stopping it on skip.
+- A few buttons were missing `type="button"`. Harmless today, but they would submit a form if one were ever wrapped around them.
+- Resume after refresh was tested mid-decision: the checkpoint, step, confidence and so-what text all came back.
+
+**Known tradeoff**
+- A mistyped case URL shows the 404 page, but the HTTP status is 200, because the page starts streaming before it knows the case doesn't exist. Next.js adds a `noindex` tag, so search engines still ignore it. Fixing the status would mean blocking every case page on the URL, which slows down navigation.
+
+**What to understand from this phase**
+- Testing in a real browser found four bugs that no unit test would have: overflow, scroll position, an animation race, and button types. Tests prove the logic; only using the thing proves the experience.
+
+## Phase 5a: Fujifilm case ("After Film")
+
+- Sources: Fujifilm annual reports for 2003 to 2008, as PDFs from annualreports.com, turned into text locally so every figure could be searched for. Kodak's 8-K and 10-K, Konica Minolta's press releases, and Fujifilm's results for the year to March 2025.
+- Design: 5 checkpoints from September 2003 to February 2008, 26 evidence cards (5 of them red herrings), and 3 decisions: strategic direction, how deep to restructure, and where to invest next.
+- Fact check: every figure was searched for in the source text. This caught two claims, which were removed:
+  - A Kodak dividend comparison that was wrong.
+  - A 2004 U.S. film decline seen only in a summary.
+  - It also caught one misread number: a ¥20.9B "staff charge" that was really a percentage.
+  - Details are in `docs/research/fujifilm-verify.md`.
+- `npm run check` passes: lint, types, validation and 52 tests.
+
+## Phase 5b: UX pass on the decision flow, plus motion
+
+Feedback from playing the Fujifilm case: the decision felt complicated, moving between steps was easy to miss, and the site felt static.
+
+- **Decision flow, reordered:** Choose, then Who wins, then Evidence, then Commit. Picking a side first is how people naturally think. The stakeholder tagging then tests that choice and flags "your pick".
+- **Stakeholders one at a time:** the full grid of people and options is gone. You see one person at a time, with what they want. Finishing a person moves you on to the next unfinished one after a short pause, and a row of dots shows who is done.
+- **Step changes you can't miss:**
+  - A highlight slides to the active step, and finished steps show a tick.
+  - Content slides in the direction you are moving.
+  - The main button names the next step ("Next: Evidence →").
+  - A line next to it says exactly what is missing ("Tag 4 more").
+- **Commit step:** a summary of your call with a Change link, a confidence slider with a word label ("Leaning this way"), and a progress bar for the so-what.
+- **Motion and atmosphere:**
+  - A drifting grid background with a cursor spotlight.
+  - Three slow pools of colour.
+  - Gradient text in the hero.
+  - Gradient primary buttons.
+  - Cards that lift on hover with a gradient edge.
+  - Staggered entrances, sections that rise as you scroll, and small looping illustrations.
+- **Rules followed (apple-design skill):**
+  - Springs with no overshoot.
+  - Enter and exit along the same path.
+  - Only transform and opacity are animated.
+  - Background loops are slow (38 to 54 seconds).
+  - With reduced motion on, slides become cross-fades and the background goes still.
+  - No spotlight on touch screens.
+- **Contrast:** the white button text is checked at 5.7:1 and 5.4:1. Each gradient text stop passes 3:1 for large text in both themes.
+- **Layout:** the decision panel's layout follows its own width (container queries), so it works in the narrow side column and on phones.
+- **Checked in the browser:** desktop dark and mobile light. Draft progress survives a reload with the new step order.
