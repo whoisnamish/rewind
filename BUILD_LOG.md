@@ -226,3 +226,10 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - New mark: six notched arrows around a hexagon, all running counter-clockwise like a tape winding back. Navy on a yellow tile.
 - The style (flat, chunky, sharp-cornered shapes on yellow) came from a reference logo the user liked. I drew an original mark rather than copying it, because the reference is another company's brand.
 - One source of truth in `lib/brand.ts`. The header lockup, favicon (`app/icon.svg`, `favicon.ico`, `apple-icon.png`), share images and the SVGs in `public/brand/` all draw from it.
+
+## Phase 5i: home intro
+- First visit to the home page in a session opens with a short intro on black. The six arrows of the mark draw themselves, fill in, the yellow tile settles behind them, and "Rewind" tracks in below.
+- The transition comes out of the logo itself. The tile dissolves, the hexagon in the middle of the ring turns into a window onto the home page, and the ring zooms past the edges of the screen while the hero and header rise in on their usual stagger.
+- How it works: a tiny inline script in the layout decides before first paint whether to play (only on "/", once per session, not for links to a section), so the page never flashes first. The hero's rise animations wait, paused, until the logo opens. The black layer is one SVG path with a hexagon cut out of it, scaled together with the ring. Only transform and opacity animate. The overlay unmounts when it finishes.
+- Click, tap, scroll or any key skips to the reveal (about 1.5 seconds). Reduced motion gets the finished logo and a plain cross-fade in about a second. If the script ever fails, the page shows itself after 9 seconds.
+- Bug found while testing: motion scales SVG groups around their own bounding box, so my fixed origin pointed at the corner of the black layer and the zoom swept the window off screen. Fixed by centring every animated group on the logo.

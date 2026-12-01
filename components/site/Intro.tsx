@@ -1,0 +1,192 @@
+'use client';
+
+import { animate, type AnimationSequence } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { BRAND, MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
+
+/**
+ * First-visit intro on the home page. One continuous sequence:
+ *   1. on black, the six arrows of the mark draw themselves, fill, and the tile settles in behind them
+ *   2. "Rewind" tracks in below, and the full logo holds for a beat
+ *   3. the tile dissolves, so the home page shows through the hexagon at the centre of the ring,
+ *      then the ring zooms past the edges of the screen and the hero rises in behind it.
+ *
+ * Whether it plays is decided before first paint by INTRO_SCRIPT (lib/intro.ts, run from the root layout): only on "/",
+ * once per browser session, and never on a link to a section. Everything that moves is transform or
+ * opacity. Click, tap, scroll or any key skips straight to the reveal. Reduced motion gets a short fade.
+ */
+
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
+const WORD = 'Rewind'.split('');
+
+// The see-through hexagon at the centre of the ring, in tile units (the tile is 48x48).
+// Pointy-top like the ring and flush with its inside edge, so no arrow tip hangs over the page.
+const HOLE_R = 9.0;
+const HOLE = Array.from({ length: 6 }, (_, k) => {
+  const a = ((60 * k + 30) * Math.PI) / 180;
+  return `${(24 + HOLE_R * Math.cos(a)).toFixed(2)} ${(24 + HOLE_R * Math.sin(a)).toFixed(2)}`;
+});
+const HOLE_APOTHEM = HOLE_R * Math.cos(Math.PI / 6);
+// A big black square with that hexagon cut out (even-odd). Covers any screen at scale 1, and is
+// centred on the tile so its box centre (motion scales SVG around fill-box centre) is the logo's centre.
+const CURTAIN = `M-600 -600H648V648H-600Z M${HOLE.join(' L')}Z`;
+
+export function Intro() {
+  const [active, setActive] = useState(true);
+  const root = useRef<HTMLDivElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    if (html.dataset.intro !== 'play') return; // CSS keeps the overlay hidden
+    const el = root.current!;
+    const q = <T extends Element>(s: string) => el.querySelector(s) as T;
+    const qa = (s: string) => Array.from(el.querySelectorAll(s));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let stopped = false;
+    let current: { complete: () => void; stop: () => void } | null = null;
+    const timers: number[] = [];
+    let skip: () => void = () => {};
+    let skipped = false; // once skipped, the build-up and the hold are both cut short
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        if (skipped) return resolve();
+        const t = window.setTimeout(resolve, ms);
+        timers.push(t);
+        skip = () => {
+          clearTimeout(t);
+          resolve();
+        };
+      });
+    const play = (seq: AnimationSequence) => {
+      const controls = animate(seq);
+      current = controls;
+      skip = () => controls.complete();
+      return controls.then(() => undefined);
+    };
+
+    const reveal = () => {
+      html.dataset.intro = 'reveal';
+    };
+    const finish = () => {
+      if (stopped) return;
+      html.dataset.intro = 'done';
+      setActive(false);
+    };
+
+    async function run() {
+      if (reduced) {
+        // The finished logo, a short hold, then a plain cross-fade to the page.
+        for (const n of qa('[data-a="tile"], [data-a="navy"], [data-a="char"], [data-a="logo"]')) (n as HTMLElement).style.opacity = '1';
+        (q('[data-a="stroke"]') as HTMLElement).style.opacity = '0';
+        await wait(700);
+        if (stopped) return;
+        reveal();
+        await play([[el, { opacity: 0 }, { duration: 0.4, ease: 'easeOut' }]]);
+        return finish();
+      }
+
+      // 1 and 2: draw, fill, settle, wordmark.
+      await play([
+        [q('[data-a="logo"]'), { opacity: [0, 1], scale: [0.9, 1] }, { duration: 1.5, ease: EASE_OUT, at: 0 }],
+        ...qa('[data-a="stroke"] path').map(
+          (p, i): AnimationSequence[number] => [p, { strokeDashoffset: [1, 0] }, { duration: 0.75, ease: EASE_IN_OUT, at: 0.1 + i * 0.08 }],
+        ),
+        [q('[data-a="yellow"]'), { opacity: [0, 1] }, { duration: 0.45, ease: EASE_OUT, at: 0.8 }],
+        [q('[data-a="stroke"]'), { opacity: [1, 0] }, { duration: 0.3, ease: EASE_OUT, at: 1.0 }],
+        [q('[data-a="tile"]'), { opacity: [0, 1], scale: [0.86, 1] }, { duration: 0.6, ease: EASE_OUT, at: 1.05 }],
+        [q('[data-a="navy"]'), { opacity: [0, 1] }, { duration: 0.45, ease: EASE_OUT, at: 1.12 }],
+        ...qa('[data-a="char"]').map(
+          (c, i): AnimationSequence[number] => [
+            c,
+            { opacity: [0, 1], x: [`${(i - 2.5) * 0.14}em`, '0em'] },
+            { duration: 0.8, ease: EASE_OUT, at: 1.4 + i * 0.035 },
+          ],
+        ),
+      ]);
+      if (stopped) return;
+      await wait(450); // the hold
+      if (stopped) return;
+
+      // 3: the page appears through the logo.
+      el.style.background = 'transparent'; // the curtain path is black too, so nothing changes on screen
+      const box = svg.current!.getBoundingClientRect();
+      const apothemPx = (HOLE_APOTHEM / 48) * box.width;
+      const halfDiagonal = Math.hypot(window.innerWidth, window.innerHeight) / 2;
+      const zoom = (halfDiagonal / apothemPx) * 1.08;
+      timers.push(window.setTimeout(reveal, 620));
+      await play([
+        [q('[data-a="word"]'), { opacity: 0, y: -6 }, { duration: 0.35, ease: EASE_OUT, at: 0 }],
+        [q('[data-a="navy"]'), { opacity: 0 }, { duration: 0.35, ease: EASE_OUT, at: 0 }],
+        [q('[data-a="tile"]'), { opacity: 0, scale: 0.92 }, { duration: 0.45, ease: EASE_OUT, at: 0.05 }],
+        [q('[data-a="zoom"]'), { scale: [1, zoom] }, { duration: 1.15, ease: [0.7, 0, 0.25, 1], at: 0.3 }],
+        [q('[data-a="logo"]'), { opacity: 0 }, { duration: 0.5, ease: 'easeIn', at: 0.6 }],
+        [el, { opacity: 0 }, { duration: 0.3, ease: 'easeOut', at: 1.2 }],
+      ]);
+      finish();
+    }
+
+    // Any interaction skips ahead. During the build-up that means jumping to the end of the current
+    // step; the reveal itself is short enough to let finish.
+    let skipping = false;
+    const onInteract = () => {
+      if (skipping) return;
+      skipping = true;
+      skipped = true;
+      skip();
+      timers.push(window.setTimeout(() => (skipping = false), 50));
+    };
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
+    for (const e of events) window.addEventListener(e, onInteract, { passive: true });
+
+    run();
+    return () => {
+      stopped = true;
+      current?.stop();
+      for (const t of timers) clearTimeout(t);
+      for (const e of events) window.removeEventListener(e, onInteract);
+    };
+  }, []);
+
+  if (!active) return null;
+
+  return (
+    <div ref={root} className="intro" aria-hidden="true">
+      <svg ref={svg} className="intro-mark" viewBox="0 0 48 48" overflow="visible">
+        <g data-a="zoom" style={{ transformOrigin: 'center' }}>
+          <path d={CURTAIN} fill="#000" fillRule="evenodd" />
+          <g data-a="logo" style={{ transformOrigin: 'center', opacity: 0 }}>
+            <rect data-a="tile" width="48" height="48" rx="11" fill={BRAND.yellow} style={{ transformOrigin: 'center', opacity: 0 }} />
+            <g transform={MARK_TRANSFORM}>
+              <g data-a="stroke" fill="none" stroke={BRAND.yellow} strokeWidth="0.9" strokeLinejoin="round">
+                {MARK_PATHS.map((d) => (
+                  <path key={d} d={d} pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
+                ))}
+              </g>
+              <g data-a="yellow" fill={BRAND.yellow} style={{ opacity: 0 }}>
+                {MARK_PATHS.map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+              <g data-a="navy" fill={BRAND.navy} style={{ opacity: 0 }}>
+                {MARK_PATHS.map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <p data-a="word" className="intro-word">
+        {WORD.map((c, i) => (
+          <span key={i} data-a="char" className="inline-block" style={{ opacity: 0 }}>
+            {c}
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}

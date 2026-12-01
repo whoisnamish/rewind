@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { Backdrop } from '@/components/site/Backdrop';
+import { INTRO_SCRIPT } from '@/lib/intro';
 import { SITE } from '@/lib/site';
 import { cases } from '@/lib/content/cases';
 import './globals.css';
@@ -33,8 +34,10 @@ const FIGURES = [
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col text-label">
+        {/* Decides before first paint whether the home intro plays, so the page never flashes first. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <Backdrop figures={FIGURES} />
         <a href="#main" className="skip-link">
           Skip to content
