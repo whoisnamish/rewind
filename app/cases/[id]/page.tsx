@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { cases, getCase } from '@/lib/content/cases';
 import { CasePlayer } from '@/components/player/CasePlayer';
+import { buddyHint } from '@/lib/buddy';
 
 export const ensureStatic = 'navigation';
 
@@ -35,5 +36,12 @@ async function CaseLoader({ params }: { params: Promise<{ id: string }> }) {
   if (!c) notFound();
   const i = cases.indexOf(c);
   const next = cases[(i + 1) % cases.length];
-  return <CasePlayer c={c} nextCase={next.id !== c.id ? { id: next.id, title: next.meta.title } : undefined} />;
+  const hint = buddyHint(c.id);
+  return (
+    <>
+      {/* The cursor buddy reads this and says it once when the page opens (components/site/Buddy.tsx). */}
+      {hint && <span hidden data-buddy-intro={hint} />}
+      <CasePlayer c={c} nextCase={next.id !== c.id ? { id: next.id, title: next.meta.title } : undefined} />
+    </>
+  );
 }

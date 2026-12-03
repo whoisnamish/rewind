@@ -240,3 +240,9 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - To stay fair, only one person is named: the partner who pleaded guilty to deleting records. Everyone else is described by role. The case also says plainly that the firm's leadership did not direct the deletions, and that Purdue never used the overdose-rebate idea.
 - cdc.gov didn't load from my machine, so I checked the CDC figures against Wayback Machine copies. Three sentences went further than the source said, and I rewrote them. Notes are in `docs/research/mckinsey-purdue-verify.md`.
 - The case passed validation and the no-lookahead check on its first run.
+
+## Phase 6b: cursor buddy
+- A small green pointer now trails the mouse on desktop, in the site's "wins" green. The idea came from heyclicky's on-screen buddy. The normal cursor stays, and the buddy follows just below and to the right of it on a soft spring.
+- It speaks up in a speech bubble. Point at the McKinsey case in the library and it says Dentsu and Tokyo 2020 is the next Advisor's Dilemma. Open the McKinsey case and it says the same once, for about five seconds. The tips live in `lib/buddy.ts`, keyed by case.
+- Near the right or bottom edge the bubble flips so it stays on screen. It only appears with a real mouse (no phones or tablets) and is hidden during the home intro and in forced-colours mode. Reduced motion drops the trailing spring. Screen readers get the same tip as hidden text on the case page.
+- A snag while testing: the dev server kept serving an old copy of the stylesheet, so the new styles seemed missing. Clearing the `.next` dev cache fixed it.

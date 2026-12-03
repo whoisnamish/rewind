@@ -364,3 +364,58 @@ html[data-intro='reveal'] .site-header { animation: intro-header 900ms cubic-bez
   }
   .pressable:active { transform: none; }
 }
+
+/* Cursor buddy (components/site/Buddy.tsx): a green pointer that trails the mouse. */
+.buddy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 0 0;
+}
+.buddy-pointer path {
+  fill: var(--benefits);
+  stroke: var(--bg);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.buddy-pointer {
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.25));
+}
+.buddy-bubble {
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  width: max-content;
+  max-width: 17rem;
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--benefits);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  box-shadow: var(--shadow-md);
+  transform-origin: 0 0;
+}
+.buddy-flip-x .buddy-bubble {
+  left: auto;
+  right: 6px;
+  border-radius: 14px 4px 14px 14px;
+  transform-origin: 100% 0;
+}
+.buddy-flip-y .buddy-bubble {
+  top: auto;
+  bottom: 30px;
+}
+html[data-intro='play'] .buddy {
+  display: none;
+}
+@media (forced-colors: active) {
+  .buddy {
+    display: none;
+  }
+}

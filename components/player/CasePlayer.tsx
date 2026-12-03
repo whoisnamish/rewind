@@ -15,6 +15,7 @@ import { StakeholderBoard } from './StakeholderBoard';
 import { DecisionFlow, emptyDraft } from './DecisionFlow';
 import { RewindReveal } from './RewindReveal';
 import { Debrief } from './Debrief';
+import { buddyHint } from '@/lib/buddy';
 
 type Tab = 'evidence' | 'stakeholders' | 'decide';
 
@@ -254,7 +255,10 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
       <p className="t-eyebrow text-accent">
         {c.category === 'advisors-dilemma' ? "Bonus case · Advisor's Dilemma" : 'Case'} · {c.meta.industry}
       </p>
-      <h1 className="t-display mt-2">{c.meta.title}</h1>
+      <h1 className="t-display mt-2" data-buddy={buddyHint(c.id)}>
+        {c.meta.title}
+      </h1>
+      {buddyHint(c.id) && <p className="sr-only">{buddyHint(c.id)}</p>}
       <p className="t-footnote mt-3 text-label-2">
         {c.meta.era} · {c.meta.region} · {c.meta.difficulty} · about {c.meta.estimatedMinutes} minutes
       </p>
