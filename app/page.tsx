@@ -3,12 +3,14 @@ import { cases, teaserOf } from '@/lib/content/cases';
 import { CaseVisual } from '@/components/visual/CaseVisual';
 import { Marquee, type MarqueeItem } from '@/components/visual/Marquee';
 import { Intro } from '@/components/site/Intro';
+import { HomeGuide } from '@/components/site/PageGuides';
 
 export default function Home() {
   const featured = cases[0];
   return (
     <>
       <Intro />
+      <HomeGuide featured={featured.id} titles={Object.fromEntries(cases.map((c) => [c.id, c.meta.title]))} />
       <section className="relative isolate -mt-16 flex min-h-svh flex-col items-center justify-center overflow-hidden px-4 pt-36 pb-20 text-center sm:px-6">
         <div className="hero-beam -z-10" aria-hidden="true" />
         <div className="hero-beam hero-beam-2 -z-10" aria-hidden="true" />
@@ -36,11 +38,11 @@ export default function Home() {
         </ul>
 
         <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ ['--i' as string]: 3 }}>
-          <Link href={`/cases/${featured.id}`} className="pressable t-headline inline-flex min-h-12 items-center gap-3 rounded-full btn-primary py-1.5 pr-1.5 pl-6">
+          <Link id="home-start" href={`/cases/${featured.id}`} className="pressable t-headline inline-flex min-h-12 items-center gap-3 rounded-full btn-primary py-1.5 pr-1.5 pl-6">
             Start a case
             <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[var(--on-hi)] text-[var(--hi-2)]">→</span>
           </Link>
-          <Link href="/cases" className="pressable t-headline inline-flex min-h-12 items-center rounded-full border border-label-3/50 bg-surface/40 px-6 backdrop-blur hover:border-label-2">
+          <Link id="home-library" href="/cases" className="pressable t-headline inline-flex min-h-12 items-center rounded-full border border-label-3/50 bg-surface/40 px-6 backdrop-blur hover:border-label-2">
             Browse the library
           </Link>
         </div>

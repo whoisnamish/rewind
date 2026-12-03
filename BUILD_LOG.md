@@ -252,3 +252,8 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Added `content/cases/dentsu-tokyo2020.json`: 4 checkpoints, 3 decisions (how to sell sponsorships, how to help with test-event contracts, how to answer the charges), 13 dated sources.
 - Only people convicted are named as having rigged bids. Takahashi's bribery case is described as an arrest he denies.
 - The buddy now points McKinsey players to Dentsu and Dentsu players back to McKinsey.
+
+## Phase 6d: guide cursor
+
+- Replaced the trailing cursor buddy with a guide cursor (`components/site/GuideCursor.tsx`, `lib/guide.ts`). Any component calls `showGuide({ target, text })` or renders `<Guide>`; the green pointer fades in, glides to the target on two no-bounce springs, opens its bubble and types the hint, then leaves after 5 seconds, on a click or on Esc. It stays pinned while scrolling, never blocks clicks, keeps the bubble on screen, and is announced to screen readers. Reduced motion shows it at the target with the full text.
+- Hints across the site, personalised from this browser's progress: home (new visitor vs welcome back), library (the case you left half-done), record, and inside a case (spoiler check, objective, dated evidence, each decision, advancing, looking back, the rewind and the debrief). Most show once per tab session.

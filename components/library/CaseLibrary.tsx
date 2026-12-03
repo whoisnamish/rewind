@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CaseSummary } from '@/lib/content/cases';
 import { load, type StoreData } from '@/lib/storage/store';
 import { buddyHint } from '@/lib/buddy';
+import { LibraryGuide } from '@/components/site/PageGuides';
 
 type Status = { label: string; best?: number };
 
@@ -31,6 +32,7 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
 
   return (
     <>
+      <LibraryGuide firstId={shown[0]?.id} titles={Object.fromEntries(items.map((i) => [i.id, i.meta.title]))} />
       <div className="mt-8 flex flex-wrap items-end gap-4">
         <Filter label="Industry" value={industry} options={industries} onChange={setIndustry} />
         <Filter label="Difficulty" value={difficulty} options={difficulties} onChange={setDifficulty} />
@@ -43,7 +45,7 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
           const s = status(c.id);
           return (
             <li key={c.id} className="rise" style={{ ['--i' as string]: i }}>
-              <Link href={`/cases/${c.id}`} data-buddy={buddyHint(c.id)} className="card card-hover group grid h-full gap-6 p-6 lg:grid-cols-[1fr_minmax(0,0.9fr)]">
+              <Link href={`/cases/${c.id}`} data-guide={buddyHint(c.id)} data-case-id={c.id} className="card card-hover group grid h-full gap-6 p-6 lg:grid-cols-[1fr_minmax(0,0.9fr)]">
                 <div className="flex flex-col">
                 <div className="flex items-center justify-between gap-3">
                   <p className="t-eyebrow text-accent">{c.category === 'advisors-dilemma' ? "Bonus · Advisor's Dilemma" : c.meta.industry}</p>

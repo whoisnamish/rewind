@@ -16,6 +16,7 @@ import { DecisionFlow, emptyDraft } from './DecisionFlow';
 import { RewindReveal } from './RewindReveal';
 import { Debrief } from './Debrief';
 import { buddyHint } from '@/lib/buddy';
+import { Guide } from '@/components/site/Guide';
 
 type Tab = 'evidence' | 'stakeholders' | 'decide';
 
@@ -106,8 +107,25 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     window.scrollTo({ top: 0 });
   };
 
-  if (stage === 'rewind') return <RewindReveal c={c} answers={p.answers} onDone={() => { setStage('debrief'); window.scrollTo({ top: 0 }); }} />;
-  if (stage === 'debrief' || p.finished) return <Debrief c={c} progress={p} onProgress={update} onReplay={replay} nextCase={nextCase} />;
+  if (stage === 'rewind')
+    return (
+      <>
+        <Guide target="#rewind-h" delay={1200} text={`This is what really happened in ${c.meta.title}. Watch how it lines up with your calls.`} />
+        <RewindReveal c={c} answers={p.answers} onDone={() => { setStage('debrief'); window.scrollTo({ top: 0 }); }} />
+      </>
+    );
+  if (stage === 'debrief' || p.finished)
+    return (
+      <>
+        <Guide
+          target="#lesson-h"
+          delay={1500}
+          once={`debrief-${c.id}`}
+          text={buddyHint(c.id) ?? (nextCase ? `Ready for another? ${nextCase.title} is next in the library.` : 'Replay it any time to try a different call.')}
+        />
+        <Debrief c={c} progress={p} onProgress={update} onReplay={replay} nextCase={nextCase} />
+      </>
+    );
 
   const draft = pendingDecision ? (p.draft?.decisionId === pendingDecision.id ? p.draft : emptyDraft(pendingDecision)) : undefined;
   const showDecide = !!pendingDecision && viewing === p.reached;
@@ -118,8 +136,24 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     ...(showDecide ? [{ id: 'decide' as Tab, label: 'Decide' }] : []),
   ];
 
+  // The guide cursor's hint for this moment in the case.
+  const decisionNo = pendingDecision ? c.decisions.indexOf(pendingDecision) + 1 : 0;
+  const nextCp = c.checkpoints[p.reached + 1];
+  const guide =
+    viewing < p.reached
+      ? { target: '#back-btn', once: `back-${c.id}`, text: "You're looking back. Your calls here stay locked." }
+      : pendingDecision
+        ? { target: '#decide-btn', once: `decide-${c.id}-${pendingDecision.id}`, delay: p.reached === 0 ? 6500 : 900, text: `Decision ${decisionNo} of ${c.decisions.length}. Read the evidence, then make your call here.` }
+        : isLast
+          ? { target: '#advance-btn', once: `last-${c.id}`, text: 'All your calls are locked. Rewind the tape to see what really happened.' }
+          : { target: '#advance-btn', once: `adv-${c.id}-${p.reached}`, text: `Done here? Jump ahead to ${formatDate(nextCp.date, 'month')}.` };
+
   return (
     <div className="mx-auto max-w-[88rem] px-4 pb-32 sm:px-6">
+      {p.reached === 0 && viewing === 0 && (
+        <Guide target="#h-evidence" once={`evidence-${c.id}`} text={`Every card is dated. You only see what was known by ${formatDate(viewedCp.date, 'month')}.`} />
+      )}
+      <Guide key={guide.once} {...guide} />
       {!canSave && (
         <p role="status" className="t-footnote mt-4 rounded-xl bg-warn-soft px-3 py-2">
           Your browser is blocking storage, so progress won&apos;t be saved if you leave this page. Everything else works.
@@ -230,15 +264,15 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
                   : `Next: ${formatDate(c.checkpoints[p.reached + 1].date, 'month')}`}
           </p>
           {viewing < p.reached ? (
-            <button type="button" onClick={() => setViewing(p.reached)} className="pressable t-subhead min-h-11 shrink-0 rounded-full bg-surface-2 px-5 font-semibold">
+            <button id="back-btn" type="button" onClick={() => setViewing(p.reached)} className="pressable t-subhead min-h-11 shrink-0 rounded-full bg-surface-2 px-5 font-semibold">
               Back to now
             </button>
           ) : pendingDecision ? (
-            <button type="button" onClick={() => { setTab('decide'); document.getElementById('panel-decide')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
+            <button id="decide-btn" type="button" onClick={() => { setTab('decide'); document.getElementById('panel-decide')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
               Decide
             </button>
           ) : (
-            <button type="button" onClick={advance} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
+            <button id="advance-btn" type="button" onClick={advance} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
               {isLast ? 'Rewind the tape' : 'Advance in time'}
             </button>
           )}
@@ -255,10 +289,12 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
       <p className="t-eyebrow text-accent">
         {c.category === 'advisors-dilemma' ? "Bonus case · Advisor's Dilemma" : 'Case'} · {c.meta.industry}
       </p>
-      <h1 className="t-display mt-2" data-buddy={buddyHint(c.id)}>
-        {c.meta.title}
-      </h1>
-      {buddyHint(c.id) && <p className="sr-only">{buddyHint(c.id)}</p>}
+      <h1 className="t-display mt-2">{c.meta.title}</h1>
+      {spoiler ? (
+        <Guide target="#brief-objective" delay={900} text={`It's ${formatDate(c.brief.date, 'month')}. This is your goal, so keep it in view.`} />
+      ) : (
+        <Guide target="#spoiler-h" delay={1200} once={`spoiler-${c.id}`} text={`Quick check before you step into ${c.meta.company.split(",")[0]}. Your answer only tags your record.`} />
+      )}
       <p className="t-footnote mt-3 text-label-2">
         {c.meta.era} · {c.meta.region} · {c.meta.difficulty} · about {c.meta.estimatedMinutes} minutes
       </p>
@@ -266,7 +302,7 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
       {!spoiler ? (
         <fieldset className="card mt-10 p-5 sm:p-6">
           <legend className="sr-only">Spoiler check</legend>
-          <h2 className="t-title-3">Before you start: do you already know how this story ended?</h2>
+          <h2 id="spoiler-h" className="t-title-3">Before you start: do you already know how this story ended?</h2>
           <p className="t-subhead mt-1 text-label-2">Be honest. It doesn&apos;t change your score, but it lets your record compare spoiled and unspoiled play.</p>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             {([
@@ -290,7 +326,7 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
               <IconTile name="mark" />
               <div>
                 <p className="t-eyebrow text-accent">Your objective</p>
-                <p className="t-headline mt-1.5">{c.brief.objective}</p>
+                <p id="brief-objective" className="t-headline mt-1.5">{c.brief.objective}</p>
                 <p className="t-footnote mt-2 text-label-2">Asked by {c.brief.askedBy}. Keep it in view.</p>
               </div>
             </div>

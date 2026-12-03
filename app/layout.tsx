@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { Backdrop } from '@/components/site/Backdrop';
-import { Buddy } from '@/components/site/Buddy';
+import { GuideCursor } from '@/components/site/GuideCursor';
 import { INTRO_SCRIPT } from '@/lib/intro';
 import { SITE } from '@/lib/site';
 import { cases } from '@/lib/content/cases';
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
         </main>
         <SiteFooter />
-        <Buddy />
+        <GuideCursor />
         <Analytics />
       </body>
     </html>

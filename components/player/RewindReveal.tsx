@@ -74,7 +74,7 @@ export function RewindReveal({ c, answers, onDone }: { c: Case; answers: Decisio
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <p className="t-eyebrow text-accent">The rewind</p>
-      <h1 className="t-title-1 mt-1">What actually happened</h1>
+      <h1 id="rewind-h" className="t-title-1 mt-1">What actually happened</h1>
 
       {/* The tape */}
       <div className="card mt-8 px-5 pt-10 pb-6" aria-hidden="true">

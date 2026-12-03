@@ -365,7 +365,7 @@ html[data-intro='reveal'] .site-header { animation: intro-header 900ms cubic-bez
   .pressable:active { transform: none; }
 }
 
-/* Cursor buddy (components/site/Buddy.tsx): a green pointer that trails the mouse. */
+/* Guide cursor (components/site/GuideCursor.tsx): a green pointer that glides to a target and types a hint. */
 .buddy {
   position: fixed;
   top: 0;
