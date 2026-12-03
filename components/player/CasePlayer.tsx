@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Case } from '@/lib/schema/case';
 import { evidenceUpTo, formatDate, stakeholdersAt } from '@/lib/player/visibility';
@@ -103,6 +103,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     haptic('success');
     update({ ...p, answers: [...p.answers.filter((x) => x.decisionId !== a.decisionId), a], draft: undefined });
     setTab('evidence');
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   };
 
   const replay = () => {
@@ -135,12 +136,11 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
 
   const draft = pendingDecision ? (p.draft?.decisionId === pendingDecision.id ? p.draft : emptyDraft(pendingDecision)) : undefined;
   const showDecide = !!pendingDecision && viewing === p.reached;
-  const hasSide = (showDecide && !!draft && !!pendingDecision) || (!!lockedAnswer && !!lockedHere);
-  const tabs: { id: Tab; label: string }[] = [
-    { id: 'evidence', label: 'Evidence' },
-    { id: 'stakeholders', label: 'Stakeholders' },
-    ...(showDecide ? [{ id: 'decide' as Tab, label: 'Decide' }] : []),
-  ];
+  const deciding = showDecide && tab === 'decide';
+  const openPage = (page: 'read' | 'decide') => {
+    setTab(page === 'decide' ? 'decide' : 'evidence');
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  };
 
   // The guide cursor's hint for this moment in the case.
   const decisionNo = pendingDecision ? c.decisions.indexOf(pendingDecision) + 1 : 0;
@@ -200,65 +200,59 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
           </motion.header>
         </AnimatePresence>
 
-        {/* Mobile: segmented control. Desktop: side-by-side panels. */}
-        <div role="tablist" aria-label="Case panels" className="mt-6 grid grid-flow-col gap-1 rounded-[10px] bg-surface-2 p-0.5 lg:hidden">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-selected={tab === t.id}
-              aria-controls={`panel-${t.id}`}
-              onClick={() => setTab(t.id)}
-              className={`pressable t-footnote min-h-9 rounded-lg font-semibold ${tab === t.id ? 'bg-surface shadow-sm' : 'text-label-2'}`}
-            >
-              {t.label}
-              {t.id === 'decide' && <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" aria-hidden="true" />}
+        {deciding && draft && pendingDecision ? (
+          /* Page 2: only the decision. The facts are one tap away. */
+          <div id="panel-decide" className="mx-auto mt-6 max-w-3xl">
+            <button type="button" onClick={() => openPage('read')} className="pressable t-subhead mb-3 min-h-11 rounded-full px-3 font-semibold text-accent">
+              ← Back to the facts
             </button>
-          ))}
-        </div>
-
-        <div className={`mt-6 grid gap-8 xl:gap-10 ${hasSide ? 'lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]' : ''}`}>
-          <section id="panel-evidence" aria-labelledby="h-evidence" className={tab === 'evidence' ? '' : 'hidden lg:block'}>
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="h-evidence" className="t-title-3">Evidence</h2>
-              <div className="grid grid-cols-2 gap-1 rounded-[10px] bg-surface-2 p-0.5" role="radiogroup" aria-label="Which evidence to show">
-                {(['checkpoint', 'all'] as const).map((s) => (
-                  <button key={s} type="button" role="radio" aria-checked={scope === s} onClick={() => setScope(s)} className={`pressable t-caption min-h-8 rounded-lg px-3 font-semibold ${scope === s ? 'bg-surface shadow-sm' : 'text-label-2'}`}>
-                    {s === 'checkpoint' ? 'This checkpoint' : `All so far (${allEvidence.length})`}
-                  </button>
+            <DecisionFlow c={c} decision={pendingDecision} evidence={allEvidence} draft={draft} onDraft={(d) => update({ ...p, draft: d })} onLock={lock} />
+          </div>
+        ) : (
+          /* Page 1: everything you need to know, then one button to the decision. */
+          <>
+            <section id="panel-evidence" aria-labelledby="h-evidence" className="mt-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h2 id="h-evidence" className="t-title-3">The facts</h2>
+                <div className="grid grid-cols-2 gap-1 rounded-[10px] bg-surface-2 p-0.5" role="radiogroup" aria-label="Which facts to show">
+                  {(['checkpoint', 'all'] as const).map((s) => (
+                    <button key={s} type="button" role="radio" aria-checked={scope === s} onClick={() => setScope(s)} className={`pressable t-caption min-h-8 rounded-lg px-3 font-semibold ${scope === s ? 'bg-surface shadow-sm' : 'text-label-2'}`}>
+                      {s === 'checkpoint' ? 'New this time' : `Everything so far (${allEvidence.length})`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {shownEvidence.map((e) => (
+                  <EvidenceCard key={e.id} e={e} sources={sources} isNew={scope === 'all' && e.checkpointIndex === viewing && viewing > 0} />
                 ))}
               </div>
-            </div>
-            <div className={`grid gap-3 ${hasSide ? '' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
-              {shownEvidence.map((e) => (
-                <EvidenceCard key={e.id} e={e} sources={sources} isNew={scope === 'all' && e.checkpointIndex === viewing && viewing > 0} />
-              ))}
-            </div>
-          </section>
+            </section>
 
-          {hasSide && <div className="space-y-8">
-            {showDecide && draft && pendingDecision && (
-              <div id="panel-decide" className={tab === 'decide' ? '' : 'hidden lg:block'}>
-                <DecisionFlow c={c} decision={pendingDecision} evidence={allEvidence} draft={draft} onDraft={(d) => update({ ...p, draft: d })} onLock={lock} />
-              </div>
-            )}
+            <section id="panel-stakeholders" aria-labelledby="h-stakeholders" className="mt-10">
+              <h2 id="h-stakeholders" className="t-title-3 mb-3">The people involved</h2>
+              <StakeholderBoard people={people} />
+            </section>
+
             {lockedAnswer && lockedHere && (
-              <div className="card p-4 sm:p-5">
+              <div className="card mt-10 p-4 sm:p-5">
                 <p className="t-eyebrow text-label-2">Your locked decision</p>
                 <p className="t-headline mt-1">{lockedHere.options.find((o) => o.id === lockedAnswer.optionId)?.label}</p>
                 <p className="t-subhead mt-1 text-label-2">&ldquo;{lockedAnswer.soWhat}&rdquo; · {Math.round(lockedAnswer.confidence * 100)}% confident</p>
               </div>
             )}
-          </div>}
-        </div>
 
-        {/* Full-width row so the people sit side by side instead of stacking in one column. */}
-        <section id="panel-stakeholders" aria-labelledby="h-stakeholders" className={`mt-10 ${tab === 'stakeholders' ? '' : 'hidden lg:block'}`}>
-          <h2 id="h-stakeholders" className="t-title-3 mb-3">Stakeholders</h2>
-          <StakeholderBoard people={people} />
-        </section>
+            {showDecide && (
+              <div className="mt-12 flex flex-col items-center gap-3 rounded-3xl bg-accent-soft p-6 text-center sm:p-8">
+                <p className="t-eyebrow text-accent">Decision time</p>
+                <p className="t-title-3 max-w-2xl">{pendingDecision?.question}</p>
+                <button type="button" onClick={() => openPage('decide')} className="pressable t-headline mt-2 min-h-12 rounded-full btn-primary px-6">
+                  I&apos;ve read the facts. Decide →
+                </button>
+              </div>
+            )}
+          </>
+        )}
       </div>
 
       {/* Floating action bar */}
@@ -268,7 +262,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
             {viewing < p.reached
               ? 'You are looking back. Your decisions here are locked.'
               : pendingDecision
-                ? 'Make the decision to move forward in time.'
+                ? deciding ? 'Lock in your decision to move forward in time.' : 'Read the facts, then decide.'
                 : isLast
                   ? 'All decisions are locked. Time to see what really happened.'
                   : `Next: ${formatDate(c.checkpoints[p.reached + 1].date, 'month')}`}
@@ -278,9 +272,15 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
               Back to now
             </button>
           ) : pendingDecision ? (
-            <button id="decide-btn" type="button" onClick={() => { setTab('decide'); document.getElementById('panel-decide')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
-              Decide
+            deciding ? (
+            <button id="decide-btn" type="button" onClick={() => openPage('read')} className="pressable t-subhead min-h-11 shrink-0 rounded-full bg-surface-2 px-5 font-semibold">
+              ← The facts
             </button>
+          ) : (
+            <button id="decide-btn" type="button" onClick={() => openPage('decide')} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
+              Decide →
+            </button>
+          )
           ) : (
             <button id="advance-btn" type="button" onClick={advance} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
               {isLast ? 'Rewind the tape' : 'Advance in time'}
@@ -292,8 +292,26 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   );
 }
 
+const WATCH_SECONDS = 45;
+
 function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void }) {
   const [spoiler, setSpoiler] = useState<SpoilerAnswer | null>(null);
+  const startVideo = c.videos?.find((v) => v.placement === 'start');
+  const watchKey = `rewind:watched:${c.id}`;
+  const [watched, setWatched] = useState(!startVideo);
+  useEffect(() => {
+    // Someone who already watched it in this browser isn't made to watch again.
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read browser storage after mount
+      if (localStorage.getItem(watchKey)) setWatched(true);
+    } catch {}
+  }, [watchKey]);
+  const markWatched = useCallback(() => {
+    setWatched(true);
+    try {
+      localStorage.setItem(watchKey, '1');
+    } catch {}
+  }, [watchKey]);
   return (
     <div className={`mx-auto px-4 py-12 sm:px-6 sm:py-16 ${spoiler ? 'max-w-[72rem]' : 'max-w-2xl'}`}>
       <p className="t-eyebrow text-accent">
@@ -309,14 +327,14 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
         {c.meta.era} · {c.meta.region} · {c.meta.difficulty} · about {c.meta.estimatedMinutes} minutes
       </p>
 
-      {c.videos?.filter((v) => v.placement === 'start').map((v) => (
-        <div key={v.youtubeId} className="mt-8 max-w-2xl">
+      {startVideo && (
+        <div className="mt-8 max-w-2xl">
           <p className="t-eyebrow mb-2 text-accent">Set the scene</p>
-          <VideoCard v={v} />
+          <VideoCard v={startVideo} requireSeconds={watched ? undefined : WATCH_SECONDS} onWatched={markWatched} />
         </div>
-      ))}
+      )}
 
-      {!spoiler ? (
+      {!watched ? null : !spoiler ? (
         <fieldset className="card mt-10 p-5 sm:p-6">
           <legend className="sr-only">Spoiler check</legend>
           <h2 id="spoiler-h" className="t-title-3">Before you start: do you already know how this story ended?</h2>

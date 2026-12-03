@@ -266,3 +266,6 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Spotlight mode in the case player: full screen, header, footer and floating figures hidden, room dimmed. Esc leaves.
 - Start videos: Blockbuster, Fujifilm, Dentsu and AOL open with a "Set the scene" video on the brief. Only footage from before the case starts is allowed there (`placement: "start"` plus a `recorded` date, checked by the no-lookahead validator). McKinsey has none yet: no clean pre-2013 video was found.
 - Simpler decisions: plainer step names (Choose, Who, Why, Lock in). "Who" now asks only how your own choice lands for each person, one tap each, all on one screen. Incentive scoring counts only the options you were asked about.
+- Two pages per checkpoint: page 1 is all the facts and the people, ending in an "I've read the facts. Decide" button; page 2 is only the decision, with a way back to the facts.
+- Start video is required: the case opens 45 seconds after you press play (remembered per case in this browser).
+- Timeline: checkpoints are now placed on the line by percentage, so the dots always sit on it.

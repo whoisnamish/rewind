@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { z } from 'zod';
 import type { Video } from '@/lib/schema/case';
 import { formatDate } from '@/lib/player/visibility';
@@ -9,8 +9,25 @@ import { formatDate } from '@/lib/player/visibility';
  * Click-to-play YouTube card. Nothing loads from YouTube's player until you press play,
  * and then it uses the privacy-enhanced youtube-nocookie.com domain.
  */
-export function VideoCard({ v }: { v: z.infer<typeof Video> }) {
+export function VideoCard({ v, requireSeconds, onWatched }: { v: z.infer<typeof Video>; requireSeconds?: number; onWatched?: () => void }) {
   const [playing, setPlaying] = useState(false);
+  const [left, setLeft] = useState(requireSeconds ?? 0);
+
+  // When watching is required, count down once play is pressed, then report back.
+  useEffect(() => {
+    if (!playing || !requireSeconds) return;
+    const id = window.setInterval(() => {
+      setLeft((n) => {
+        if (n <= 1) {
+          window.clearInterval(id);
+          onWatched?.();
+          return 0;
+        }
+        return n - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [playing, requireSeconds, onWatched]);
   return (
     <figure className="card overflow-hidden">
       <div className="relative aspect-video bg-surface-2">
@@ -32,6 +49,11 @@ export function VideoCard({ v }: { v: z.infer<typeof Video> }) {
           </button>
         )}
       </div>
+      {requireSeconds ? (
+        <p className="t-footnote tabular border-b border-separator bg-accent-soft px-4 py-2 font-semibold text-accent" aria-live="polite">
+          {!playing ? 'Press play to begin the case.' : left > 0 ? `Keep watching: the case opens in ${left}s` : 'Ready. Scroll down to start.'}
+        </p>
+      ) : null}
       <figcaption className="p-4">
         <p className="t-headline">{v.title}</p>
         <p className="t-footnote mt-1 text-label-2">
