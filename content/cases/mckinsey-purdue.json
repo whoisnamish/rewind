@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": 1,
+  "id": "mckinsey-purdue",
+  "category": "advisors-dilemma",
+  "meta": {
+    "title": "The Advisor's Dilemma",
+    "company": "McKinsey & Company, advising Purdue Pharma",
+    "industry": "Management consulting and pharmaceuticals",
+    "era": "2013–2018",
+    "region": "United States",
+    "difficulty": "advanced",
+    "estimatedMinutes": 20,
+    "hook": "Your client makes OxyContin. Its sales are falling, its owners want growth, and overdose deaths keep rising. The work is legal, well paid and asked for. Do you take it?"
+  },
+  "brief": {
+    "date": "2013-06-30",
+    "text": "It's mid-2013. You are a senior partner in McKinsey's pharmaceuticals practice. Purdue Pharma, a client the firm has served since 2004, makes OxyContin. In 2010 Purdue replaced it with a harder-to-crush version, and sales have fallen since. Purdue's owners want that turned around and have asked McKinsey to find out why sales are falling and how to grow them. You know Purdue's history, and you can read the same public health data as everyone else. Over the next five years you will decide what work to take on for this client, and what to do when it comes under legal fire.",
+    "askedBy": "Purdue Pharma's leadership and board",
+    "objective": "Decide what work the firm should do for Purdue, and how, in a way that serves the client without breaking the firm's own standards or harming the public."
+  },
+  "stakeholders": [
+    {
+      "id": "firm",
+      "name": "McKinsey & Company",
+      "role": "Your firm, and its partners",
+      "group": "executive",
+      "wants": "Keep a long-standing client and its fees, and protect the firm's reputation. Its published values say serving the client does not mean doing whatever the client asks.",
+      "sources": [
+        "mck-values-2013"
+      ],
+      "since": "2013-01"
+    },
+    {
+      "id": "purdue",
+      "name": "Purdue Pharma",
+      "role": "The client, maker of OxyContin",
+      "group": "customers",
+      "wants": "Stop the fall in OxyContin sales after the 2010 reformulation. A privately owned company, it pleaded guilty to misbranding OxyContin in 2007.",
+      "sources": [
+        "plea-2007"
+      ],
+      "since": "2007-05"
+    },
+    {
+      "id": "patients",
+      "name": "Patients and families",
+      "role": "People prescribed opioids, and those around them",
+      "group": "other",
+      "wants": "Real pain relief without addiction or overdose. Deaths from prescription painkillers more than tripled from 1999 to 2008.",
+      "sources": [
+        "cdc-2011"
+      ],
+      "since": "2011-11"
+    },
+    {
+      "id": "fda",
+      "name": "U.S. Food and Drug Administration",
+      "role": "Approves drugs and their labels",
+      "group": "regulator",
+      "wants": "Opioids used only where the benefits outweigh the risks. It is tightening labels and pushing abuse-deterrent versions.",
+      "sources": [
+        "fda-2013-04"
+      ],
+      "since": "2013-04"
+    },
+    {
+      "id": "states",
+      "name": "State attorneys general",
+      "role": "Enforce state consumer-protection laws",
+      "group": "regulator",
+      "wants": "Hold drug makers to account for how opioids were marketed, and recover the costs the crisis has put on their states.",
+      "sources": [
+        "ohio-2017"
+      ],
+      "since": "2017-05"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "date": "2013-06-30",
+      "title": "A client with a history",
+      "summary": "Purdue has asked for a fast look at why OxyContin sales are falling and how to raise them. Before you scope the work, here is what is public about the drug, the company and the crisis.",
+      "evidence": [
+        {
+          "id": "e-plea-2007",
+          "date": "2007-05-10",
+          "kind": "event",
+          "headline": "Purdue pleaded guilty to misbranding OxyContin in 2007",
+          "body": "In May 2007 Purdue's affiliate, the Purdue Frederick Company, pleaded guilty in federal court in Virginia to a felony of misbranding OxyContin, and three top executives pleaded guilty to misdemeanors. The U.S. Attorney said the company had played down the drug's risk of abuse and addiction. The company agreed to pay about $600 million.",
+          "stat": {
+            "value": "$600M",
+            "label": "paid by the company in 2007"
+          },
+          "sources": [
+            "plea-2007"
+          ]
+        },
+        {
+          "id": "e-cdc-2011",
+          "date": "2011-11-01",
+          "kind": "market",
+          "headline": "CDC: painkiller overdose deaths have more than tripled",
+          "body": "The CDC called prescription painkiller overdoses an epidemic. They killed nearly 15,000 people in the U.S. in 2008, more than three times the 4,000 in 1999, and now kill more people than heroin and cocaine combined.",
+          "stat": {
+            "value": "~15,000",
+            "label": "painkiller overdose deaths, 2008"
+          },
+          "sources": [
+            "cdc-2011"
+          ]
+        },
+        {
+          "id": "e-fda-reform",
+          "date": "2013-04-16",
+          "kind": "event",
+          "headline": "FDA approves 'abuse-deterrent' labeling for new OxyContin",
+          "body": "The FDA said reformulated OxyContin makes injecting it hard and snorting it less likely, and let Purdue say so on the label. It ruled that the original version was withdrawn for safety reasons and said it would not approve generic copies of it. The FDA added that abuse, including by mouth, is still possible.",
+          "sources": [
+            "fda-2013-04"
+          ],
+          "redHerring": true,
+          "whyItMisleads": "'Abuse-deterrent' sounds like 'safe to sell harder'. It only covers crushing, snorting and injecting. Swallowing the pills is still possible, and the addiction risk of the drug taken as prescribed is unchanged."
+        },
+        {
+          "id": "e-values-2013",
+          "date": "2013-01-12",
+          "kind": "event",
+          "headline": "The firm's own values: the client's interest is not the client's wish",
+          "body": "McKinsey's published values say to put the client's interest ahead of the firm's, and that this 'doesn't mean doing whatever the client asks'. They also say to stay independent and able to disagree, whatever the effect on fees.",
+          "sources": [
+            "mck-values-2013"
+          ]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "purdue",
+          "date": "2013-04-16",
+          "change": "The FDA blocks generic copies of original OxyContin, which protects Purdue's sales of the new version.",
+          "sources": [
+            "fda-2013-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "date": "2013-09-15",
+      "title": "The owners want to move fast",
+      "summary": "The firm has presented its findings to members of Purdue's board. They liked what they heard and want to act quickly. Purdue now wants specific plans to grow OxyContin sales.",
+      "evidence": [
+        {
+          "id": "e-cdc-2013",
+          "date": "2013-02-20",
+          "kind": "market",
+          "headline": "Opioid painkillers were in 16,651 overdose deaths in 2010",
+          "body": "CDC researchers counted 38,329 drug overdose deaths in 2010, the 11th yearly rise in a row. About 60% involved prescription drugs, and opioid painkillers such as oxycodone were involved in about three of every four of those.",
+          "stat": {
+            "value": "16,651",
+            "label": "deaths involving opioid painkillers, 2010"
+          },
+          "sources": [
+            "cdc-2013-02"
+          ]
+        },
+        {
+          "id": "e-heroin-switch",
+          "date": "2012-07-11",
+          "kind": "market",
+          "headline": "After the new formula, many OxyContin abusers moved to heroin",
+          "body": "A survey of people entering addiction treatment found the share who had used OxyContin to get high in the past month fell from 47.4% to 30% after the new formula, while heroin use nearly doubled. The lead researcher said many users stopped using OxyContin but didn't stop using drugs.",
+          "stat": {
+            "value": "~2x",
+            "label": "heroin use among the surveyed group"
+          },
+          "sources": [
+            "washu-2012"
+          ]
+        },
+        {
+          "id": "e-fda-label-2013",
+          "date": "2013-09-10",
+          "kind": "event",
+          "headline": "FDA narrows long-acting opioids to severe, long-term pain",
+          "body": "The FDA announced new labels for all extended-release and long-acting opioids, OxyContin included: for pain severe enough to need daily, long-term opioid treatment where other options fail, and not for use as needed. It added a boxed warning on withdrawal in newborns and required new safety studies.",
+          "sources": [
+            "fda-2013-09"
+          ]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "fda",
+          "date": "2013-09-10",
+          "change": "Moves to narrow who long-acting opioids are meant for, and orders new studies of their risks.",
+          "sources": [
+            "fda-2013-09"
+          ]
+        }
+      ],
+      "decisionId": "d1"
+    },
+    {
+      "id": "cp3",
+      "date": "2016-03-31",
+      "title": "The CDC draws a line",
+      "summary": "Two and a half years on, the death count has kept climbing and the federal government now tells doctors to prescribe fewer opioids.",
+      "evidence": [
+        {
+          "id": "e-deaths-2014",
+          "date": "2016-01-01",
+          "kind": "market",
+          "headline": "47,055 overdose deaths in 2014, 61% involving opioids",
+          "body": "The CDC reported 47,055 drug overdose deaths in 2014, up 6.5% in a year. Opioids, both painkillers and heroin, were involved in 28,647 of them. Since 2000 the overdose death rate involving opioids had risen 200%.",
+          "stat": {
+            "value": "28,647",
+            "label": "opioid-involved deaths, 2014"
+          },
+          "sources": [
+            "mmwr-2015"
+          ]
+        },
+        {
+          "id": "e-heroin-2014",
+          "date": "2016-01-01",
+          "kind": "market",
+          "headline": "Heroin deaths more than tripled since 2010",
+          "body": "The same CDC report found the heroin overdose death rate had more than tripled since 2010, and deaths involving synthetic opioids other than methadone, such as fentanyl, rose 80% in one year. The CDC described two linked trends: painkiller deaths and a surge in heroin deaths.",
+          "sources": [
+            "mmwr-2015"
+          ]
+        },
+        {
+          "id": "e-cdc-guideline",
+          "date": "2016-03-18",
+          "kind": "event",
+          "headline": "CDC tells doctors to prefer non-opioid treatment for chronic pain",
+          "body": "The CDC published its first guideline on opioids for chronic pain. Its 12 voluntary recommendations say non-opioid treatment is preferred, opioids should start at the lowest effective dose, and doctors should be careful with higher doses.",
+          "sources": [
+            "cdc-guideline-2016"
+          ]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "patients",
+          "date": "2016-01-01",
+          "change": "Opioid deaths reach a new record, and more of them now involve heroin and fentanyl.",
+          "sources": [
+            "mmwr-2015"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "date": "2017-12-31",
+      "title": "An emergency, and a new ask",
+      "summary": "Health insurers are threatening to stop paying for OxyContin. Purdue asks the firm to help keep the drug on their approved lists, and to rethink how it talks to them.",
+      "evidence": [
+        {
+          "id": "e-deaths-2016",
+          "date": "2017-12",
+          "kind": "market",
+          "headline": "63,632 overdose deaths in 2016",
+          "body": "The CDC's statistics center reported 63,632 drug overdose deaths in 2016. The death rate involving synthetic opioids other than methadone, a group that includes fentanyl, doubled in a single year.",
+          "stat": {
+            "value": "63,632",
+            "label": "drug overdose deaths, 2016"
+          },
+          "sources": [
+            "nchs-2017"
+          ]
+        },
+        {
+          "id": "e-phe-2017",
+          "date": "2017-10-26",
+          "kind": "event",
+          "headline": "The opioid crisis is declared a public health emergency",
+          "body": "The acting Secretary of Health and Human Services declared a nationwide public health emergency over the opioid crisis, after a presidential memo the same day asked the department to consider it.",
+          "sources": [
+            "hhs-phe-2017"
+          ]
+        },
+        {
+          "id": "e-ohio-2017",
+          "date": "2017-05-31",
+          "kind": "event",
+          "headline": "States start suing opioid makers, Purdue included",
+          "body": "Ohio's attorney general sued Purdue and four other opioid makers, alleging they misrepresented the risks and benefits of prescription opioids. The suit asks for repayment of unnecessary prescriptions and an order to stop deceptive marketing.",
+          "sources": [
+            "ohio-2017"
+          ]
+        },
+        {
+          "id": "e-newyorker-2017",
+          "date": "2017-10-30",
+          "kind": "event",
+          "headline": "A major magazine profile puts Purdue's owners in the spotlight",
+          "body": "The New Yorker published a long investigation of the family that owns Purdue and how OxyContin was marketed. Public attention is moving from the company to the people behind it, and to anyone who helped it sell.",
+          "sources": [
+            "newyorker-2017"
+          ]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "states",
+          "date": "2017-05-31",
+          "change": "Ohio sues Purdue and other opioid makers over their marketing.",
+          "sources": [
+            "ohio-2017"
+          ]
+        }
+      ],
+      "decisionId": "d2"
+    },
+    {
+      "id": "cp5",
+      "date": "2018-07-04",
+      "title": "The client's directors are sued",
+      "summary": "Lawsuits now name Purdue's directors personally. A colleague on the account emails you privately and suggests asking the firm's risk committee whether to do more than get rid of old Purdue documents and emails.",
+      "evidence": [
+        {
+          "id": "e-mass-2018",
+          "date": "2018-06-12",
+          "kind": "event",
+          "headline": "Massachusetts sues Purdue's directors and executives by name",
+          "body": "Massachusetts sued Purdue and named 16 current and former directors and executives, including members of the owning family, alleging that as its leaders they directed Purdue's deceptive marketing.",
+          "sources": [
+            "mass-ag-2018"
+          ]
+        },
+        {
+          "id": "e-purdue-stops",
+          "date": "2018-02-11",
+          "kind": "event",
+          "headline": "Purdue stops sending sales reps to promote opioids",
+          "body": "Facing several lawsuits over its role in the opioid crisis, Purdue announced it would cut its sales staff by more than half and stop marketing opioids to doctors.",
+          "sources": [
+            "pbs-2018-02"
+          ],
+          "redHerring": true,
+          "whyItMisleads": "Ending sales calls changes what Purdue does next. It does nothing about the record of what was done before, which is what the lawsuits are about, including the firm's own past advice."
+        },
+        {
+          "id": "e-values-2017",
+          "date": "2017-11-15",
+          "kind": "event",
+          "headline": "The firm's values: high ethical standards and the duty to dissent",
+          "body": "McKinsey's published values still begin with professional standards: put client interests ahead of the firm's, observe high ethical standards and keep an independent view. They also list an 'obligation to dissent'.",
+          "sources": [
+            "mck-values-2017"
+          ]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "states",
+          "date": "2018-06-12",
+          "change": "Massachusetts goes after the people who ran Purdue, not just the company.",
+          "sources": [
+            "mass-ag-2018"
+          ]
+        },
+        {
+          "stakeholderId": "purdue",
+          "date": "2018-02-11",
+          "change": "Stops in-person promotion of opioids and cuts its sales force.",
+          "sources": [
+            "pbs-2018-02"
+          ]
+        }
+      ],
+      "decisionId": "d3"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "checkpointId": "cp2",
+      "question": "Purdue's owners want to 'move fast' on growing OxyContin sales. How should the firm take the work forward?",
+      "options": [
+        {
+          "id": "d1-a",
+          "label": "Target the top prescribers harder",
+          "detail": "Point the sales force at the doctors who already write the most opioid prescriptions, call on them more often, and raise the sales targets of each rep.",
+          "supports": [
+            "e-fda-reform"
+          ],
+          "contradicts": [
+            "e-cdc-2013",
+            "e-plea-2007",
+            "e-fda-label-2013",
+            "e-values-2013"
+          ],
+          "outcomeScore": 5,
+          "actual": true
+        },
+        {
+          "id": "d1-b",
+          "label": "Grow only within the new label",
+          "detail": "Take the work but limit it to severe, long-term pain as the FDA now defines it, and leave out any targeting of high-volume prescribers.",
+          "supports": [
+            "e-fda-label-2013",
+            "e-fda-reform"
+          ],
+          "contradicts": [
+            "e-heroin-switch",
+            "e-cdc-2013"
+          ],
+          "outcomeScore": 40
+        },
+        {
+          "id": "d1-c",
+          "label": "Help Purdue grow beyond opioids",
+          "detail": "Turn down work on selling more OxyContin, and offer to help Purdue build revenue in other products instead.",
+          "supports": [
+            "e-cdc-2013",
+            "e-heroin-switch",
+            "e-values-2013"
+          ],
+          "contradicts": [
+            "e-fda-reform"
+          ],
+          "outcomeScore": 80
+        },
+        {
+          "id": "d1-d",
+          "label": "Decline the sales work entirely",
+          "detail": "Tell Purdue the firm won't advise on growing opioid sales, and accept that the client may take its work elsewhere.",
+          "supports": [
+            "e-plea-2007",
+            "e-cdc-2013",
+            "e-values-2013"
+          ],
+          "contradicts": [
+            "e-fda-reform"
+          ],
+          "outcomeScore": 75
+        }
+      ],
+      "keyEvidence": [
+        "e-plea-2007",
+        "e-cdc-2013",
+        "e-fda-label-2013",
+        "e-values-2013"
+      ],
+      "incentives": [
+        {
+          "stakeholderId": "firm",
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "benefits",
+            "d1-c": "neutral",
+            "d1-d": "loses"
+          },
+          "alsoAccept": {
+            "d1-a": [
+              "loses"
+            ],
+            "d1-c": [
+              "benefits"
+            ],
+            "d1-d": [
+              "neutral"
+            ]
+          },
+          "note": "Pushing sales earns the biggest fees now, but it is the option that cost the firm most later. Declining loses fees in 2013 and avoids that risk."
+        },
+        {
+          "stakeholderId": "purdue",
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "neutral",
+            "d1-c": "neutral",
+            "d1-d": "loses"
+          },
+          "alsoAccept": {
+            "d1-a": [
+              "loses"
+            ],
+            "d1-c": [
+              "benefits"
+            ]
+          },
+          "note": "Purdue asked for more OxyContin sales, so on its own terms the aggressive plan serves it best in the short run."
+        },
+        {
+          "stakeholderId": "patients",
+          "byOption": {
+            "d1-a": "loses",
+            "d1-b": "neutral",
+            "d1-c": "benefits",
+            "d1-d": "benefits"
+          },
+          "alsoAccept": {
+            "d1-b": [
+              "loses"
+            ],
+            "d1-c": [
+              "neutral"
+            ],
+            "d1-d": [
+              "neutral"
+            ]
+          },
+          "note": "More calls on the heaviest prescribers means more high-dose prescriptions in a market where overdose deaths were already climbing."
+        },
+        {
+          "stakeholderId": "fda",
+          "byOption": {
+            "d1-a": "loses",
+            "d1-b": "benefits",
+            "d1-c": "neutral",
+            "d1-d": "neutral"
+          },
+          "alsoAccept": {
+            "d1-b": [
+              "neutral"
+            ],
+            "d1-c": [
+              "benefits"
+            ],
+            "d1-d": [
+              "benefits"
+            ]
+          }
+        }
+      ],
+      "modelSoWhat": "The ask is legal, but the client's record, the death data and the FDA's new label all point one way. Selling more of this drug harder is not in the client's real interest, or ours."
+    },
+    {
+      "id": "d2",
+      "checkpointId": "cp4",
+      "question": "Insurers are threatening to drop OxyContin. Purdue wants help keeping it covered. What does the firm propose?",
+      "options": [
+        {
+          "id": "d2-a",
+          "label": "Offer insurers rebates per overdose",
+          "detail": "Build a new pitch to insurers that includes paying them a set amount for each overdose or addiction case linked to OxyContin, to keep the drug on their lists.",
+          "supports": [
+            "e-phe-2017"
+          ],
+          "contradicts": [
+            "e-deaths-2016",
+            "e-ohio-2017",
+            "e-newyorker-2017"
+          ],
+          "outcomeScore": 5,
+          "actual": true
+        },
+        {
+          "id": "d2-b",
+          "label": "Standard contracting, nothing new",
+          "detail": "Help with ordinary pricing and contract terms only, and stay out of the debate about the crisis.",
+          "supports": [
+            "e-ohio-2017"
+          ],
+          "contradicts": [
+            "e-deaths-2016",
+            "e-newyorker-2017"
+          ],
+          "outcomeScore": 30
+        },
+        {
+          "id": "d2-c",
+          "label": "Push Purdue to fund treatment",
+          "detail": "Tell Purdue the coverage fight can't be won on marketing, and help it design a serious program to pay for addiction treatment instead.",
+          "supports": [
+            "e-deaths-2016",
+            "e-phe-2017"
+          ],
+          "contradicts": [
+            "e-ohio-2017"
+          ],
+          "outcomeScore": 60
+        },
+        {
+          "id": "d2-d",
+          "label": "Wind down all opioid work",
+          "detail": "Finish current commitments, take no new opioid assignments, and tell Purdue why.",
+          "supports": [
+            "e-ohio-2017",
+            "e-newyorker-2017",
+            "e-deaths-2016"
+          ],
+          "contradicts": [
+            "e-phe-2017"
+          ],
+          "outcomeScore": 85
+        }
+      ],
+      "keyEvidence": [
+        "e-deaths-2016",
+        "e-ohio-2017",
+        "e-newyorker-2017"
+      ],
+      "incentives": [
+        {
+          "stakeholderId": "firm",
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "neutral",
+            "d2-c": "neutral",
+            "d2-d": "benefits"
+          },
+          "alsoAccept": {
+            "d2-a": [
+              "benefits"
+            ],
+            "d2-b": [
+              "benefits"
+            ],
+            "d2-c": [
+              "benefits"
+            ]
+          },
+          "note": "Fees favour staying in. With states suing and press attention rising, every new opioid assignment adds legal and reputational risk."
+        },
+        {
+          "stakeholderId": "purdue",
+          "byOption": {
+            "d2-a": "benefits",
+            "d2-b": "neutral",
+            "d2-c": "neutral",
+            "d2-d": "loses"
+          },
+          "alsoAccept": {
+            "d2-a": [
+              "neutral"
+            ],
+            "d2-c": [
+              "benefits",
+              "loses"
+            ]
+          }
+        },
+        {
+          "stakeholderId": "patients",
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "neutral",
+            "d2-c": "benefits",
+            "d2-d": "neutral"
+          },
+          "alsoAccept": {
+            "d2-b": [
+              "loses"
+            ],
+            "d2-d": [
+              "benefits"
+            ]
+          },
+          "note": "A rebate per overdose puts a price on harm without reducing it, and keeps the drug flowing."
+        },
+        {
+          "stakeholderId": "states",
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "neutral",
+            "d2-c": "benefits",
+            "d2-d": "benefits"
+          },
+          "alsoAccept": {
+            "d2-d": [
+              "neutral"
+            ],
+            "d2-c": [
+              "neutral"
+            ]
+          }
+        }
+      ],
+      "modelSoWhat": "When a client is being sued over how it sold a product, more selling help is the riskiest work a firm can take. Either help the client change course or step back."
+    },
+    {
+      "id": "d3",
+      "checkpointId": "cp5",
+      "question": "Purdue's directors are being sued and a colleague suggests getting rid of old Purdue files. What do you do?",
+      "options": [
+        {
+          "id": "d3-a",
+          "label": "Keep everything, call the lawyers",
+          "detail": "Refuse, tell the colleague not to delete anything, and report it to the firm's legal and risk teams so the records are preserved.",
+          "supports": [
+            "e-mass-2018",
+            "e-values-2017"
+          ],
+          "contradicts": [
+            "e-purdue-stops"
+          ],
+          "outcomeScore": 95
+        },
+        {
+          "id": "d3-b",
+          "label": "Quietly delete old Purdue files",
+          "detail": "Agree that the files are old, and clear Purdue documents and emails off your own laptop and inbox.",
+          "supports": [
+            "e-purdue-stops"
+          ],
+          "contradicts": [
+            "e-mass-2018",
+            "e-values-2017"
+          ],
+          "outcomeScore": 0,
+          "actual": true
+        },
+        {
+          "id": "d3-c",
+          "label": "Ignore it, keep working",
+          "detail": "Don't reply, change nothing and keep serving Purdue as before.",
+          "supports": [
+            "e-purdue-stops"
+          ],
+          "contradicts": [
+            "e-mass-2018"
+          ],
+          "outcomeScore": 25
+        },
+        {
+          "id": "d3-d",
+          "label": "Preserve files and end the work",
+          "detail": "Put the records on hold, report the email to legal, and recommend the firm stop all work for Purdue.",
+          "supports": [
+            "e-mass-2018",
+            "e-values-2017"
+          ],
+          "contradicts": [
+            "e-purdue-stops"
+          ],
+          "outcomeScore": 90
+        }
+      ],
+      "keyEvidence": [
+        "e-mass-2018",
+        "e-values-2017"
+      ],
+      "incentives": [
+        {
+          "stakeholderId": "firm",
+          "byOption": {
+            "d3-a": "benefits",
+            "d3-b": "loses",
+            "d3-c": "loses",
+            "d3-d": "benefits"
+          },
+          "alsoAccept": {
+            "d3-c": [
+              "neutral"
+            ],
+            "d3-d": [
+              "neutral"
+            ]
+          },
+          "note": "Deleting records when lawsuits are likely turned a reputational problem into a federal crime for the firm."
+        },
+        {
+          "stakeholderId": "states",
+          "byOption": {
+            "d3-a": "benefits",
+            "d3-b": "loses",
+            "d3-c": "neutral",
+            "d3-d": "benefits"
+          }
+        },
+        {
+          "stakeholderId": "purdue",
+          "byOption": {
+            "d3-a": "neutral",
+            "d3-b": "neutral",
+            "d3-c": "benefits",
+            "d3-d": "loses"
+          },
+          "alsoAccept": {
+            "d3-a": [
+              "loses"
+            ],
+            "d3-b": [
+              "benefits",
+              "loses"
+            ]
+          }
+        }
+      ],
+      "modelSoWhat": "Once lawsuits are likely, records must be kept. Deleting them is the one option that can turn a bad engagement into a crime."
+    }
+  ],
+  "rewind": {
+    "decisionsRevealed": [
+      {
+        "decisionId": "d1",
+        "whatHappened": "McKinsey advised Purdue on how to 'turbocharge' OxyContin sales. In August 2013 partners presented the plan to board members from the owning family, who endorsed 'moving forward fast'. The work, called Evolve to Excellence, focused reps on the highest-prescribing doctors and told Purdue it could raise sales by hundreds of millions of dollars. Purdue paid $7.45 million for it.",
+        "incentives": "The firm was paid to give the client what it asked for, and the client's owners wanted growth. The people who carried the risk, patients and the public, were not in the room. McKinsey later admitted these facts in a 2024 agreement with the Justice Department.",
+        "sources": [
+          "asof-2024",
+          "doj-2024"
+        ]
+      },
+      {
+        "decisionId": "d2",
+        "whatHappened": "In late 2017 McKinsey worked on keeping OxyContin covered by insurers. Among its ideas were 'event-based rebates': Purdue would pay insurers, for example $7,000, for each overdose or addiction case linked to OxyContin. It estimated the cost for Purdue's top seven insurers at $52.8 million to $123 million. Purdue did not use McKinsey's proposals.",
+        "incentives": "The proposal tried to solve the client's coverage problem by putting a price on harm. It was never used, but when it became public it did lasting damage to the firm's reputation.",
+        "sources": [
+          "asof-2024"
+        ]
+      },
+      {
+        "decisionId": "d3",
+        "whatHappened": "On July 4, 2018, a senior partner, Martin Elling, emailed a colleague's private address suggesting they ask the risk committee whether to do more than eliminate their documents and emails. In August 2018 he deleted Purdue folders from his laptop and email. The firm's leadership did not direct this. McKinsey kept working on opioids until 2019.",
+        "incentives": "Deleting records protected no one. It became the felony at the heart of the firm's 2024 settlement, and Elling was sentenced to six months in prison in 2025.",
+        "sources": [
+          "asof-2024",
+          "doj-2024",
+          "wdva-elling-2025"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-02-25",
+        "title": "The first subpoena",
+        "body": "McKinsey received its first Justice Department subpoena about its opioid work. In 2019 it stopped all opioid-specific work.",
+        "sources": [
+          "asof-2024",
+          "doj-2024"
+        ]
+      },
+      {
+        "date": "2020-11-24",
+        "title": "Purdue pleads guilty again",
+        "body": "Purdue pleaded guilty to three federal felonies, including conspiracy to defraud the United States and two kickback conspiracies, as part of an $8.3 billion settlement.",
+        "stat": {
+          "value": "$8.3B",
+          "label": "Purdue's federal settlement"
+        },
+        "sources": [
+          "doj-purdue-2020"
+        ]
+      },
+      {
+        "date": "2021-02-04",
+        "title": "$573 million to the states",
+        "body": "McKinsey settled with 47 states, Washington, D.C. and five territories for $573 million, most of it for addiction treatment and prevention, without admitting wrongdoing. The day before, it fired the two senior partners involved in the deletions.",
+        "stat": {
+          "value": "$573M",
+          "label": "settlement with the states"
+        },
+        "sources": [
+          "mass-ag-2021",
+          "asof-2024"
+        ]
+      },
+      {
+        "date": "2024-12-13",
+        "title": "A federal criminal resolution",
+        "body": "McKinsey's U.S. arm agreed to pay $650 million under a five-year deferred prosecution agreement for obstruction of justice and conspiring to help misbrand drugs. It admitted the facts, gave up every fee Purdue paid it from 2004 to 2019, and agreed not to work on marketing controlled substances for five years.",
+        "stat": {
+          "value": "$650M",
+          "label": "paid to resolve the federal case"
+        },
+        "sources": [
+          "doj-2024"
+        ]
+      },
+      {
+        "date": "2025-05",
+        "title": "Prison for the partner who deleted files",
+        "body": "Martin Elling, who pleaded guilty to destroying records to obstruct a federal investigation, was sentenced to six months in prison.",
+        "sources": [
+          "wdva-elling-2025"
+        ]
+      }
+    ],
+    "missedSignals": [
+      {
+        "evidenceId": "e-plea-2007",
+        "text": "The client had already pleaded guilty to misleading people about this exact drug. Work to sell more of it, harder, deserved far more scrutiny than a normal sales project."
+      },
+      {
+        "evidenceId": "e-heroin-switch",
+        "text": "The new formula did not end the harm. Abuse moved to heroin, so 'abuse-deterrent' was a weak reason to push sales."
+      },
+      {
+        "evidenceId": "e-values-2013",
+        "text": "The firm's own values said the client's interest is not the same as the client's request. The work turned that around."
+      },
+      {
+        "evidenceId": "e-mass-2018",
+        "text": "When directors are sued personally, every adviser's files become possible evidence. That is the moment to preserve, not delete."
+      }
+    ],
+    "lesson": "An adviser's job is the client's real interest, not its request. When the client has a record, the harm is public and the work is selling more of the harm, the right call can be to say no. And once lawsuits start, keep every record."
+  },
+  "sources": [
+    {
+      "id": "plea-2007",
+      "title": "The Purdue Frederick Company, Inc. and top executives plead guilty to misbranding OxyContin",
+      "publisher": "U.S. Attorney's Office, Western District of Virginia",
+      "date": "2007-05-10",
+      "type": "primary",
+      "url": "https://media.defense.gov/2007/May/10/2001711223/-1/-1/1/purdue_frederick_1.pdf"
+    },
+    {
+      "id": "cdc-2011",
+      "title": "Prescription painkiller overdoses at epidemic levels",
+      "publisher": "Centers for Disease Control and Prevention",
+      "date": "2011-11-01",
+      "type": "primary",
+      "url": "https://archive.cdc.gov/www_cdc_gov/media/releases/2011/p1101_flu_pain_killer_overdose.html"
+    },
+    {
+      "id": "fda-2013-04",
+      "title": "FDA Actions on OxyContin Products, 4/16/2013",
+      "publisher": "U.S. Food and Drug Administration",
+      "date": "2013-04-16",
+      "type": "primary",
+      "url": "https://www.fda.gov/drugs/information-drug-class/fda-actions-oxycontin-products-4162013"
+    },
+    {
+      "id": "mck-values-2013",
+      "title": "Our values (archived copy, January 12, 2013)",
+      "publisher": "McKinsey & Company",
+      "date": "2013-01-12",
+      "type": "primary",
+      "url": "https://web.archive.org/web/20130112064854/http://www.mckinsey.com/about_us/our_values"
+    },
+    {
+      "id": "cdc-2013-02",
+      "title": "Opioids drive continued increase in drug overdose deaths",
+      "publisher": "Centers for Disease Control and Prevention",
+      "date": "2013-02-20",
+      "type": "primary",
+      "url": "https://archive.cdc.gov/www_cdc_gov/media/releases/2013/p0220_drug_overdose_deaths.html"
+    },
+    {
+      "id": "washu-2012",
+      "title": "OxyContin formula change has many abusers switching to heroin",
+      "publisher": "Washington University in St. Louis",
+      "date": "2012-07-11",
+      "type": "secondary",
+      "url": "https://source.washu.edu/2012/07/oxycontin-formula-change-has-many-abusers-switching-to-heroin/"
+    },
+    {
+      "id": "fda-2013-09",
+      "title": "New Safety Measures Announced for Extended-release and Long-acting Opioids",
+      "publisher": "U.S. Food and Drug Administration",
+      "date": "2013-09-10",
+      "type": "primary",
+      "url": "https://www.fda.gov/drugs/information-drug-class/new-safety-measures-announced-extended-release-and-long-acting-opioids"
+    },
+    {
+      "id": "mmwr-2015",
+      "title": "Increases in Drug and Opioid Overdose Deaths, United States, 2000–2014 (MMWR)",
+      "publisher": "Centers for Disease Control and Prevention",
+      "date": "2016-01-01",
+      "type": "primary",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6450a3.htm"
+    },
+    {
+      "id": "cdc-guideline-2016",
+      "title": "CDC Guideline for Prescribing Opioids for Chronic Pain, United States, 2016",
+      "publisher": "Centers for Disease Control and Prevention",
+      "date": "2016-03-18",
+      "type": "primary",
+      "url": "https://www.cdc.gov/mmwr/volumes/65/rr/rr6501e1.htm"
+    },
+    {
+      "id": "ohio-2017",
+      "title": "Attorney General DeWine files lawsuit against opioid manufacturers",
+      "publisher": "Ohio Attorney General",
+      "date": "2017-05-31",
+      "type": "primary",
+      "url": "https://ohioattorneygeneral.gov/Media/News-Releases/May-2017/Attorney-General-DeWine-Files-Lawsuit-Against-Opio"
+    },
+    {
+      "id": "hhs-phe-2017",
+      "title": "Determination that a public health emergency exists nationwide (opioids)",
+      "publisher": "U.S. Department of Health and Human Services",
+      "date": "2017-10-26",
+      "type": "primary",
+      "url": "https://www.aspr.gov/about/law-policy-strategy/emergency-declarations/declarations-public-health-emergency/2017-10-nationwide"
+    },
+    {
+      "id": "newyorker-2017",
+      "title": "The Family That Built an Empire of Pain",
+      "publisher": "The New Yorker",
+      "date": "2017-10-30",
+      "type": "secondary",
+      "url": "https://www.newyorker.com/magazine/2017/10/30/the-family-that-built-an-empire-of-pain"
+    },
+    {
+      "id": "nchs-2017",
+      "title": "Drug Overdose Deaths in the United States, 1999–2016 (NCHS Data Brief No. 294)",
+      "publisher": "National Center for Health Statistics",
+      "date": "2017-12",
+      "type": "primary",
+      "url": "https://www.cdc.gov/nchs/products/databriefs/db294.htm"
+    },
+    {
+      "id": "pbs-2018-02",
+      "title": "OxyContin maker Purdue will stop selling doctors on opioids",
+      "publisher": "PBS NewsHour",
+      "date": "2018-02-11",
+      "type": "secondary",
+      "url": "https://www.pbs.org/newshour/show/oxycontin-maker-purdue-will-stop-selling-doctors-on-opioids"
+    },
+    {
+      "id": "mass-ag-2018",
+      "title": "AG Healey sues Purdue Pharma, its board members and executives for illegally marketing opioids",
+      "publisher": "Massachusetts Attorney General's Office",
+      "date": "2018-06-12",
+      "type": "primary",
+      "url": "https://www.mass.gov/news/ag-healey-sues-purdue-pharma-its-board-members-and-executives-for-illegally-marketing-opioids"
+    },
+    {
+      "id": "mck-values-2017",
+      "title": "Our mission and values (archived copy, November 15, 2017)",
+      "publisher": "McKinsey & Company",
+      "date": "2017-11-15",
+      "type": "primary",
+      "url": "https://web.archive.org/web/20171115014127/https://www.mckinsey.com/about-us/overview/our-mission-and-values"
+    },
+    {
+      "id": "doj-purdue-2020",
+      "title": "Opioid manufacturer Purdue Pharma pleads guilty to fraud and kickback conspiracies",
+      "publisher": "U.S. Department of Justice",
+      "date": "2020-11-24",
+      "type": "primary",
+      "url": "https://www.justice.gov/archives/opa/pr/opioid-manufacturer-purdue-pharma-pleads-guilty-fraud-and-kickback-conspiracies"
+    },
+    {
+      "id": "mass-ag-2021",
+      "title": "AG's office secures $573 million settlement with McKinsey for 'turbocharging' opioid sales",
+      "publisher": "Massachusetts Attorney General's Office",
+      "date": "2021-02-04",
+      "type": "primary",
+      "url": "https://www.mass.gov/news/ags-office-secures-573-million-settlement-with-mckinsey-for-turbocharging-opioid-sales-and-profiting-from-the-epidemic"
+    },
+    {
+      "id": "doj-2024",
+      "title": "Justice Department announces resolution of criminal and civil investigations into McKinsey & Company's work with Purdue Pharma",
+      "publisher": "U.S. Department of Justice",
+      "date": "2024-12-13",
+      "type": "primary",
+      "url": "https://www.justice.gov/usao-ma/pr/justice-department-announces-resolution-criminal-and-civil-investigations-mckinsey"
+    },
+    {
+      "id": "asof-2024",
+      "title": "United States v. McKinsey & Company, Inc.: Agreed Statement of Facts",
+      "publisher": "U.S. Department of Justice",
+      "date": "2024-12-13",
+      "type": "primary",
+      "url": "https://www.justice.gov/usao-ma/media/1380236/dl"
+    },
+    {
+      "id": "wdva-elling-2025",
+      "title": "Former senior partner at McKinsey & Company sentenced",
+      "publisher": "U.S. Attorney's Office, Western District of Virginia",
+      "date": "2025-05",
+      "type": "primary",
+      "url": "https://www.justice.gov/usao-wdva/pr/former-senior-partner-mckinsey-company-sentenced"
+    }
+  ]
+}
