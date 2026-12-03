@@ -469,30 +469,44 @@ html[data-spotlight='on'] .chrome.sticky {
   top: 0;
 }
 
-/* The facts as a story (components/player/StoryView.tsx). */
-.story-year {
+/* The case as a story (components/player/StoryView.tsx). Everything reads in full white. */
+.story,
+.story p,
+.story li {
+  color: var(--label);
+}
+.story-date {
+  display: block;
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 0.75rem;
+}
+.story-chapter {
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.story-chapter .story-date {
+  margin-bottom: 0.5rem;
 }
 .story-text {
-  font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
-  line-height: 1.7;
-  letter-spacing: -0.003em;
+  font-size: clamp(1.125rem, 0.6vw + 0.95rem, 1.5rem);
+  line-height: 1.65;
+  letter-spacing: -0.005em;
   text-wrap: pretty;
+  max-width: 68ch;
 }
-.story-new {
-  color: var(--label);
-}
-.story-old {
-  color: var(--label-2);
+.story-person {
+  font-size: clamp(0.9375rem, 0.2vw + 0.9rem, 1.0625rem);
+  line-height: 1.55;
 }
 .story-ref {
-  font-size: 0.65em;
+  font-size: 0.6em;
   font-weight: 600;
-  margin-left: 0.1em;
+  margin-left: 0.15em;
 }
 .story-ref a {
   color: var(--accent);

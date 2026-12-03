@@ -66,6 +66,7 @@ export function checkCaseIntegrity(c: Case): string[] {
         errors.push(`LOOKAHEAD: stakeholder update for "${u.stakeholderId}" (${u.date}) appears at "${cp.id}" (${cp.date})`);
       citeCheck(`update for "${u.stakeholderId}"`, u.sources, t);
     }
+    (cp.story ?? []).forEach((para, j) => citeCheck(`story paragraph ${j + 1} at "${cp.id}"`, para.sources, t));
     if (cp.decisionId && !c.decisions.some((d) => d.id === cp.decisionId))
       errors.push(`Checkpoint "${cp.id}" points to unknown decision "${cp.decisionId}"`);
   });

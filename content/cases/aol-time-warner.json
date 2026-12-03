@@ -78,7 +78,10 @@
           "kind": "financial",
           "headline": "AOL's owners would get 55%, yours 45%",
           "body": "Time Warner shareholders would get 1.5 shares of the new company for each share they own. AOL's would get one for one. AOL's owners end up with 55% of the combined company. The deal is valued at roughly $182 billion in stock and debt, all paid in shares.",
-          "stat": { "value": "55 / 45", "label": "AOL / Time Warner ownership split" },
+          "stat": {
+            "value": "55 / 45",
+            "label": "AOL / Time Warner ownership split"
+          },
           "sources": ["cnn-2000"]
         },
         {
@@ -87,7 +90,10 @@
           "kind": "market",
           "headline": "Subscribers plus cable lines",
           "body": "AOL has more than 20 million subscribers across AOL and CompuServe. Time Warner has more than 13 million cable subscribers, the pipes AOL needs for high-speed broadband.",
-          "stat": { "value": "20M+", "label": "AOL and CompuServe subscribers" },
+          "stat": {
+            "value": "20M+",
+            "label": "AOL and CompuServe subscribers"
+          },
           "sources": ["cnn-2000"]
         },
         {
@@ -96,7 +102,10 @@
           "kind": "financial",
           "headline": "A $350 billion company on day one",
           "body": "The combined company would have a market value of about $350 billion and yearly revenue above $30 billion. Most of that value comes from the stock market's price for AOL's shares, not from AOL's sales.",
-          "stat": { "value": "$350B", "label": "combined market value" },
+          "stat": {
+            "value": "$350B",
+            "label": "combined market value"
+          },
           "sources": ["cnn-2000"]
         },
         {
@@ -111,7 +120,21 @@
         }
       ],
       "stakeholderUpdates": [],
-      "decisionId": "d1"
+      "decisionId": "d1",
+      "story": [
+        {
+          "text": "January 10, 2000. America Online, the company that put 20 million people online with a dial-up modem, announces it will buy Time Warner, owner of magazines, movie studios and more than 13 million cable subscribers. The cables matter most: they are the pipes AOL needs for fast broadband.",
+          "sources": ["cnn-2000"]
+        },
+        {
+          "text": "Look at who is buying whom. AOL is far smaller in sales, yet AOL's owners will end up with 55% of the combined company. Time Warner shareholders get 1.5 new shares for each share they own, and the whole deal, about $182 billion in stock and debt, is paid in shares. The new company would be worth about $350 billion with yearly revenue above $30 billion, and most of that value comes from the stock market's price for AOL, not from what AOL sells.",
+          "sources": ["cnn-2000"]
+        },
+        {
+          "text": "The applause was loud. A Bear Stearns analyst called the pair 'an unprecedented powerhouse' and said that if the strategy is content, nobody can beat it.",
+          "sources": ["cnn-2000"]
+        }
+      ]
     },
     {
       "id": "cp2",
@@ -152,7 +175,17 @@
           "sources": ["ftc-2000"]
         }
       ],
-      "decisionId": "d2"
+      "decisionId": "d2",
+      "story": [
+        {
+          "text": "Eleven months later the deal needs one more signature. The Federal Trade Commission says that, as proposed, the merger would hurt competition in home broadband. Its chairman's worry: the new company could lock rival internet providers out of the new technology.",
+          "sources": ["ftc-2000"]
+        },
+        {
+          "text": "Its price for approval is open access. AOL Time Warner would have to let competing internet providers use its cable system, leave their content alone, and sell AOL's DSL service in Time Warner cable areas at the same prices as everywhere else, so it can't quietly steer people to its own cable.",
+          "sources": ["ftc-2000"]
+        }
+      ]
     },
     {
       "id": "cp3",
@@ -166,7 +199,10 @@
           "kind": "financial",
           "headline": "A $54 billion first-quarter loss",
           "body": "AOL Time Warner reported a net loss of $54.2 billion for the quarter, mostly from a one-time $54 billion charge for the fall in value of what was bought in the merger, booked under a new accounting rule.",
-          "stat": { "value": "$54B", "label": "one-time charge, Q1 2002" },
+          "stat": {
+            "value": "$54B",
+            "label": "one-time charge, Q1 2002"
+          },
           "sources": ["cnn-2002-04"]
         },
         {
@@ -191,6 +227,20 @@
           "stakeholderId": "shareholders",
           "date": "2002-04-24",
           "change": "Waiting impatiently for the growth they were promised.",
+          "sources": ["cnn-2002-04"]
+        }
+      ],
+      "story": [
+        {
+          "text": "April 2002, two years in. AOL Time Warner reports a quarterly net loss of $54.2 billion, almost all of it a one-time charge for the fall in value of what it bought in the merger, booked under a new accounting rule.",
+          "sources": ["cnn-2002-04"]
+        },
+        {
+          "text": "The underlying business is struggling too. The company cut its profit growth target for the year, blaming weak online advertising at America Online, which has done even worse than expected since January.",
+          "sources": ["cnn-2002-04"]
+        },
+        {
+          "text": "And Gerald Levin, the Time Warner chief who agreed the deal, is retiring. Richard Parsons takes over as chief executive next month.",
           "sources": ["cnn-2002-04"]
         }
       ]
@@ -223,7 +273,10 @@
           "kind": "event",
           "headline": "The Justice Department too",
           "body": "The Justice Department opened its own inquiry into the America Online unit. The deals in question involved about $270 million of the company's $38 billion 2001 revenue. The company and its auditor stood by the accounting.",
-          "stat": { "value": "$270M", "label": "revenue in question" },
+          "stat": {
+            "value": "$270M",
+            "label": "revenue in question"
+          },
           "sources": ["pbs-2002"]
         }
       ],
@@ -235,7 +288,21 @@
           "sources": ["cnn-2002-07"]
         }
       ],
-      "decisionId": "d3"
+      "decisionId": "d3",
+      "story": [
+        {
+          "text": "July 2002 brings more change at the top. Robert Pittman, the chief operating officer who ran America Online and was tied to the big growth promises made after the merger, quit in a shake-up, and Time Warner executives took more control.",
+          "sources": ["cnn-2002-07-18"]
+        },
+        {
+          "text": "A week later the Washington Post reported on 'unconventional' deals that had boosted AOL's ad sales. The SEC opened a fact-finding inquiry. The CEO called the allegations without merit and said the auditors had signed off, but the shares fell 13% the next morning.",
+          "sources": ["cnn-2002-07"]
+        },
+        {
+          "text": "By July 31 the Justice Department had its own inquiry into the America Online unit. The deals in question came to about $270 million of a $38 billion year, and the company and its auditor stood by the accounting. Small numbers, big questions.",
+          "sources": ["pbs-2002"]
+        }
+      ]
     }
   ],
   "decisions": [
@@ -274,20 +341,40 @@
       "incentives": [
         {
           "stakeholderId": "timewarner",
-          "byOption": { "d1-a": "loses", "d1-b": "neutral", "d1-c": "benefits" },
-          "alsoAccept": { "d1-a": ["benefits"], "d1-b": ["loses", "benefits"] },
+          "byOption": {
+            "d1-a": "loses",
+            "d1-b": "neutral",
+            "d1-c": "benefits"
+          },
+          "alsoAccept": {
+            "d1-a": ["benefits"],
+            "d1-b": ["loses", "benefits"]
+          },
           "note": "On announcement day the deal looked like Time Warner's ticket into the internet age."
         },
         {
           "stakeholderId": "aol",
-          "byOption": { "d1-a": "benefits", "d1-b": "neutral", "d1-c": "loses" },
-          "alsoAccept": { "d1-c": ["neutral"] },
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "neutral",
+            "d1-c": "loses"
+          },
+          "alsoAccept": {
+            "d1-c": ["neutral"]
+          },
           "note": "AOL got to swap its richly valued stock for real assets."
         },
         {
           "stakeholderId": "shareholders",
-          "byOption": { "d1-a": "loses", "d1-b": "neutral", "d1-c": "benefits" },
-          "alsoAccept": { "d1-a": ["benefits"], "d1-b": ["benefits"] }
+          "byOption": {
+            "d1-a": "loses",
+            "d1-b": "neutral",
+            "d1-c": "benefits"
+          },
+          "alsoAccept": {
+            "d1-a": ["benefits"],
+            "d1-b": ["benefits"]
+          }
         }
       ],
       "modelSoWhat": "When the other side pays in its own stock, you are buying that stock. Check what the deal is worth if the buyer's share price is wrong, and get protection or keep your independence."
@@ -327,18 +414,37 @@
       "incentives": [
         {
           "stakeholderId": "ftc",
-          "byOption": { "d2-a": "benefits", "d2-b": "loses", "d2-c": "neutral" },
-          "alsoAccept": { "d2-c": ["benefits"] }
+          "byOption": {
+            "d2-a": "benefits",
+            "d2-b": "loses",
+            "d2-c": "neutral"
+          },
+          "alsoAccept": {
+            "d2-c": ["benefits"]
+          }
         },
         {
           "stakeholderId": "aol",
-          "byOption": { "d2-a": "benefits", "d2-b": "loses", "d2-c": "loses" },
-          "alsoAccept": { "d2-a": ["neutral"] }
+          "byOption": {
+            "d2-a": "benefits",
+            "d2-b": "loses",
+            "d2-c": "loses"
+          },
+          "alsoAccept": {
+            "d2-a": ["neutral"]
+          }
         },
         {
           "stakeholderId": "shareholders",
-          "byOption": { "d2-a": "neutral", "d2-b": "loses", "d2-c": "benefits" },
-          "alsoAccept": { "d2-a": ["benefits", "loses"], "d2-c": ["neutral"] }
+          "byOption": {
+            "d2-a": "neutral",
+            "d2-b": "loses",
+            "d2-c": "benefits"
+          },
+          "alsoAccept": {
+            "d2-a": ["benefits", "loses"],
+            "d2-c": ["neutral"]
+          }
         }
       ],
       "modelSoWhat": "Regulators' conditions are part of the price. Accepting them is usually right, but only if the deal still makes sense with them."
@@ -378,19 +484,38 @@
       "incentives": [
         {
           "stakeholderId": "sec",
-          "byOption": { "d3-a": "neutral", "d3-b": "benefits", "d3-c": "loses" },
-          "alsoAccept": { "d3-a": ["loses"] }
+          "byOption": {
+            "d3-a": "neutral",
+            "d3-b": "benefits",
+            "d3-c": "loses"
+          },
+          "alsoAccept": {
+            "d3-a": ["loses"]
+          }
         },
         {
           "stakeholderId": "shareholders",
-          "byOption": { "d3-a": "loses", "d3-b": "benefits", "d3-c": "loses" },
-          "alsoAccept": { "d3-b": ["neutral"], "d3-a": ["neutral"] },
+          "byOption": {
+            "d3-a": "loses",
+            "d3-b": "benefits",
+            "d3-c": "loses"
+          },
+          "alsoAccept": {
+            "d3-b": ["neutral"],
+            "d3-a": ["neutral"]
+          },
           "note": "A fast, honest restatement hurts once. A drawn-out fight keeps the doubt alive."
         },
         {
           "stakeholderId": "timewarner",
-          "byOption": { "d3-a": "loses", "d3-b": "benefits", "d3-c": "loses" },
-          "alsoAccept": { "d3-a": ["neutral", "benefits"] }
+          "byOption": {
+            "d3-a": "loses",
+            "d3-b": "benefits",
+            "d3-c": "loses"
+          },
+          "alsoAccept": {
+            "d3-a": ["neutral", "benefits"]
+          }
         }
       ],
       "modelSoWhat": "When serious questions are raised about your numbers, get ahead of them. An independent look and a quick correction cost less than years of investigations."
@@ -428,21 +553,30 @@
         "date": "2003-01-29",
         "title": "The biggest loss in US history",
         "body": "Another huge charge for AOL's shrinking value left AOL Time Warner with an annual loss of about $99 billion for 2002, the biggest ever reported by a US company at the time.",
-        "stat": { "value": "~$99B", "label": "2002 net loss" },
+        "stat": {
+          "value": "~$99B",
+          "label": "2002 net loss"
+        },
         "sources": ["cnn-2003-01-29"]
       },
       {
         "date": "2005-03-21",
         "title": "SEC settlement",
         "body": "Time Warner, by then without 'AOL' in its name, agreed to pay $300 million in civil penalties to settle SEC fraud charges, without admitting or denying them.",
-        "stat": { "value": "$300M", "label": "SEC civil penalty" },
+        "stat": {
+          "value": "$300M",
+          "label": "SEC civil penalty"
+        },
         "sources": ["sec-2005"]
       },
       {
         "date": "2009-12-09",
         "title": "The divorce",
         "body": "Time Warner spun AOL off as a separate company worth a little more than $3 billion, ending what CNNMoney called one of the worst mergers of all time.",
-        "stat": { "value": "~$3B", "label": "AOL's value at the spin-off" },
+        "stat": {
+          "value": "~$3B",
+          "label": "AOL's value at the spin-off"
+        },
         "sources": ["cnn-2009"]
       }
     ],

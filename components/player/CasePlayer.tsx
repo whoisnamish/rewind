@@ -202,7 +202,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
               {viewing < p.reached && <span className="ml-2 text-label-2">· Looking back (read-only)</span>}
             </p>
             <h1 className="t-title-1 mt-1">{viewedCp.title}</h1>
-            <p className="t-callout mt-2 max-w-2xl text-label-2">{viewedCp.summary}</p>
+            <p className="t-callout mt-2 max-w-3xl text-label">{viewedCp.summary}</p>
           </motion.header>
         </AnimatePresence>
 
@@ -219,7 +219,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
           <>
             <section id="panel-evidence" aria-labelledby="h-evidence" className="mt-10">
               <h2 id="h-evidence" className="sr-only">The story so far</h2>
-              <StoryView evidence={allEvidence} people={people} sources={sources} current={viewing} />
+              <StoryView checkpoints={c.checkpoints} evidence={allEvidence} people={people} sources={sources} current={viewing} />
             </section>
 
             {lockedAnswer && lockedHere && (

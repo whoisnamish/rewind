@@ -69,6 +69,8 @@ export const Checkpoint = z.object({
   evidence: z.array(Evidence).min(3).max(6),
   stakeholderUpdates: z.array(StakeholderUpdate),
   decisionId: Id.optional(),
+  /** Hand-written chapter that tells this checkpoint's facts as a story. Each paragraph cites its sources. */
+  story: z.array(z.object({ text: z.string().min(20), sources: z.array(Id).min(1) })).optional(),
 });
 
 export const Tag = z.enum(['benefits', 'neutral', 'loses']);

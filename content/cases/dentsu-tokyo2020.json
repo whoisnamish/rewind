@@ -94,12 +94,29 @@
           "kind": "competitor",
           "headline": "Two rival banks share one sponsor category",
           "body": "Mizuho and Sumitomo Mitsui both signed as Gold Partners in 'Banking'. Sponsorship normally follows one company per category, but the committee and the IOC agreed an exception so both banks could join. That made 12 Gold Partners.",
-          "stat": { "value": "12", "label": "Gold Partners by April 2015" },
+          "stat": {
+            "value": "12",
+            "label": "Gold Partners by April 2015"
+          },
           "sources": ["dentsuho-2015"]
         }
       ],
       "stakeholderUpdates": [],
-      "decisionId": "d1"
+      "decisionId": "d1",
+      "story": [
+        {
+          "text": "Tokyo will host the 2020 Olympics, and someone has to raise the money. In April 2014 the organising committee gave that job to one company: Dentsu, Japan's biggest advertising agency, appointed as its exclusive marketing agency to help plan the marketing and sell the sponsorships.",
+          "sources": ["dentsu-2014"]
+        },
+        {
+          "text": "Two months later the committee's executive board, its top decision-making body, welcomed a new member: Haruyuki Takahashi, chairman of a firm called Commons. Keep his name in mind.",
+          "sources": ["ioc-2014"]
+        },
+        {
+          "text": "By April 2015 the selling was going well, maybe too well. Sponsorship normally means one company per category, so a sponsor gets something rivals can't. But Mizuho and Sumitomo Mitsui both signed as Gold Partners in banking, because the committee and the IOC agreed an exception. That made 12 Gold Partners.",
+          "sources": ["dentsuho-2015"]
+        }
+      ]
     },
     {
       "id": "cp2",
@@ -113,7 +130,10 @@
           "kind": "financial",
           "headline": "$2.8bn of domestic sponsorship, a summer Games record",
           "body": "Tokyo 2020 had signed 43 domestic sponsorship deals worth $2.8bn, almost three times any previous summer Games. The IOC's John Coates said it was three times the original budget of about $1bn.",
-          "stat": { "value": "$2.8bn", "label": "domestic sponsorship, Sept 2017" },
+          "stat": {
+            "value": "$2.8bn",
+            "label": "domestic sponsorship, Sept 2017"
+          },
           "sources": ["sb-2017"]
         },
         {
@@ -141,6 +161,20 @@
           "date": "2017-09-14",
           "change": "43 companies have signed on, far more than planned.",
           "sources": ["sb-2017"]
+        }
+      ],
+      "story": [
+        {
+          "text": "By September 2017 the results were extraordinary. Tokyo 2020 had signed 43 domestic sponsorship deals worth $2.8bn, almost three times any previous summer Games. The IOC's John Coates said that was three times the original budget of about $1bn, and its coordination chief called it 'a remarkable achievement'.",
+          "sources": ["sb-2017"]
+        },
+        {
+          "text": "A month later Dentsu was in court for something else entirely. A Tokyo court fined it ¥500,000 for labour violations linked to the 2015 suicide of a 24-year-old new employee. The judge said illegal long working hours 'were becoming the norm' at the company.",
+          "sources": ["jt-labour-2017"]
+        },
+        {
+          "text": "So the same firm is both the organisers' star partner and a company a judge just criticised in public.",
+          "sources": ["sb-2017", "jt-labour-2017"]
         }
       ]
     },
@@ -183,7 +217,21 @@
           "sources": ["obayashi-2017"]
         }
       ],
-      "decisionId": "d2"
+      "decisionId": "d2",
+      "story": [
+        {
+          "text": "Now the committee needs firms to run its test events, and Dentsu is in an odd spot. It is the committee's most important outside partner, and it also competes for Games work.",
+          "sources": ["sb-2017"]
+        },
+        {
+          "text": "A case in the news shows how seriously Japan treats rigged tenders. In December 2017, prosecutors and the Fair Trade Commission searched the four biggest construction firms over contracts for the Tokyo to Osaka maglev line. Obayashi admitted colluding with the other three, and under the commission's leniency rules that confession spared it a fine.",
+          "sources": ["obayashi-2017"]
+        },
+        {
+          "text": "And the court that fined Dentsu in October had added one more line: the company 'did not implement drastic measures' even after earlier warnings about working hours.",
+          "sources": ["jt-labour-2017"]
+        }
+      ]
     },
     {
       "id": "cp4",
@@ -197,7 +245,10 @@
           "kind": "event",
           "headline": "Ex-board member arrested on bribery suspicion",
           "body": "Prosecutors arrested Haruyuki Takahashi, the former Dentsu executive who sat on the committee's board, on suspicion of taking ¥51 million from a sponsor. He denied wrongdoing and said the money was for consulting.",
-          "stat": { "value": "¥51M", "label": "alleged payments from one sponsor" },
+          "stat": {
+            "value": "¥51M",
+            "label": "alleged payments from one sponsor"
+          },
           "sources": ["nbc-2022"]
         },
         {
@@ -225,7 +276,21 @@
           "sources": ["espn-2023"]
         }
       ],
-      "decisionId": "d3"
+      "decisionId": "d3",
+      "story": [
+        {
+          "text": "The Games happen. Then, in August 2022, prosecutors arrest Haruyuki Takahashi, the former Dentsu executive who sat on the committee's board, on suspicion of taking ¥51 million from a sponsor. He denied it and said the money was for consulting.",
+          "sources": ["nbc-2022"]
+        },
+        {
+          "text": "In February 2023 the case widened. Prosecutors charged Dentsu Group and five other companies, including Hakuhodo, Tokyu Agency and Cerespo, along with seven people, among them a committee official and a former Dentsu sports executive, with breaking the antimonopoly law over Games contracts.",
+          "sources": ["espn-2023"]
+        },
+        {
+          "text": "You already know how the maglev case went. Obayashi and Shimizu reported themselves and pleaded guilty, and a court fined them ¥200 million and ¥180 million, calling Obayashi's liability 'nonetheless grave'. Kajima and Taisei denied the charges and fought.",
+          "sources": ["jt-maglev-2018"]
+        }
+      ]
     }
   ],
   "decisions": [
@@ -264,18 +329,36 @@
       "incentives": [
         {
           "stakeholderId": "dentsu",
-          "byOption": { "d1-a": "neutral", "d1-b": "benefits", "d1-c": "benefits" },
-          "alsoAccept": { "d1-c": ["neutral"] }
+          "byOption": {
+            "d1-a": "neutral",
+            "d1-b": "benefits",
+            "d1-c": "benefits"
+          },
+          "alsoAccept": {
+            "d1-c": ["neutral"]
+          }
         },
         {
           "stakeholderId": "committee",
-          "byOption": { "d1-a": "neutral", "d1-b": "benefits", "d1-c": "benefits" },
-          "alsoAccept": { "d1-c": ["neutral"] }
+          "byOption": {
+            "d1-a": "neutral",
+            "d1-b": "benefits",
+            "d1-c": "benefits"
+          },
+          "alsoAccept": {
+            "d1-c": ["neutral"]
+          }
         },
         {
           "stakeholderId": "sponsors",
-          "byOption": { "d1-a": "benefits", "d1-b": "neutral", "d1-c": "loses" },
-          "alsoAccept": { "d1-b": ["loses", "benefits"] },
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "neutral",
+            "d1-c": "loses"
+          },
+          "alsoAccept": {
+            "d1-b": ["loses", "benefits"]
+          },
           "note": "Shared categories let more companies in, but each one's exclusivity is worth less."
         }
       ],
@@ -324,24 +407,52 @@
       "incentives": [
         {
           "stakeholderId": "dentsu",
-          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "neutral", "d2-d": "neutral" },
-          "alsoAccept": { "d2-a": ["benefits"], "d2-d": ["loses"] },
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "benefits",
+            "d2-c": "neutral",
+            "d2-d": "neutral"
+          },
+          "alsoAccept": {
+            "d2-a": ["benefits"],
+            "d2-d": ["loses"]
+          },
           "note": "Choosing winners looks like a quick way to secure work. It became a criminal conviction."
         },
         {
           "stakeholderId": "committee",
-          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "neutral", "d2-d": "benefits" },
-          "alsoAccept": { "d2-a": ["benefits"], "d2-c": ["loses"] }
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "benefits",
+            "d2-c": "neutral",
+            "d2-d": "benefits"
+          },
+          "alsoAccept": {
+            "d2-a": ["benefits"],
+            "d2-c": ["loses"]
+          }
         },
         {
           "stakeholderId": "rivals",
-          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "benefits", "d2-d": "benefits" },
-          "alsoAccept": { "d2-a": ["benefits"] },
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "benefits",
+            "d2-c": "benefits",
+            "d2-d": "benefits"
+          },
+          "alsoAccept": {
+            "d2-a": ["benefits"]
+          },
           "note": "Firms picked in advance gained work. Everyone else lost the chance to compete."
         },
         {
           "stakeholderId": "jftc",
-          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "benefits", "d2-d": "benefits" }
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "benefits",
+            "d2-c": "benefits",
+            "d2-d": "benefits"
+          }
         }
       ],
       "modelSoWhat": "An agent can help a client buy well, or compete for the work, but not both. Advise on the process and stay out of choosing winners for contracts you want."
@@ -381,17 +492,32 @@
       "incentives": [
         {
           "stakeholderId": "dentsu",
-          "byOption": { "d3-a": "benefits", "d3-b": "neutral", "d3-c": "loses" },
-          "alsoAccept": { "d3-a": ["neutral"], "d3-b": ["loses"] },
+          "byOption": {
+            "d3-a": "benefits",
+            "d3-b": "neutral",
+            "d3-c": "loses"
+          },
+          "alsoAccept": {
+            "d3-a": ["neutral"],
+            "d3-b": ["loses"]
+          },
           "note": "Fighting keeps the larger claim open but drags the case through every court."
         },
         {
           "stakeholderId": "jftc",
-          "byOption": { "d3-a": "benefits", "d3-b": "neutral", "d3-c": "loses" }
+          "byOption": {
+            "d3-a": "benefits",
+            "d3-b": "neutral",
+            "d3-c": "loses"
+          }
         },
         {
           "stakeholderId": "rivals",
-          "byOption": { "d3-a": "neutral", "d3-b": "neutral", "d3-c": "neutral" }
+          "byOption": {
+            "d3-a": "neutral",
+            "d3-b": "neutral",
+            "d3-c": "neutral"
+          }
         }
       ],
       "modelSoWhat": "When the core facts are clear, a full admission ends the story faster. Fighting the bigger charge only pays off if the evidence is really on your side."
@@ -423,14 +549,20 @@
         "date": "2025-01-30",
         "title": "Guilty",
         "body": "The Tokyo District Court fined Dentsu Group ¥300 million and gave former sports executive Koji Henmi two years in prison, suspended for four years. Dentsu said the ruling differed significantly from its claims and appealed.",
-        "stat": { "value": "¥300M", "label": "criminal fine" },
+        "stat": {
+          "value": "¥300M",
+          "label": "criminal fine"
+        },
         "sources": ["jt-ruling-2025", "sportcal-2025"]
       },
       {
         "date": "2025-06-23",
         "title": "The regulator's orders",
         "body": "The Fair Trade Commission ordered Dentsu Group and Dentsu Inc. to pay surcharges of about ¥921 million between them. Dentsu acknowledged the test-event planning violations but sued to overturn the orders.",
-        "stat": { "value": "¥921M", "label": "surcharges on two Dentsu companies" },
+        "stat": {
+          "value": "¥921M",
+          "label": "surcharges on two Dentsu companies"
+        },
         "sources": ["dentsu-2025"]
       },
       {

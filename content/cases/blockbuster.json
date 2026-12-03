@@ -26,9 +26,7 @@
       "group": "executive",
       "wants": "To finish the shift he started: no late fees, a strong online service, and stores that feed it.",
       "pay": "Base salary $1.25M. Target bonus 150% of salary, paid on hitting an operating income goal, which the board can reduce. 2004 bonus: $5.0M, plus large stock and option grants.",
-      "sources": [
-        "bb-proxy-2005"
-      ],
+      "sources": ["bb-proxy-2005"],
       "since": "2005-03-31"
     },
     {
@@ -37,9 +35,7 @@
       "role": "Oversees strategy and sets CEO pay",
       "group": "board",
       "wants": "A credible plan to stabilise profits after the Viacom split, with management held to account.",
-      "sources": [
-        "bb-proxy-2005"
-      ],
+      "sources": ["bb-proxy-2005"],
       "since": "2005-03-31"
     },
     {
@@ -48,9 +44,7 @@
       "role": "Lent $1.15B credit facility plus $300M of 9% notes in August 2004",
       "group": "lender",
       "wants": "Steady cash flow and earnings that keep the company inside its loan tests (leverage and fixed-charge coverage).",
-      "sources": [
-        "bb-10k-2004"
-      ],
+      "sources": ["bb-10k-2004"],
       "since": "2005-03-29"
     },
     {
@@ -59,9 +53,7 @@
       "role": "Supply the DVDs Blockbuster rents",
       "group": "supplier",
       "wants": "The most money per title across rental and low-priced sales through Wal-Mart, Best Buy and Target.",
-      "sources": [
-        "bb-10k-2004"
-      ],
+      "sources": ["bb-10k-2004"],
       "since": "2005-03-29"
     },
     {
@@ -70,9 +62,7 @@
       "role": "Run about 9,100 stores, about 1,800 of them franchised",
       "group": "employees",
       "wants": "Store traffic. Every customer drawn online without a reason to visit a store is a threat to their hours and their business.",
-      "sources": [
-        "bb-10k-2004"
-      ],
+      "sources": ["bb-10k-2004"],
       "since": "2005-03-29"
     },
     {
@@ -81,9 +71,7 @@
       "role": "Millions of households renting DVDs and games",
       "group": "customers",
       "wants": "New releases in stock, no penalties, and convenience.",
-      "sources": [
-        "bb-10k-2004"
-      ],
+      "sources": ["bb-10k-2004"],
       "since": "2005-03-29"
     },
     {
@@ -92,9 +80,7 @@
       "role": "Mail-order DVD rental by subscription",
       "group": "disruptor",
       "wants": "Subscriber growth. It cut its main plan price in late 2004 to keep growing as Blockbuster entered.",
-      "sources": [
-        "nf-10k-2004"
-      ],
+      "sources": ["nf-10k-2004"],
       "since": "2005-03-15"
     },
     {
@@ -103,10 +89,7 @@
       "role": "Activist investor, elected to the board May 2005",
       "group": "shareholder",
       "wants": "Publicly challenged management's pay and spending during the proxy contest. Wants costs and capital held to account.",
-      "sources": [
-        "npr-2005-05-11",
-        "bb-8k-2005-05-11"
-      ],
+      "sources": ["npr-2005-05-11", "bb-8k-2005-05-11"],
       "since": "2005-05-11"
     },
     {
@@ -115,9 +98,7 @@
       "role": "Chairman and CEO from July 2007; previously ran 7-Eleven (2000–2005)",
       "group": "executive",
       "wants": "To restore profit in the core rental business quickly and turn stores into broader retail destinations.",
-      "sources": [
-        "bb-8k-2007-07-02"
-      ],
+      "sources": ["bb-8k-2007-07-02"],
       "since": "2007-07-02"
     }
   ],
@@ -138,9 +119,7 @@
             "value": "$1.15B",
             "label": "total debt, Dec 2004"
           },
-          "sources": [
-            "bb-10k-2004"
-          ]
+          "sources": ["bb-10k-2004"]
         },
         {
           "id": "e-online-750k",
@@ -152,9 +131,7 @@
             "value": "750k+",
             "label": "online subscribers, Mar 2005"
           },
-          "sources": [
-            "bb-10k-2004"
-          ]
+          "sources": ["bb-10k-2004"]
         },
         {
           "id": "e-latefees",
@@ -167,9 +144,7 @@
             "label": "operating income at stake in 2005 (company estimate)"
           },
           "estimate": true,
-          "sources": [
-            "bb-10k-2004"
-          ]
+          "sources": ["bb-10k-2004"]
         },
         {
           "id": "e-netflix-2004",
@@ -181,9 +156,7 @@
             "value": "2.6M",
             "label": "Netflix subscribers, Dec 2004"
           },
-          "sources": [
-            "nf-10k-2004"
-          ]
+          "sources": ["nf-10k-2004"]
         },
         {
           "id": "e-ceo-pay",
@@ -191,9 +164,7 @@
           "kind": "event",
           "headline": "How the CEO's bonus is set",
           "body": "Antioco's annual bonus targets 150% of his $1.25M salary and is paid on meeting an operating income goal. The compensation committee can lower it. His 2004 bonus was $5.0M.",
-          "sources": [
-            "bb-proxy-2005"
-          ]
+          "sources": ["bb-proxy-2005"]
         },
         {
           "id": "e-mass-merchants",
@@ -201,12 +172,28 @@
           "kind": "market",
           "headline": "Cheap DVDs at Wal-Mart, Best Buy and Target",
           "body": "Studios price new DVDs low enough for mass merchants to sell them at prices close to a rental, which the company lists as a growing competitive pressure on stores.",
-          "sources": [
-            "bb-10k-2004"
-          ]
+          "sources": ["bb-10k-2004"]
         }
       ],
-      "stakeholderUpdates": []
+      "stakeholderUpdates": [],
+      "story": [
+        {
+          "text": "Picture a Blockbuster store in early 2005: shelves of new DVDs, a counter, and for the first time in decades, no late fees. That last part is costing a fortune. The company itself estimates that late fees would have brought in $400M to $450M of revenue this year, and $250M to $300M of operating income. It gave them up anyway, and spent about $50M telling people.",
+          "sources": ["bb-10k-2004"]
+        },
+        {
+          "text": "It is doing this with a heavy bag on its back. Blockbuster has just left its old parent, Viacom, and on the way out it paid a $905.6M special dividend, $5 a share. To fund that it borrowed: a $1.15B credit line and $300M of 9% notes. At the end of 2004 it owed about $1,145M and held $330M of cash.",
+          "sources": ["bb-10k-2004"]
+        },
+        {
+          "text": "The reason for all this is a company that mails DVDs. Netflix ended 2004 with about 2.6 million subscribers, $506M of revenue and a small profit, and in November it cut its standard plan from $21.99 to $17.99. Blockbuster's own mail service started in August 2004 and passed 750,000 subscribers by March 9. Management wants more than 2 million within a year and plans to put about $120M into online. Netflix points out that Blockbuster is pricing about 20% below it.",
+          "sources": ["nf-10k-2004", "bb-10k-2004"]
+        },
+        {
+          "text": "Two more things to keep in mind. Studios now price new DVDs so cheaply that big retailers sell them for close to the cost of a rental. And the man steering all this, CEO John Antioco, earns a $1.25M salary with a bonus target of 150% of it, paid on hitting an operating income goal. Last year that bonus was $5.0M.",
+          "sources": ["bb-10k-2004", "bb-proxy-2005"]
+        }
+      ]
     },
     {
       "id": "cp2",
@@ -224,9 +211,7 @@
             "value": "−$72.1M",
             "label": "operating loss, Q1 2005"
           },
-          "sources": [
-            "bb-10q-2005q1"
-          ]
+          "sources": ["bb-10q-2005q1"]
         },
         {
           "id": "e-covenant-2005",
@@ -234,9 +219,7 @@
           "kind": "event",
           "headline": "Loan tests rewritten on May 4",
           "body": "Lenders agreed to amend the credit agreement, changing the leverage test for Q2–Q3 2005 and the fixed-charge coverage test for Q2–Q4 2005.",
-          "sources": [
-            "bb-10q-2005q1"
-          ]
+          "sources": ["bb-10q-2005q1"]
         },
         {
           "id": "e-proxy-vote",
@@ -244,10 +227,7 @@
           "kind": "event",
           "headline": "Three dissident directors elected",
           "body": "At the May 11 annual meeting, shareholders elected Carl Icahn and two other dissident nominees. Icahn had campaigned against management's pay and spending.",
-          "sources": [
-            "bb-8k-2005-05-11",
-            "npr-2005-05-11"
-          ]
+          "sources": ["bb-8k-2005-05-11", "npr-2005-05-11"]
         },
         {
           "id": "e-q1-revenue",
@@ -259,9 +239,7 @@
             "value": "+3%",
             "label": "revenue, Q1 2005"
           },
-          "sources": [
-            "bb-10q-2005q1"
-          ],
+          "sources": ["bb-10q-2005q1"],
           "redHerring": true,
           "whyItMisleads": "The headline hides the mix: rental revenue actually fell about 4% and the company swung to a loss. Growth came from sales, not from the core business."
         }
@@ -273,7 +251,21 @@
           "change": "Joins the board after winning the proxy contest."
         }
       ],
-      "decisionId": "d1"
+      "decisionId": "d1",
+      "story": [
+        {
+          "text": "Six weeks later the bill arrives. Revenue in the first quarter of 2005 actually went up, to $1,548.9M. But late-fee money fell from $175.1M a year earlier to $29.8M, and the operating result swung from a $127.9M profit to a $72.1M loss. Cash dropped from $330M to $145M in three months.",
+          "sources": ["bb-10q-2005q1"]
+        },
+        {
+          "text": "The banks noticed. They agreed to loosen the tests in the loan agreement for the next few quarters, which is what lenders do when the alternative is a borrower in default.",
+          "sources": ["bb-10q-2005q1"]
+        },
+        {
+          "text": "Then, on May 11, shareholders did something you rarely see. At the annual meeting they elected the investor Carl Icahn and two other dissident nominees to the board. Icahn had campaigned against management's pay and spending. Antioco now sits across the table from his loudest critic.",
+          "sources": ["bb-8k-2005-05-11", "npr-2005-05-11"]
+        }
+      ]
     },
     {
       "id": "cp3",
@@ -291,9 +283,7 @@
             "value": "$622M → $90M",
             "label": "late-fee revenue, 2004 → 2005"
           },
-          "sources": [
-            "bb-10k-2005"
-          ]
+          "sources": ["bb-10k-2005"]
         },
         {
           "id": "e-waivers",
@@ -301,9 +291,7 @@
           "kind": "event",
           "headline": "Three loan amendments and a waiver in 2005",
           "body": "Lenders amended the credit agreement in May, August and November 2005, raising interest margins and taking security over domestic assets. Without the Q4 waiver the company would have defaulted. A $150M preferred stock sale followed in November.",
-          "sources": [
-            "bb-10k-2005"
-          ]
+          "sources": ["bb-10k-2005"]
         },
         {
           "id": "e-netflix-2005",
@@ -315,9 +303,7 @@
             "value": "4.2M",
             "label": "Netflix subscribers, Dec 2005"
           },
-          "sources": [
-            "nf-10k-2005"
-          ]
+          "sources": ["nf-10k-2005"]
         },
         {
           "id": "e-q3-2006",
@@ -329,9 +315,7 @@
             "value": "1.5M",
             "label": "online subscribers, Sep 2006"
           },
-          "sources": [
-            "bb-10q-2006q3"
-          ]
+          "sources": ["bb-10q-2006q3"]
         },
         {
           "id": "e-kiosks",
@@ -339,9 +323,7 @@
           "kind": "competitor",
           "headline": "DVD vending machines appear",
           "body": "Blockbuster's annual report now names DVD vending machines, including ones in McDonald's restaurants, among its competitors.",
-          "sources": [
-            "bb-10k-2005"
-          ]
+          "sources": ["bb-10k-2005"]
         },
         {
           "id": "e-katrina",
@@ -349,15 +331,31 @@
           "kind": "event",
           "headline": "Hurricane Katrina closed 128 stores",
           "body": "128 stores closed temporarily after Hurricane Katrina in 2005, and 12 did not reopen.",
-          "sources": [
-            "bb-10k-2005"
-          ],
+          "sources": ["bb-10k-2005"],
           "redHerring": true,
           "whyItMisleads": "A one-off regional shock. Painful, but it says nothing about the online fight."
         }
       ],
       "stakeholderUpdates": [],
-      "decisionId": "d2"
+      "decisionId": "d2",
+      "story": [
+        {
+          "text": "Skip ahead a year and a half. The full damage of 2005 is now on paper: late-fee revenue fell from $622M to $90M, and the year ended with a $588.1M net loss, $356.8M of it write-downs. Online grew to about 1.2 million subscribers. Netflix grew faster, from 2.6 million to about 4.2 million.",
+          "sources": ["bb-10k-2005", "nf-10k-2005"]
+        },
+        {
+          "text": "Keeping the lenders on side took three more amendments, in May, August and November 2005, each one with higher interest and more security over the company's assets. Without the fourth-quarter waiver, Blockbuster says it would have defaulted. In November it raised $150M by selling preferred stock.",
+          "sources": ["bb-10k-2005"]
+        },
+        {
+          "text": "Meanwhile the competition keeps multiplying. The annual report now lists DVD vending machines, some sitting in McDonald's restaurants, as rivals. And on the Gulf Coast, Hurricane Katrina shut 128 stores; 12 never reopened.",
+          "sources": ["bb-10k-2005"]
+        },
+        {
+          "text": "By the third quarter of 2006 things look steadier but not healthy: revenue of $1,329M, down 3%, and operating income of just $1.9M. Online sits at about 1.5 million subscribers, and the company is planning to spend more on advertising for its new idea, Total Access. That plan lets you rent by mail and swap the discs at a store for free, something Netflix cannot offer.",
+          "sources": ["bb-10q-2006q3"]
+        }
+      ]
     },
     {
       "id": "cp4",
@@ -375,9 +373,7 @@
             "value": "2.2M",
             "label": "online subscribers, Dec 2006"
           },
-          "sources": [
-            "bb-10k-2006"
-          ]
+          "sources": ["bb-10k-2006"]
         },
         {
           "id": "e-swap-cost",
@@ -390,9 +386,7 @@
             "label": "cost per subscriber per month (company estimate)"
           },
           "estimate": true,
-          "sources": [
-            "bb-10k-2006"
-          ]
+          "sources": ["bb-10k-2006"]
         },
         {
           "id": "e-netflix-2006",
@@ -404,9 +398,7 @@
             "value": "6.3M",
             "label": "Netflix subscribers, Dec 2006"
           },
-          "sources": [
-            "nf-10k-2006"
-          ]
+          "sources": ["nf-10k-2006"]
         },
         {
           "id": "e-watch-now",
@@ -414,9 +406,7 @@
           "kind": "competitor",
           "headline": "Netflix adds instant viewing on PCs",
           "body": "Netflix launched 'Watch Now': about 1,000 films and TV series streamed to a PC at no extra charge for subscribers, rolling out over six months.",
-          "sources": [
-            "nf-watchnow-2007"
-          ]
+          "sources": ["nf-watchnow-2007"]
         },
         {
           "id": "e-bonus-dispute",
@@ -424,10 +414,7 @@
           "kind": "event",
           "headline": "CEO to leave after a bonus dispute",
           "body": "The board and Antioco settled his 2006 bonus at about $3.05M, between the $2.28M the board had offered and the $7.65M he said he was owed. He will leave by year end.",
-          "sources": [
-            "bb-8k-2007-03-20",
-            "cnbc-2007-03-20"
-          ]
+          "sources": ["bb-8k-2007-03-20", "cnbc-2007-03-20"]
         },
         {
           "id": "e-rental-forecast",
@@ -440,9 +427,7 @@
             "label": "forecast US rental revenue, 2006–2011"
           },
           "estimate": true,
-          "sources": [
-            "bb-10k-2006"
-          ]
+          "sources": ["bb-10k-2006"]
         }
       ],
       "stakeholderUpdates": [
@@ -450,6 +435,24 @@
           "stakeholderId": "antioco",
           "date": "2007-03-20",
           "change": "Agrees to leave by year end after the 2006 bonus settlement."
+        }
+      ],
+      "story": [
+        {
+          "text": "Total Access works, at least on the subscriber count. Blockbuster ended 2006 with about 2.2 million online members, 2.0 million of them paying, and is aiming for 3 million by the end of March. It is spending about $35M on national ads this quarter. The whole company made $54.7M of net income on $5.52B of revenue, a real turnaround from the year before.",
+          "sources": ["bb-10k-2006"]
+        },
+        {
+          "text": "The catch is in a single line of the annual report. Free in-store swaps cost about $2 per subscriber per month, even after counting the extra store visits. And an industry estimate the company quotes has US rental revenue shrinking from $7.2B in 2006 to $5.7B by 2011.",
+          "sources": ["bb-10k-2006"]
+        },
+        {
+          "text": "Netflix, meanwhile, finished 2006 with about 6.3 million subscribers and nearly $1B of revenue. In January it launched Watch Now: about 1,000 films and shows streamed to a PC, free for subscribers. No disc, no mailbox, no store.",
+          "sources": ["nf-10k-2006", "nf-watchnow-2007"]
+        },
+        {
+          "text": "And inside Blockbuster, the boardroom fight comes to a head. The board offered Antioco a 2006 bonus of $2.28M. He said he was owed $7.65M. They settled at about $3.05M, and he will leave by the end of the year.",
+          "sources": ["bb-8k-2007-03-20", "cnbc-2007-03-20"]
         }
       ]
     },
@@ -465,9 +468,7 @@
           "kind": "event",
           "headline": "Jim Keyes named Chairman and CEO",
           "body": "Blockbuster appointed Jim Keyes, former president and CEO of 7-Eleven, as Chairman and CEO.",
-          "sources": [
-            "bb-8k-2007-07-02"
-          ]
+          "sources": ["bb-8k-2007-07-02"]
         },
         {
           "id": "e-q2-2007",
@@ -479,9 +480,7 @@
             "value": "3.6M",
             "label": "Total Access subscribers, Jul 2007"
           },
-          "sources": [
-            "bb-10q-2007q2"
-          ]
+          "sources": ["bb-10q-2007q2"]
         },
         {
           "id": "e-cash-2007",
@@ -493,9 +492,7 @@
             "value": "$148M",
             "label": "cash, Jul 2007"
           },
-          "sources": [
-            "bb-10q-2007q2"
-          ]
+          "sources": ["bb-10q-2007q2"]
         },
         {
           "id": "e-ebitda-test",
@@ -503,9 +500,7 @@
           "kind": "event",
           "headline": "A minimum-earnings test runs through 2007",
           "body": "The credit agreement requires minimum EBITDA through December 31, 2007, then leverage and coverage tests from 2008.",
-          "sources": [
-            "bb-10k-2006"
-          ]
+          "sources": ["bb-10k-2006"]
         },
         {
           "id": "e-netflix-q2-2007",
@@ -517,9 +512,7 @@
             "value": "6.80M → 6.74M",
             "label": "Netflix subscribers, Q1 → Q2 2007"
           },
-          "sources": [
-            "nf-10q-2007q2"
-          ]
+          "sources": ["nf-10q-2007q2"]
         },
         {
           "id": "e-movielink",
@@ -527,9 +520,7 @@
           "kind": "event",
           "headline": "Blockbuster buys Movielink",
           "body": "Blockbuster completed its acquisition of Movielink, a studio-backed movie download service.",
-          "sources": [
-            "bb-8k-2007-08-14"
-          ],
+          "sources": ["bb-8k-2007-08-14"],
           "redHerring": true,
           "whyItMisleads": "Small and early. In 2007 downloads were a long-term option, not something that changes this year's cash or the mail-order fight."
         }
@@ -544,12 +535,28 @@
           "stakeholderId": "icahn",
           "date": "2007-04-02",
           "change": "Now reported as owning more than 10% of the shares and sitting on the compensation committee.",
-          "sources": [
-            "bb-proxy-2007"
-          ]
+          "sources": ["bb-proxy-2007"]
         }
       ],
-      "decisionId": "d3"
+      "decisionId": "d3",
+      "story": [
+        {
+          "text": "In July the board picked Antioco's successor: Jim Keyes, the former president and CEO of 7-Eleven, as Chairman and CEO.",
+          "sources": ["bb-8k-2007-07-02"]
+        },
+        {
+          "text": "He inherits a strange set of numbers. Total Access has reached about 3.6 million subscribers, 3.3 million paying, and for once the momentum looks like it is on Blockbuster's side: Netflix actually lost members in the spring, slipping from about 6.80 million to 6.74 million.",
+          "sources": ["bb-10q-2007q2", "nf-10q-2007q2"]
+        },
+        {
+          "text": "But winning members is expensive. The second quarter brought a $13.7M operating loss and a $35.3M net loss. Advertising rose $20.3M. The rental gross margin fell 7.8 points to 57%, mostly because the company had to buy extra discs so stores could handle all those free swaps. Cash fell from $394.9M at the end of 2006 to $147.9M on July 1.",
+          "sources": ["bb-10q-2007q2"]
+        },
+        {
+          "text": "The loan agreement adds a clock: it requires minimum earnings through December 31, 2007, then stricter leverage and coverage tests from 2008. And in August, Blockbuster bought Movielink, a studio-backed download service. So the new boss has a growing mail business that loses money, a download business he just bought, thousands of stores, and less than $150M in the bank.",
+          "sources": ["bb-10k-2006", "bb-8k-2007-08-14"]
+        }
+      ]
     }
   ],
   "decisions": [
@@ -562,17 +569,8 @@
           "id": "d1-a",
           "label": "Stay the course",
           "detail": "Keep 'no late fees' and keep funding Blockbuster Online toward 2 million subscribers, negotiating more room with lenders as needed.",
-          "supports": [
-            "e-netflix-2004",
-            "e-online-750k",
-            "e-mass-merchants",
-            "e-latefees"
-          ],
-          "contradicts": [
-            "e-q1-2005",
-            "e-covenant-2005",
-            "e-debt-2004"
-          ],
+          "supports": ["e-netflix-2004", "e-online-750k", "e-mass-merchants", "e-latefees"],
+          "contradicts": ["e-q1-2005", "e-covenant-2005", "e-debt-2004"],
           "outcomeScore": 80,
           "actual": true
         },
@@ -580,55 +578,28 @@
           "id": "d1-b",
           "label": "Retreat and repay",
           "detail": "Bring back a form of late fee, cut online spending sharply, and use store cash flow to pay down debt.",
-          "supports": [
-            "e-q1-2005",
-            "e-covenant-2005",
-            "e-debt-2004",
-            "e-proxy-vote"
-          ],
-          "contradicts": [
-            "e-netflix-2004",
-            "e-online-750k"
-          ],
+          "supports": ["e-q1-2005", "e-covenant-2005", "e-debt-2004", "e-proxy-vote"],
+          "contradicts": ["e-netflix-2004", "e-online-750k"],
           "outcomeScore": 20
         },
         {
           "id": "d1-c",
           "label": "Freeze online",
           "detail": "Keep 'no late fees' but cap online spending, running it as a small side business while stores carry the company.",
-          "supports": [
-            "e-q1-2005",
-            "e-covenant-2005",
-            "e-latefees"
-          ],
-          "contradicts": [
-            "e-netflix-2004",
-            "e-online-750k",
-            "e-mass-merchants"
-          ],
+          "supports": ["e-q1-2005", "e-covenant-2005", "e-latefees"],
+          "contradicts": ["e-netflix-2004", "e-online-750k", "e-mass-merchants"],
           "outcomeScore": 25
         },
         {
           "id": "d1-d",
           "label": "Sell or partner online",
           "detail": "Find a buyer or partner for Blockbuster Online to stop the cash drain and focus management on stores.",
-          "supports": [
-            "e-debt-2004",
-            "e-q1-2005"
-          ],
-          "contradicts": [
-            "e-online-750k",
-            "e-mass-merchants"
-          ],
+          "supports": ["e-debt-2004", "e-q1-2005"],
+          "contradicts": ["e-online-750k", "e-mass-merchants"],
           "outcomeScore": 40
         }
       ],
-      "keyEvidence": [
-        "e-netflix-2004",
-        "e-online-750k",
-        "e-q1-2005",
-        "e-covenant-2005"
-      ],
+      "keyEvidence": ["e-netflix-2004", "e-online-750k", "e-q1-2005", "e-covenant-2005"],
       "incentives": [
         {
           "stakeholderId": "customers",
@@ -639,9 +610,7 @@
             "d1-d": "neutral"
           },
           "alsoAccept": {
-            "d1-c": [
-              "benefits"
-            ]
+            "d1-c": ["benefits"]
           }
         },
         {
@@ -653,9 +622,7 @@
             "d1-d": "neutral"
           },
           "alsoAccept": {
-            "d1-d": [
-              "benefits"
-            ]
+            "d1-d": ["benefits"]
           }
         },
         {
@@ -667,9 +634,7 @@
             "d1-d": "benefits"
           },
           "alsoAccept": {
-            "d1-c": [
-              "benefits"
-            ]
+            "d1-c": ["benefits"]
           }
         },
         {
@@ -681,12 +646,8 @@
             "d1-d": "benefits"
           },
           "alsoAccept": {
-            "d1-a": [
-              "neutral"
-            ],
-            "d1-c": [
-              "benefits"
-            ]
+            "d1-a": ["neutral"],
+            "d1-c": ["benefits"]
           }
         },
         {
@@ -698,10 +659,7 @@
             "d1-d": "loses"
           },
           "alsoAccept": {
-            "d1-a": [
-              "benefits",
-              "loses"
-            ]
+            "d1-a": ["benefits", "loses"]
           },
           "note": "Staying the course protects his strategy but depresses the operating income his bonus is paid on. Any honest tag is defensible here; the point is to notice the tension."
         }
@@ -717,14 +675,8 @@
           "id": "d2-a",
           "label": "Go all in",
           "detail": "National advertising and aggressive pricing to take share from Netflix fast, accepting losses for a year.",
-          "supports": [
-            "e-netflix-2005",
-            "e-fy2005",
-            "e-q3-2006"
-          ],
-          "contradicts": [
-            "e-waivers"
-          ],
+          "supports": ["e-netflix-2005", "e-fy2005", "e-q3-2006"],
+          "contradicts": ["e-waivers"],
           "outcomeScore": 75,
           "actual": true
         },
@@ -732,50 +684,28 @@
           "id": "d2-b",
           "label": "Grow it carefully",
           "detail": "Keep Total Access but limit free swaps and advertising until the cost per member is proven.",
-          "supports": [
-            "e-waivers",
-            "e-q3-2006"
-          ],
-          "contradicts": [
-            "e-netflix-2005"
-          ],
+          "supports": ["e-waivers", "e-q3-2006"],
+          "contradicts": ["e-netflix-2005"],
           "outcomeScore": 55
         },
         {
           "id": "d2-c",
           "label": "Leapfrog to downloads",
           "detail": "Move the online budget into digital downloads, treating discs by mail as a fading technology.",
-          "supports": [
-            "e-kiosks"
-          ],
-          "contradicts": [
-            "e-q3-2006",
-            "e-netflix-2005",
-            "e-waivers"
-          ],
+          "supports": ["e-kiosks"],
+          "contradicts": ["e-q3-2006", "e-netflix-2005", "e-waivers"],
           "outcomeScore": 35
         },
         {
           "id": "d2-d",
           "label": "Pull back and shrink",
           "detail": "Scale online back, close more stores, and use the cash to pay down debt.",
-          "supports": [
-            "e-waivers"
-          ],
-          "contradicts": [
-            "e-netflix-2005",
-            "e-fy2005",
-            "e-q3-2006"
-          ],
+          "supports": ["e-waivers"],
+          "contradicts": ["e-netflix-2005", "e-fy2005", "e-q3-2006"],
           "outcomeScore": 20
         }
       ],
-      "keyEvidence": [
-        "e-netflix-2005",
-        "e-fy2005",
-        "e-q3-2006",
-        "e-waivers"
-      ],
+      "keyEvidence": ["e-netflix-2005", "e-fy2005", "e-q3-2006", "e-waivers"],
       "incentives": [
         {
           "stakeholderId": "customers",
@@ -786,9 +716,7 @@
             "d2-d": "loses"
           },
           "alsoAccept": {
-            "d2-b": [
-              "benefits"
-            ]
+            "d2-b": ["benefits"]
           }
         },
         {
@@ -800,12 +728,8 @@
             "d2-d": "benefits"
           },
           "alsoAccept": {
-            "d2-b": [
-              "loses"
-            ],
-            "d2-c": [
-              "neutral"
-            ]
+            "d2-b": ["loses"],
+            "d2-c": ["neutral"]
           }
         },
         {
@@ -817,9 +741,7 @@
             "d2-d": "benefits"
           },
           "alsoAccept": {
-            "d2-c": [
-              "neutral"
-            ]
+            "d2-c": ["neutral"]
           }
         },
         {
@@ -831,9 +753,7 @@
             "d2-d": "loses"
           },
           "alsoAccept": {
-            "d2-b": [
-              "benefits"
-            ]
+            "d2-b": ["benefits"]
           }
         },
         {
@@ -845,12 +765,8 @@
             "d2-d": "loses"
           },
           "alsoAccept": {
-            "d2-a": [
-              "neutral"
-            ],
-            "d2-d": [
-              "neutral"
-            ]
+            "d2-a": ["neutral"],
+            "d2-d": ["neutral"]
           },
           "note": "More in-store swaps meant Blockbuster had to buy more discs, which helps studios."
         }
@@ -866,30 +782,16 @@
           "id": "d3-a",
           "label": "Keep pressing",
           "detail": "Hold prices and keep marketing to keep taking subscribers from Netflix. Cut store costs and renegotiate loan terms to fund it.",
-          "supports": [
-            "e-netflix-q2-2007",
-            "e-q2-2007",
-            "e-rental-forecast"
-          ],
-          "contradicts": [
-            "e-cash-2007",
-            "e-ebitda-test"
-          ],
+          "supports": ["e-netflix-q2-2007", "e-q2-2007", "e-rental-forecast"],
+          "contradicts": ["e-cash-2007", "e-ebitda-test"],
           "outcomeScore": 75
         },
         {
           "id": "d3-b",
           "label": "Pull back to profit",
           "detail": "Raise prices, cut advertising, push out the costliest subscribers, and focus on turning stores into broader retail destinations.",
-          "supports": [
-            "e-cash-2007",
-            "e-ebitda-test",
-            "e-q2-2007"
-          ],
-          "contradicts": [
-            "e-netflix-q2-2007",
-            "e-rental-forecast"
-          ],
+          "supports": ["e-cash-2007", "e-ebitda-test", "e-q2-2007"],
+          "contradicts": ["e-netflix-q2-2007", "e-rental-forecast"],
           "outcomeScore": 25,
           "actual": true
         },
@@ -897,37 +799,20 @@
           "id": "d3-c",
           "label": "Sell the online business",
           "detail": "Sell or spin off Total Access while it's at peak subscribers, and use the proceeds to fix the balance sheet.",
-          "supports": [
-            "e-cash-2007",
-            "e-ebitda-test",
-            "e-q2-2007"
-          ],
-          "contradicts": [
-            "e-netflix-q2-2007"
-          ],
+          "supports": ["e-cash-2007", "e-ebitda-test", "e-q2-2007"],
+          "contradicts": ["e-netflix-q2-2007"],
           "outcomeScore": 45
         },
         {
           "id": "d3-d",
           "label": "Bet on downloads",
           "detail": "Shift the online budget to Movielink downloads and in-store download kiosks.",
-          "supports": [
-            "e-rental-forecast",
-            "e-movielink"
-          ],
-          "contradicts": [
-            "e-cash-2007",
-            "e-netflix-q2-2007"
-          ],
+          "supports": ["e-rental-forecast", "e-movielink"],
+          "contradicts": ["e-cash-2007", "e-netflix-q2-2007"],
           "outcomeScore": 30
         }
       ],
-      "keyEvidence": [
-        "e-netflix-q2-2007",
-        "e-q2-2007",
-        "e-cash-2007",
-        "e-ebitda-test"
-      ],
+      "keyEvidence": ["e-netflix-q2-2007", "e-q2-2007", "e-cash-2007", "e-ebitda-test"],
       "incentives": [
         {
           "stakeholderId": "keyes",
@@ -938,15 +823,9 @@
             "d3-d": "neutral"
           },
           "alsoAccept": {
-            "d3-a": [
-              "neutral"
-            ],
-            "d3-c": [
-              "benefits"
-            ],
-            "d3-d": [
-              "benefits"
-            ]
+            "d3-a": ["neutral"],
+            "d3-c": ["benefits"],
+            "d3-d": ["benefits"]
           },
           "note": "A new CEO is judged on a quick return to profit. Continuing his predecessor's costly program offers him little upside."
         },
@@ -959,9 +838,7 @@
             "d3-d": "loses"
           },
           "alsoAccept": {
-            "d3-d": [
-              "neutral"
-            ]
+            "d3-d": ["neutral"]
           }
         },
         {
@@ -973,15 +850,9 @@
             "d3-d": "neutral"
           },
           "alsoAccept": {
-            "d3-a": [
-              "neutral"
-            ],
-            "d3-b": [
-              "neutral"
-            ],
-            "d3-c": [
-              "neutral"
-            ]
+            "d3-a": ["neutral"],
+            "d3-b": ["neutral"],
+            "d3-c": ["neutral"]
           }
         },
         {
@@ -993,9 +864,7 @@
             "d3-d": "neutral"
           },
           "alsoAccept": {
-            "d3-c": [
-              "loses"
-            ]
+            "d3-c": ["loses"]
           }
         },
         {
@@ -1007,12 +876,8 @@
             "d3-d": "benefits"
           },
           "alsoAccept": {
-            "d3-c": [
-              "benefits"
-            ],
-            "d3-d": [
-              "neutral"
-            ]
+            "d3-c": ["benefits"],
+            "d3-d": ["neutral"]
           }
         }
       ],
@@ -1025,27 +890,19 @@
         "decisionId": "d1",
         "whatHappened": "Antioco stayed the course. Blockbuster kept 'no late fees', kept funding Blockbuster Online, and went back to its lenders twice more in 2005 for amendments and a waiver. Online reached about 1.2 million subscribers by year end, short of the 2 million goal, and 2005 closed with a $588M net loss.",
         "incentives": "The CEO's bonus was paid on operating income, the very number his online push was driving down. The newly elected dissident directors had campaigned against spending and pay. Lenders, meanwhile, held the real veto through the loan tests. Three groups were measuring the same strategy on three different clocks.",
-        "sources": [
-          "bb-10k-2005"
-        ]
+        "sources": ["bb-10k-2005"]
       },
       {
         "decisionId": "d2",
         "whatHappened": "Blockbuster went all in. It spent about $35M on national advertising in Q1 2007 alone, and Total Access grew from about 2.2 million subscribers at the end of 2006 to about 3.6 million by July 2007. It was the fastest the company had ever grown online.",
         "incentives": "Total Access turned the store network from a liability into the one weapon Netflix couldn't copy, which also gave store staff and franchisees a stake in online's success. The cost showed up in advertising and in extra discs bought for in-store swaps.",
-        "sources": [
-          "bb-10k-2006",
-          "bb-10q-2007q2"
-        ]
+        "sources": ["bb-10k-2006", "bb-10q-2007q2"]
       },
       {
         "decisionId": "d3",
         "whatHappened": "The new management pulled back. Heavy support for Total Access ran only through August 2007. In Q3 the company moved to tiered plans, cut advertising, and set price changes aimed at the costliest subscribers. On December 27, 2007 it raised prices on every Total Access plan. Strategy turned toward making stores retail destinations and an eventual move to downloads.",
         "incentives": "Cash had fallen to $148M, the minimum-earnings loan test ran to year end, and a new CEO from convenience retail was expected to restore profit fast. Every powerful stakeholder at the table was rewarded for near-term earnings. The customers Total Access was winning had no seat.",
-        "sources": [
-          "bb-10k-2007",
-          "bb-investor-2007-11-08"
-        ]
+        "sources": ["bb-10k-2007", "bb-investor-2007-11-08"]
       }
     ],
     "timeline": [
@@ -1053,9 +910,7 @@
         "date": "2007-11-08",
         "title": "A new plan for investors",
         "body": "Management presented a three-phase plan: restore the core rental business, shift stores from rental to retail, and later move from DVDs to digital. It included Total Access price changes meant to shed unprofitable members.",
-        "sources": [
-          "bb-investor-2007-11-08"
-        ]
+        "sources": ["bb-investor-2007-11-08"]
       },
       {
         "date": "2008-02-27",
@@ -1065,9 +920,7 @@
           "value": "7.5M",
           "label": "Netflix subscribers, Dec 2007"
         },
-        "sources": [
-          "nf-10k-2007"
-        ]
+        "sources": ["nf-10k-2007"]
       },
       {
         "date": "2008-03",
@@ -1077,9 +930,7 @@
           "value": "−$73.8M",
           "label": "net loss, 2007"
         },
-        "sources": [
-          "bb-10k-2007"
-        ]
+        "sources": ["bb-10k-2007"]
       },
       {
         "date": "2009-02-25",
@@ -1089,17 +940,13 @@
           "value": "10M+",
           "label": "Netflix subscribers, early 2009"
         },
-        "sources": [
-          "nf-10k-2008"
-        ]
+        "sources": ["nf-10k-2008"]
       },
       {
         "date": "2010-09-23",
         "title": "Chapter 11",
         "body": "Blockbuster filed for bankruptcy protection, carrying about $1 billion of debt.",
-        "sources": [
-          "phys-2011-04-06"
-        ]
+        "sources": ["phys-2011-04-06"]
       },
       {
         "date": "2011-04-26",
@@ -1109,9 +956,7 @@
           "value": "$320M",
           "label": "winning bid, 2011"
         },
-        "sources": [
-          "phys-2011-04-06"
-        ]
+        "sources": ["phys-2011-04-06"]
       }
     ],
     "missedSignals": [

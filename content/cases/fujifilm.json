@@ -96,7 +96,10 @@
           "kind": "financial",
           "headline": "Record revenue, falling profit",
           "body": "Revenue rose 4.4% to a record ¥2,505.7B in the year to March 2003, helped by digital cameras and digital minilabs. Operating income fell 5.0% to ¥160.3B, partly from a one-time ¥23.1B pension charge, and net income fell 40.3% to ¥48.5B. The dividend stayed at ¥25 a share.",
-          "stat": { "value": "¥2.51T", "label": "revenue, year to March 2003" },
+          "stat": {
+            "value": "¥2.51T",
+            "label": "revenue, year to March 2003"
+          },
           "sources": ["ff-ar-2003"]
         },
         {
@@ -105,7 +108,10 @@
           "kind": "financial",
           "headline": "Imaging: a third of revenue, thin margins",
           "body": "The Imaging Solutions segment (film, cameras, minilabs, photo paper) made ¥831.0B in revenue, 33% of the group, and ¥56.7B of operating income: a 6.8% margin. Growth came from digital cameras and digital minilabs, not from film.",
-          "stat": { "value": "6.8%", "label": "imaging operating margin" },
+          "stat": {
+            "value": "6.8%",
+            "label": "imaging operating margin"
+          },
           "sources": ["ff-ar-2003"]
         },
         {
@@ -114,7 +120,10 @@
           "kind": "financial",
           "headline": "The most profitable segment isn't photography",
           "body": "Information Solutions (LCD materials, medical imaging, printing plates, data tapes) earned ¥75.3B on ¥724.3B of revenue, more than imaging. Sales of materials for LCDs rose steadily, and Fujifilm expanded its factories to make them. The films use the same coating skills as photographic film.",
-          "stat": { "value": "¥75.3B", "label": "Information Solutions operating income" },
+          "stat": {
+            "value": "¥75.3B",
+            "label": "Information Solutions operating income"
+          },
           "sources": ["ff-ar-2003"]
         },
         {
@@ -131,7 +140,10 @@
           "kind": "financial",
           "headline": "¥159B a year on R&D",
           "body": "Fujifilm spent ¥159.1B on research and development and ¥127.3B on new equipment in the year. Its strategy, called 'Hybrid Imaging', combines electronics with its photo chemistry. Its own Super CCD image sensors go into its FinePix cameras and, newly, into mobile phones.",
-          "stat": { "value": "¥159.1B", "label": "R&D spending, one year" },
+          "stat": {
+            "value": "¥159.1B",
+            "label": "R&D spending, one year"
+          },
           "sources": ["ff-ar-2003"]
         },
         {
@@ -145,7 +157,25 @@
           "whyItMisleads": "A huge cumulative number and a big marketing event say nothing about where demand is heading. Film volumes were already starting a steep decline."
         }
       ],
-      "stakeholderUpdates": []
+      "stakeholderUpdates": [],
+      "story": [
+        {
+          "text": "In the year to March 2003, Fujifilm sold more than it ever had: ¥2,505.7B, a record, up 4.4%. If you only read that line you would think film was doing fine. It wasn't. The growth came from digital cameras and digital minilabs, and net income actually fell 40% to ¥48.5B.",
+          "sources": ["ff-ar-2003"]
+        },
+        {
+          "text": "Look at where the money really came from. The imaging business, the film and cameras and photo paper most people picture when they hear the name, made ¥831.0B of sales but only ¥56.7B of profit, a 6.8% margin. A quieter division that makes materials for LCD screens, medical images and printing plates earned more, ¥75.3B. Those LCD films use the same coating skills as photographic film, and Fujifilm was already building factories to make more of them.",
+          "sources": ["ff-ar-2003"]
+        },
+        {
+          "text": "The biggest piece of all was copiers. Since 2001 Fujifilm has owned 75% of Fuji Xerox, and that office business brought in ¥950.4B, 38% of the group. The company was also spending heavily on the future: ¥159.1B on research in one year, including its own image sensors, which were starting to go into mobile phones.",
+          "sources": ["ff-ar-2003"]
+        },
+        {
+          "text": "None of this means film was dead yet. Fujifilm had shipped its billionth QuickSnap disposable camera, sponsored the 2002 World Cup, and launched a new fast color film. It was still a film company. It just wasn't only one.",
+          "sources": ["ff-ar-2003"]
+        }
+      ]
     },
     {
       "id": "cp2",
@@ -159,7 +189,10 @@
           "kind": "competitor",
           "headline": "Kodak: film sales falling twice as fast as the market",
           "body": "Kodak said its worldwide consumer film sales fell 11% in the last quarter of 2003 and its U.S. sales fell 20%. It estimated that worldwide consumer film volumes across the industry fell about 8% in 2003, and U.S. store sales about 10% in the fourth quarter.",
-          "stat": { "value": "−8%", "label": "world consumer film volume, 2003 (Kodak estimate)" },
+          "stat": {
+            "value": "−8%",
+            "label": "world consumer film volume, 2003 (Kodak estimate)"
+          },
           "estimate": true,
           "sources": ["kodak-8k-2004-01"]
         },
@@ -198,7 +231,21 @@
           "sources": ["kodak-8k-2004-01"]
         }
       ],
-      "decisionId": "d1"
+      "decisionId": "d1",
+      "story": [
+        {
+          "text": "Four months later the biggest name in film made the problem impossible to ignore. Kodak said its worldwide consumer film sales fell 11% in the last quarter of 2003, and 20% in the US. It thinks film volumes across the whole industry fell about 8% that year.",
+          "sources": ["kodak-8k-2004-01"]
+        },
+        {
+          "text": "Kodak's answer was drastic: cut 12,000 to 15,000 jobs by 2006 and shrink its factories and offices by about a third, at a cost of $1.3B to $1.7B. That is your closest rival telling you, in public, how bad it is about to get.",
+          "sources": ["kodak-8k-2004-01"]
+        },
+        {
+          "text": "Fujifilm was seeing the same thing from another angle. Its digital cameras were winning share in North America and Europe, but competition was fierce. And it had noticed something else: phones with cameras built in were spreading fast. It was happy to sell them sensors. Every one of those phones was also a camera that never needs film.",
+          "sources": ["ff-ar-2003"]
+        }
+      ]
     },
     {
       "id": "cp3",
@@ -212,7 +259,10 @@
           "kind": "financial",
           "headline": "Imaging swings to a loss",
           "body": "Imaging Solutions went from ¥43.5B of operating income in the year to March 2004 to a ¥7.1B loss in the year to March 2005. Revenue fell 8.9% to ¥743.0B. Fujifilm blamed falling color film demand, a slump in digital camera sales in North America, price competition, a strong yen and costlier silver.",
-          "stat": { "value": "−¥7.1B", "label": "imaging operating result, year to March 2005" },
+          "stat": {
+            "value": "−¥7.1B",
+            "label": "imaging operating result, year to March 2005"
+          },
           "sources": ["ff-ar-2005"]
         },
         {
@@ -221,7 +271,10 @@
           "kind": "competitor",
           "headline": "Kodak expects film to fall up to 20% this year",
           "body": "In its annual report for 2004, Kodak said that in 2005 worldwide consumer film volumes could fall as much as 20% and U.S. volumes as much as 30%, mainly because people are switching to digital.",
-          "stat": { "value": "up to −20%", "label": "world film volume, 2005 (Kodak forecast)" },
+          "stat": {
+            "value": "up to −20%",
+            "label": "world film volume, 2005 (Kodak forecast)"
+          },
           "estimate": true,
           "sources": ["kodak-10k-2004"]
         },
@@ -239,7 +292,10 @@
           "kind": "event",
           "headline": "A ¥200B target for display materials",
           "body": "Fujifilm said it is putting a large share of its R&D and capital spending into flat panel display materials, aiming for ¥200B of sales in that business by the year to March 2009.",
-          "stat": { "value": "¥200B", "label": "display materials sales target, FY2009" },
+          "stat": {
+            "value": "¥200B",
+            "label": "display materials sales target, FY2009"
+          },
           "sources": ["ff-ar-2004"]
         },
         {
@@ -261,7 +317,25 @@
           "sources": ["ff-ar-2005"]
         }
       ],
-      "stakeholderUpdates": []
+      "stakeholderUpdates": [],
+      "story": [
+        {
+          "text": "By the summer of 2005 the slide shows up in Fujifilm's own numbers. Imaging went from ¥43.5B of operating profit to a ¥7.1B loss in a single year, as revenue fell 8.9%. Fujifilm listed the causes: less color film, a slump in digital camera sales in North America, price wars, a strong yen and costlier silver.",
+          "sources": ["ff-ar-2005"]
+        },
+        {
+          "text": "Kodak's forecast was even grimmer. It warned that in 2005 worldwide film volumes could drop as much as 20%, and US volumes as much as 30%. It also expected its own digital revenue to overtake its traditional business by the end of the year.",
+          "sources": ["kodak-10k-2004"]
+        },
+        {
+          "text": "Fujifilm's other businesses were telling a different story. As LCD monitors, laptops and TVs got bigger, its display materials grew 'considerably', and Information Solutions earned ¥71.1B. A year earlier the company had set a target of ¥200B in display-materials sales by 2009 and was pouring research money into it.",
+          "sources": ["ff-ar-2005", "ff-ar-2004"]
+        },
+        {
+          "text": "At home it was already tidying up: merging its Japanese labs, folding imaging sales into one company, and pushing film harder in Asia and Russia, where demand still held.",
+          "sources": ["ff-ar-2005"]
+        }
+      ]
     },
     {
       "id": "cp4",
@@ -283,7 +357,10 @@
           "kind": "market",
           "headline": "A rival's photo sales fall 27% in a year",
           "body": "Konica Minolta's photo business (film, paper, minilabs) had ¥151.5B of sales in the year to March 2005, with a small loss. It forecast just ¥110.0B for the year to March 2006, a drop of about 27%. Its camera business was forecast to fall from ¥117.0B to ¥75.0B.",
-          "stat": { "value": "−27%", "label": "Konica Minolta photo sales, forecast" },
+          "stat": {
+            "value": "−27%",
+            "label": "Konica Minolta photo sales, forecast"
+          },
           "estimate": true,
           "sources": ["km-exit-2006"]
         },
@@ -307,7 +384,21 @@
         }
       ],
       "stakeholderUpdates": [],
-      "decisionId": "d2"
+      "decisionId": "d2",
+      "story": [
+        {
+          "text": "Then, in January 2006, a rival simply left. Konica Minolta said it would quit cameras by the end of March, stop making color film and paper by March 2007, stop making minilabs, and leave photography completely by September 2007. About 3,700 jobs would go.",
+          "sources": ["km-exit-2006"]
+        },
+        {
+          "text": "You can see why in its numbers. Its photo business was forecast to shrink about 27% in a year, from ¥151.5B to ¥110.0B, and cameras from ¥117.0B to ¥75.0B. Sony took over its digital SLR technology and planned its own cameras by summer.",
+          "sources": ["km-exit-2006", "km-sony-2006"]
+        },
+        {
+          "text": "So Fujifilm is now one of very few big film makers left. That could mean a bigger share of a shrinking market, or a lonelier spot in a market that is disappearing. Its own costs were rising too: silver and other raw materials had become much more expensive, and imaging was losing money even before any big restructuring.",
+          "sources": ["ff-ar-2005"]
+        }
+      ]
     },
     {
       "id": "cp5",
@@ -321,7 +412,10 @@
           "kind": "financial",
           "headline": "Profit up 60% after the cuts",
           "body": "Operating income rose 60.5% to ¥113.0B in the year to March 2007, even after ¥94.1B of restructuring costs. Fujifilm said the restructuring was complete. It targets a record ¥200B of operating income for the year to March 2008 and ¥250B or more by March 2010.",
-          "stat": { "value": "¥113.0B", "label": "operating income, year to March 2007" },
+          "stat": {
+            "value": "¥113.0B",
+            "label": "operating income, year to March 2007"
+          },
           "sources": ["ff-ar-2007"]
         },
         {
@@ -346,7 +440,10 @@
           "kind": "financial",
           "headline": "Information Solutions now carries the group",
           "body": "Information Solutions earned ¥95.2B of operating income, up 20.4%, on strong sales of hospital image systems, endoscopes, printing plates and display materials. Fujifilm plans 'substantial capital investments' to make display materials a central business.",
-          "stat": { "value": "¥95.2B", "label": "Information Solutions operating income" },
+          "stat": {
+            "value": "¥95.2B",
+            "label": "Information Solutions operating income"
+          },
           "sources": ["ff-ar-2007"]
         },
         {
@@ -376,7 +473,25 @@
           "sources": ["ff-ar-2007"]
         }
       ],
-      "decisionId": "d3"
+      "decisionId": "d3",
+      "story": [
+        {
+          "text": "Two years on, Fujifilm has done the painful part. In the year to March 2007 it spent ¥94.1B on restructuring and still grew operating income 60.5% to ¥113.0B. It says the restructuring is complete and is aiming for a record ¥200B of operating income next year.",
+          "sources": ["ff-ar-2007"]
+        },
+        {
+          "text": "The surprise is where it went next. It bought Daiichi Radioisotope Laboratories, which makes drugs used in nuclear medicine scans, and a US heart-imaging business. In September 2006 it launched cosmetics and supplements, built on decades of film research into collagen and antioxidants. A film company now sells skin cream and calls it healthcare.",
+          "sources": ["ff-ar-2007"]
+        },
+        {
+          "text": "The older bets kept paying. Information Solutions earned ¥95.2B, up 20.4%, on hospital imaging, endoscopes, printing plates and display materials, and Fujifilm plans 'substantial capital investments' in displays. Imaging, though, still lost ¥42.6B, mostly restructuring charges.",
+          "sources": ["ff-ar-2007"]
+        },
+        {
+          "text": "It also changed shape: a holding company from October 2006, a first outside director, a new Tokyo head office. And it made a promise to shareholders, returning 25% of net income through dividends and buybacks, with the dividend going up ¥10 to ¥35. So the question now is simple to ask and hard to answer: where does the next yen go?",
+          "sources": ["ff-ar-2007"]
+        }
+      ]
     }
   ],
   "decisions": [
@@ -423,29 +538,68 @@
       "incentives": [
         {
           "stakeholderId": "employees",
-          "byOption": { "d1-a": "neutral", "d1-b": "neutral", "d1-c": "loses", "d1-d": "loses" },
-          "alsoAccept": { "d1-a": ["loses"], "d1-b": ["benefits"] },
+          "byOption": {
+            "d1-a": "neutral",
+            "d1-b": "neutral",
+            "d1-c": "loses",
+            "d1-d": "loses"
+          },
+          "alsoAccept": {
+            "d1-a": ["loses"],
+            "d1-b": ["benefits"]
+          },
           "note": "Restructuring and merging both mean closing duplicate film lines. Harvesting keeps lines open for now but with no future investment."
         },
         {
           "stakeholderId": "shareholders",
-          "byOption": { "d1-a": "benefits", "d1-b": "neutral", "d1-c": "benefits", "d1-d": "neutral" },
-          "alsoAccept": { "d1-b": ["loses"], "d1-c": ["neutral"], "d1-d": ["benefits"] }
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "neutral",
+            "d1-c": "benefits",
+            "d1-d": "neutral"
+          },
+          "alsoAccept": {
+            "d1-b": ["loses"],
+            "d1-c": ["neutral"],
+            "d1-d": ["benefits"]
+          }
         },
         {
           "stakeholderId": "photofinishers",
-          "byOption": { "d1-a": "benefits", "d1-b": "loses", "d1-c": "neutral", "d1-d": "neutral" },
-          "alsoAccept": { "d1-a": ["neutral"], "d1-c": ["loses"] },
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "loses",
+            "d1-c": "neutral",
+            "d1-d": "neutral"
+          },
+          "alsoAccept": {
+            "d1-a": ["neutral"],
+            "d1-c": ["loses"]
+          },
           "note": "Labs earn from developing film. A supplier pushing digital cameras speeds up their decline, unless digital prints replace the volume."
         },
         {
           "stakeholderId": "lcdmakers",
-          "byOption": { "d1-a": "neutral", "d1-b": "neutral", "d1-c": "benefits", "d1-d": "neutral" }
+          "byOption": {
+            "d1-a": "neutral",
+            "d1-b": "neutral",
+            "d1-c": "benefits",
+            "d1-d": "neutral"
+          }
         },
         {
           "stakeholderId": "kodak",
-          "byOption": { "d1-a": "benefits", "d1-b": "loses", "d1-c": "neutral", "d1-d": "loses" },
-          "alsoAccept": { "d1-a": ["neutral"], "d1-b": ["neutral"], "d1-c": ["benefits"] },
+          "byOption": {
+            "d1-a": "benefits",
+            "d1-b": "loses",
+            "d1-c": "neutral",
+            "d1-d": "loses"
+          },
+          "alsoAccept": {
+            "d1-a": ["neutral"],
+            "d1-b": ["neutral"],
+            "d1-c": ["benefits"]
+          },
           "note": "Kodak was itself pushing into digital cameras, so a stronger FinePix hurt it. A merged film rival would be tougher to compete with."
         }
       ],
@@ -494,24 +648,57 @@
       "incentives": [
         {
           "stakeholderId": "employees",
-          "byOption": { "d2-a": "loses", "d2-b": "loses", "d2-c": "neutral", "d2-d": "benefits" },
-          "alsoAccept": { "d2-c": ["benefits", "loses"], "d2-d": ["neutral"] }
+          "byOption": {
+            "d2-a": "loses",
+            "d2-b": "loses",
+            "d2-c": "neutral",
+            "d2-d": "benefits"
+          },
+          "alsoAccept": {
+            "d2-c": ["benefits", "loses"],
+            "d2-d": ["neutral"]
+          }
         },
         {
           "stakeholderId": "shareholders",
-          "byOption": { "d2-a": "benefits", "d2-b": "neutral", "d2-c": "loses", "d2-d": "loses" },
-          "alsoAccept": { "d2-a": ["neutral"], "d2-b": ["benefits"], "d2-d": ["neutral"] },
+          "byOption": {
+            "d2-a": "benefits",
+            "d2-b": "neutral",
+            "d2-c": "loses",
+            "d2-d": "loses"
+          },
+          "alsoAccept": {
+            "d2-a": ["neutral"],
+            "d2-b": ["benefits"],
+            "d2-d": ["neutral"]
+          },
           "note": "A big charge hurts one year's profit but removes fixed costs that would drain every later year."
         },
         {
           "stakeholderId": "photofinishers",
-          "byOption": { "d2-a": "neutral", "d2-b": "loses", "d2-c": "benefits", "d2-d": "benefits" },
-          "alsoAccept": { "d2-a": ["loses"], "d2-c": ["neutral"] }
+          "byOption": {
+            "d2-a": "neutral",
+            "d2-b": "loses",
+            "d2-c": "benefits",
+            "d2-d": "benefits"
+          },
+          "alsoAccept": {
+            "d2-a": ["loses"],
+            "d2-c": ["neutral"]
+          }
         },
         {
           "stakeholderId": "kodak",
-          "byOption": { "d2-a": "neutral", "d2-b": "benefits", "d2-c": "neutral", "d2-d": "loses" },
-          "alsoAccept": { "d2-a": ["loses"], "d2-c": ["benefits"] }
+          "byOption": {
+            "d2-a": "neutral",
+            "d2-b": "benefits",
+            "d2-c": "neutral",
+            "d2-d": "loses"
+          },
+          "alsoAccept": {
+            "d2-a": ["loses"],
+            "d2-c": ["benefits"]
+          }
         }
       ],
       "modelSoWhat": "Demand is falling over 20% a year, so size the factories for the market we'll have, not the one we had: take the whole charge now, keep a smaller profitable film business."
@@ -559,22 +746,51 @@
       "incentives": [
         {
           "stakeholderId": "shareholders",
-          "byOption": { "d3-a": "neutral", "d3-b": "benefits", "d3-c": "benefits", "d3-d": "loses" },
-          "alsoAccept": { "d3-a": ["benefits", "loses"], "d3-b": ["neutral"], "d3-d": ["neutral"] },
+          "byOption": {
+            "d3-a": "neutral",
+            "d3-b": "benefits",
+            "d3-c": "benefits",
+            "d3-d": "loses"
+          },
+          "alsoAccept": {
+            "d3-a": ["benefits", "loses"],
+            "d3-b": ["neutral"],
+            "d3-d": ["neutral"]
+          },
           "note": "Drug development pays off slowly and uncertainly, so a pharma deal can look good or bad to shareholders depending on their time horizon."
         },
         {
           "stakeholderId": "hospitals",
-          "byOption": { "d3-a": "benefits", "d3-b": "neutral", "d3-c": "neutral", "d3-d": "neutral" }
+          "byOption": {
+            "d3-a": "benefits",
+            "d3-b": "neutral",
+            "d3-c": "neutral",
+            "d3-d": "neutral"
+          }
         },
         {
           "stakeholderId": "lcdmakers",
-          "byOption": { "d3-a": "neutral", "d3-b": "benefits", "d3-c": "neutral", "d3-d": "neutral" }
+          "byOption": {
+            "d3-a": "neutral",
+            "d3-b": "benefits",
+            "d3-c": "neutral",
+            "d3-d": "neutral"
+          }
         },
         {
           "stakeholderId": "employees",
-          "byOption": { "d3-a": "benefits", "d3-b": "benefits", "d3-c": "neutral", "d3-d": "neutral" },
-          "alsoAccept": { "d3-a": ["neutral"], "d3-b": ["neutral"], "d3-c": ["loses"], "d3-d": ["benefits", "loses"] }
+          "byOption": {
+            "d3-a": "benefits",
+            "d3-b": "benefits",
+            "d3-c": "neutral",
+            "d3-d": "neutral"
+          },
+          "alsoAccept": {
+            "d3-a": ["neutral"],
+            "d3-b": ["neutral"],
+            "d3-c": ["loses"],
+            "d3-d": ["benefits", "loses"]
+          }
         }
       ],
       "modelSoWhat": "Healthcare reuses our chemistry and imaging, grows with ageing populations and can't be commoditized like LCD film: buy drug development capability now, while profits allow it."
@@ -606,14 +822,20 @@
         "date": "2006-08",
         "title": "The cost of cutting deep",
         "body": "Imaging lost ¥75.7B in the year to March 2006 after ¥77.4B of restructuring charges. Without them it made a small profit of ¥1.7B. Group net income fell 56% to ¥37.0B.",
-        "stat": { "value": "−¥75.7B", "label": "imaging result, year to March 2006" },
+        "stat": {
+          "value": "−¥75.7B",
+          "label": "imaging result, year to March 2006"
+        },
         "sources": ["ff-ar-2006"]
       },
       {
         "date": "2008-08",
         "title": "A record year",
         "body": "Operating income reached a record ¥207.3B in the year to March 2008. Imaging's loss narrowed to ¥2.4B, and Information Solutions, with medical, display materials and printing, earned ¥127.4B.",
-        "stat": { "value": "¥207.3B", "label": "record operating income, FY2008" },
+        "stat": {
+          "value": "¥207.3B",
+          "label": "record operating income, FY2008"
+        },
         "sources": ["ff-ar-2008"]
       },
       {
@@ -632,7 +854,10 @@
         "date": "2025-05-08",
         "title": "Healthcare passes ¥1 trillion",
         "body": "In the year to March 2025, Fujifilm's Healthcare segment had ¥1,022.6B of revenue, about a third of the group's ¥3,195.8B. The Imaging segment, kept alive in 2006, earned the most operating income of any segment: ¥139.2B.",
-        "stat": { "value": "¥1.02T", "label": "Healthcare revenue, FY2024" },
+        "stat": {
+          "value": "¥1.02T",
+          "label": "Healthcare revenue, FY2024"
+        },
         "sources": ["ff-results-fy2024"]
       }
     ],
@@ -675,18 +900,109 @@
     }
   ],
   "sources": [
-    { "id": "ff-ar-2003", "title": "Fuji Photo Film Annual Report 2003 (year to March 31, 2003)", "publisher": "Fuji Photo Film Co., Ltd.", "date": "2003-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2003.pdf" },
-    { "id": "ff-ar-2004", "title": "Fuji Photo Film Annual Report 2004 (year to March 31, 2004)", "publisher": "Fuji Photo Film Co., Ltd.", "date": "2004-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2004.pdf" },
-    { "id": "ff-ar-2005", "title": "Fuji Photo Film Annual Report 2005 (year to March 31, 2005)", "publisher": "Fuji Photo Film Co., Ltd.", "date": "2005-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2005.pdf" },
-    { "id": "ff-ar-2006", "title": "Fujifilm Annual Report 2006 (year to March 31, 2006)", "publisher": "Fuji Photo Film Co., Ltd.", "date": "2006-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2006.pdf" },
-    { "id": "ff-ar-2007", "title": "FUJIFILM Holdings Annual Report 2007 (year to March 31, 2007)", "publisher": "FUJIFILM Holdings Corporation", "date": "2007-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2007.pdf" },
-    { "id": "ff-ar-2008", "title": "FUJIFILM Holdings Annual Report 2008 (year to March 31, 2008)", "publisher": "FUJIFILM Holdings Corporation", "date": "2008-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2008.pdf" },
-    { "id": "ff-results-fy2024", "title": "FUJIFILM Holdings financial results for the year ended March 31, 2025", "publisher": "FUJIFILM Holdings Corporation", "date": "2025-05-08", "type": "primary", "url": "https://data.swcms.net/file/ir-fujifilm/dam/jcr:f5ac8287-e52e-48de-9b7c-5cf2331c859f/140120250502530287.pdf" },
-    { "id": "kodak-8k-2004-01", "title": "Eastman Kodak Form 8-K: fourth-quarter 2003 results and restructuring plan", "publisher": "SEC EDGAR", "date": "2004-01-22", "type": "primary", "url": "https://www.sec.gov/Archives/edgar/data/31235/000115752304000403/a4555303ex992.txt" },
-    { "id": "kodak-10k-2004", "title": "Eastman Kodak Form 10-K, fiscal 2004", "publisher": "SEC EDGAR", "date": "2005-04-06", "type": "primary", "url": "https://www.sec.gov/Archives/edgar/data/31235/000120677405000535/ek910724.htm" },
-    { "id": "kodak-8k-2012-01", "title": "Eastman Kodak Form 8-K: Chapter 11 filing", "publisher": "SEC EDGAR", "date": "2012-01-19", "type": "primary", "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312512016443/d285282dex991.htm" },
-    { "id": "km-exit-2006", "title": "Konica Minolta Announces Withdrawal Plan for Camera Business and Photo Business", "publisher": "Konica Minolta", "date": "2006-01-19", "type": "primary", "url": "https://www.konicaminolta.com/about/releases/2006/0119_03_01.html" },
-    { "id": "km-sony-2006", "title": "Partial Transfer of Certain Assets Related to Digital SLR Cameras", "publisher": "Konica Minolta", "date": "2006-01-19", "type": "primary", "url": "https://www.konicaminolta.com/about/releases/2006/0119_02_01.html" },
-    { "id": "toyama-avigan-2014", "title": "Toyama Chemical NDA approval of AVIGAN Tablet 200mg in Japan", "publisher": "BioSpace (company press release)", "date": "2014-03-24", "type": "secondary", "url": "https://www.biospace.com/toyama-chemical-nda-approval-of-avigan-tablet-200mg-in-japan-for-the-anti-influenza-virus-drug" }
+    {
+      "id": "ff-ar-2003",
+      "title": "Fuji Photo Film Annual Report 2003 (year to March 31, 2003)",
+      "publisher": "Fuji Photo Film Co., Ltd.",
+      "date": "2003-08",
+      "type": "primary",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2003.pdf"
+    },
+    {
+      "id": "ff-ar-2004",
+      "title": "Fuji Photo Film Annual Report 2004 (year to March 31, 2004)",
+      "publisher": "Fuji Photo Film Co., Ltd.",
+      "date": "2004-08",
+      "type": "primary",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2004.pdf"
+    },
+    {
+      "id": "ff-ar-2005",
+      "title": "Fuji Photo Film Annual Report 2005 (year to March 31, 2005)",
+      "publisher": "Fuji Photo Film Co., Ltd.",
+      "date": "2005-08",
+      "type": "primary",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2005.pdf"
+    },
+    {
+      "id": "ff-ar-2006",
+      "title": "Fujifilm Annual Report 2006 (year to March 31, 2006)",
+      "publisher": "Fuji Photo Film Co., Ltd.",
+      "date": "2006-08",
+      "type": "primary",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2006.pdf"
+    },
+    {
+      "id": "ff-ar-2007",
+      "title": "FUJIFILM Holdings Annual Report 2007 (year to March 31, 2007)",
+      "publisher": "FUJIFILM Holdings Corporation",
+      "date": "2007-08",
+      "type": "primary",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2007.pdf"
+    },
+    {
+      "id": "ff-ar-2008",
+      "title": "FUJIFILM Holdings Annual Report 2008 (year to March 31, 2008)",
+      "publisher": "FUJIFILM Holdings Corporation",
+      "date": "2008-08",
+      "type": "primary",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2008.pdf"
+    },
+    {
+      "id": "ff-results-fy2024",
+      "title": "FUJIFILM Holdings financial results for the year ended March 31, 2025",
+      "publisher": "FUJIFILM Holdings Corporation",
+      "date": "2025-05-08",
+      "type": "primary",
+      "url": "https://data.swcms.net/file/ir-fujifilm/dam/jcr:f5ac8287-e52e-48de-9b7c-5cf2331c859f/140120250502530287.pdf"
+    },
+    {
+      "id": "kodak-8k-2004-01",
+      "title": "Eastman Kodak Form 8-K: fourth-quarter 2003 results and restructuring plan",
+      "publisher": "SEC EDGAR",
+      "date": "2004-01-22",
+      "type": "primary",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000115752304000403/a4555303ex992.txt"
+    },
+    {
+      "id": "kodak-10k-2004",
+      "title": "Eastman Kodak Form 10-K, fiscal 2004",
+      "publisher": "SEC EDGAR",
+      "date": "2005-04-06",
+      "type": "primary",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000120677405000535/ek910724.htm"
+    },
+    {
+      "id": "kodak-8k-2012-01",
+      "title": "Eastman Kodak Form 8-K: Chapter 11 filing",
+      "publisher": "SEC EDGAR",
+      "date": "2012-01-19",
+      "type": "primary",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312512016443/d285282dex991.htm"
+    },
+    {
+      "id": "km-exit-2006",
+      "title": "Konica Minolta Announces Withdrawal Plan for Camera Business and Photo Business",
+      "publisher": "Konica Minolta",
+      "date": "2006-01-19",
+      "type": "primary",
+      "url": "https://www.konicaminolta.com/about/releases/2006/0119_03_01.html"
+    },
+    {
+      "id": "km-sony-2006",
+      "title": "Partial Transfer of Certain Assets Related to Digital SLR Cameras",
+      "publisher": "Konica Minolta",
+      "date": "2006-01-19",
+      "type": "primary",
+      "url": "https://www.konicaminolta.com/about/releases/2006/0119_02_01.html"
+    },
+    {
+      "id": "toyama-avigan-2014",
+      "title": "Toyama Chemical NDA approval of AVIGAN Tablet 200mg in Japan",
+      "publisher": "BioSpace (company press release)",
+      "date": "2014-03-24",
+      "type": "secondary",
+      "url": "https://www.biospace.com/toyama-chemical-nda-approval-of-avigan-tablet-200mg-in-japan-for-the-anti-influenza-virus-drug"
+    }
   ]
 }
