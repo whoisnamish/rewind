@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { Backdrop } from '@/components/site/Backdrop';
 import { GuideCursor } from '@/components/site/GuideCursor';
+import { HapticsRoot } from '@/components/site/HapticsRoot';
 import { INTRO_SCRIPT } from '@/lib/intro';
 import { SITE } from '@/lib/site';
 import { cases } from '@/lib/content/cases';
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </main>
         <SiteFooter />
         <GuideCursor />
+        <HapticsRoot />
         <Analytics />
       </body>
     </html>

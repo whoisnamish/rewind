@@ -1,0 +1,44 @@
+'use client';
+
+import { useState } from 'react';
+import type { z } from 'zod';
+import type { Video } from '@/lib/schema/case';
+import { formatDate } from '@/lib/player/visibility';
+
+/**
+ * Click-to-play YouTube card. Nothing loads from YouTube's player until you press play,
+ * and then it uses the privacy-enhanced youtube-nocookie.com domain.
+ */
+export function VideoCard({ v }: { v: z.infer<typeof Video> }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="card overflow-hidden">
+      <div className="relative aspect-video bg-surface-2">
+        {playing ? (
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?autoplay=1&rel=0`}
+            title={v.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} className="pressable group absolute inset-0 grid place-items-center" aria-label={`Play: ${v.title}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a plain thumbnail, no image optimiser needed */}
+            <img src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" />
+            <span className="relative grid h-14 w-14 place-items-center rounded-full btn-primary shadow-lg">
+              <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M5 3.5v9l7.5-4.5z" /></svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="p-4">
+        <p className="t-headline">{v.title}</p>
+        <p className="t-footnote mt-1 text-label-2">
+          {v.channel} · <time dateTime={v.date}>{formatDate(v.date)}</time>
+        </p>
+        <p className="t-subhead mt-2 text-label-2">{v.why}</p>
+      </figcaption>
+    </figure>
+  );
+}

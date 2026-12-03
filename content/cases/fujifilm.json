@@ -656,6 +656,15 @@
     ],
     "lesson": "When your core market is collapsing, ask what your company is actually good at, not what it sells. Fujifilm treated film as a set of skills (chemistry, coating, imaging) and redeployed them, while cutting the old business to the size of its market."
   },
+  "videos": [
+    {
+      "youtubeId": "0kSI-Mt17mE",
+      "title": "Fujifilm's secret to survival",
+      "channel": "CNN Business",
+      "date": "2017-03-23",
+      "why": "How Fujifilm turned film chemistry into new businesses after the market for film collapsed."
+    }
+  ],
   "sources": [
     { "id": "ff-ar-2003", "title": "Fuji Photo Film Annual Report 2003 (year to March 31, 2003)", "publisher": "Fuji Photo Film Co., Ltd.", "date": "2003-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2003.pdf" },
     { "id": "ff-ar-2004", "title": "Fuji Photo Film Annual Report 2004 (year to March 31, 2004)", "publisher": "Fuji Photo Film Co., Ltd.", "date": "2004-08", "type": "primary", "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/f/fujifilm-holdings-corporation_2004.pdf" },

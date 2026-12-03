@@ -451,3 +451,20 @@ html[data-intro='play'] .buddy {
     display: none;
   }
 }
+
+/* Spotlight mode (components/player/Spotlight.tsx): only the case stays lit. */
+html[data-spotlight='on'] .site-header,
+html[data-spotlight='on'] footer,
+html[data-spotlight='on'] .figures {
+  display: none;
+}
+html[data-spotlight='on'] .backdrop-glow {
+  opacity: 0.25;
+  transition: opacity 400ms ease;
+}
+html[data-spotlight='on'] body {
+  background: radial-gradient(ellipse 90% 70% at 50% 30%, transparent, rgb(0 0 0 / 0.55)), var(--bg);
+}
+html[data-spotlight='on'] .chrome.sticky {
+  top: 0;
+}

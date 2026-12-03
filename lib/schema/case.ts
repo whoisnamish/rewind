@@ -119,6 +119,15 @@ export const Rewind = z.object({
   lesson: z.string().min(10).max(320),
 });
 
+/** A YouTube video shown only after the rewind, so it can never leak the ending early. */
+export const Video = z.object({
+  youtubeId: z.string().regex(/^[\w-]{11}$/, 'A YouTube id is 11 letters, digits, - or _'),
+  title: z.string().min(1),
+  channel: z.string().min(1),
+  date: DateString,
+  why: z.string().min(1),
+});
+
 export const Case = z.object({
   schemaVersion: z.literal(1),
   id: Id,
@@ -144,6 +153,7 @@ export const Case = z.object({
   decisions: z.array(Decision).min(2).max(3),
   rewind: Rewind,
   sources: z.array(Source).min(3),
+  videos: z.array(Video).max(3).optional(),
 });
 
 export type Case = z.infer<typeof Case>;

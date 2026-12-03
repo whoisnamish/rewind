@@ -12,6 +12,7 @@ import { SO_WHAT, THRESHOLDS, WEIGHTS } from '@/lib/scoring/weights';
 import { evidenceUpTo } from '@/lib/player/visibility';
 import { QuadrantChart, QUADRANT_COPY } from '@/components/charts/QuadrantChart';
 import { EvidenceCard } from './EvidenceCard';
+import { VideoCard } from './VideoCard';
 
 const EMPTY_CHECK: SoWhatCheck = { answersObjective: false, specific: false, actionable: false };
 
@@ -191,6 +192,18 @@ export function Debrief({
           ))}
         </ul>
       </section>
+
+      {c.videos && c.videos.length > 0 && (
+        <section aria-labelledby="watch-h" className="mt-14">
+          <h2 id="watch-h" className="t-title-2">Watch</h2>
+          <p className="t-subhead mt-1 text-label-2">Real footage and reporting, now that you know how it ended.</p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {c.videos.map((v) => (
+              <VideoCard key={v.youtubeId} v={v} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="lesson-h" className="mt-14 rounded-3xl bg-accent-soft p-6 sm:p-8">
         <h2 id="lesson-h" className="t-eyebrow text-accent">The lesson</h2>

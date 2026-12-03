@@ -17,6 +17,8 @@ import { RewindReveal } from './RewindReveal';
 import { Debrief } from './Debrief';
 import { buddyHint } from '@/lib/buddy';
 import { Guide } from '@/components/site/Guide';
+import { HapticsSwitch, SpotlightButton, useSpotlight } from './Spotlight';
+import { haptic } from '@/lib/haptics';
 
 type Tab = 'evidence' | 'stakeholders' | 'decide';
 
@@ -31,6 +33,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   const reduce = useReducedMotion();
   const mainRef = useRef<HTMLDivElement>(null);
   const sources = useMemo(() => new Map(c.sources.map((s) => [s.id, s])), [c]);
+  const spotlight = useSpotlight();
 
   // Resume saved progress after mount (localStorage only exists in the browser).
   useEffect(() => {
@@ -79,6 +82,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
 
   const advance = () => {
     if (pendingDecision) return;
+    haptic(isLast ? 'success' : 'select');
     if (isLast) {
       update({ ...p, finished: true, draft: undefined });
       setStage('rewind');
@@ -95,6 +99,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   };
 
   const lock = (a: DecisionAnswer) => {
+    haptic('success');
     update({ ...p, answers: [...p.answers.filter((x) => x.decisionId !== a.decisionId), a], draft: undefined });
     setTab('evidence');
   };
@@ -164,9 +169,13 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
           <p className="t-footnote truncate text-label-2">
             <span className="font-semibold text-label">{c.meta.title}</span> · {c.meta.company}
           </p>
-          <p className="t-footnote tabular shrink-0 text-label-2">
-            Checkpoint {p.reached + 1} of {c.checkpoints.length}
-          </p>
+          <div className="flex shrink-0 items-center gap-2">
+            <p className="t-footnote tabular text-label-2">
+              Checkpoint {p.reached + 1} of {c.checkpoints.length}
+            </p>
+            <HapticsSwitch />
+            <SpotlightButton on={spotlight.on} onToggle={spotlight.toggle} />
+          </div>
         </div>
         <TimelineScrubber c={c} reached={p.reached} viewing={viewing} onView={(i) => { setViewing(i); if (i !== p.reached && tab === 'decide') setTab('evidence'); }} />
       </div>
