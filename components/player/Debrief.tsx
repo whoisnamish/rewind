@@ -235,7 +235,7 @@ export function Debrief({
 
       <details className="mt-14">
         <summary className="t-headline cursor-pointer">All evidence, with red herrings marked</summary>
-        <div className="mt-4 grid gap-3">
+        <div className="mt-4 divide-y divide-separator">
           {allEvidence.map((e) => (
             <EvidenceCard key={e.id} e={e} sources={sources} reveal />
           ))}

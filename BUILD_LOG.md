@@ -269,3 +269,4 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Two pages per checkpoint: page 1 is all the facts and the people, ending in an "I've read the facts. Decide" button; page 2 is only the decision, with a way back to the facts.
 - Start video is required: the case opens 45 seconds after you press play (remembered per case in this browser).
 - Timeline: checkpoints are now placed on the line by percentage, so the dots always sit on it.
+- Facts are a readable list, not a grid of boxes: one column of text at most 40rem wide, hairline dividers, the date and big number in a left column, higher-contrast body text at 1.6 line height, and plain "Source ↗" links. The floating background figures are hidden on case pages so nothing sits behind the text.

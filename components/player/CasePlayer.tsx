@@ -222,7 +222,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
                   ))}
                 </div>
               </div>
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <div className="divide-y divide-separator">
                 {shownEvidence.map((e) => (
                   <EvidenceCard key={e.id} e={e} sources={sources} isNew={scope === 'all' && e.checkpointIndex === viewing && viewing > 0} />
                 ))}

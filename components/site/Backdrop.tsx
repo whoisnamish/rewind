@@ -30,7 +30,7 @@ const SPOTS = [
 function levelFor(path: string) {
   if (path === '/') return 1;
   if (path === '/cases' || path === '/record') return 0.55;
-  if (path.startsWith('/cases/') || path.startsWith('/share/')) return 0.22; // reading and deciding
+  if (path.startsWith('/cases/') || path.startsWith('/share/')) return 0; // reading and deciding: nothing behind the text
   return 0.3; // methodology, about, disclaimer
 }
 
