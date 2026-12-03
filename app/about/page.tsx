@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
+import portrait from '@/public/images/namish-oberoi.jpg';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -27,7 +29,15 @@ export default function AboutPage() {
       </div>
 
       <h2 className="t-title-2 mt-14">Who made it</h2>
-      <dl className="t-callout mt-4 grid gap-3 sm:grid-cols-[8rem_1fr]">
+      <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <Image
+        src={portrait}
+        alt="Namish Oberoi"
+        placeholder="blur"
+        sizes="(min-width: 640px) 12rem, 10rem"
+        className="h-40 w-40 shrink-0 rounded-full object-cover ring-1 ring-separator sm:h-48 sm:w-48"
+      />
+      <dl className="t-callout grid flex-1 gap-3 sm:grid-cols-[6rem_1fr]">
         <dt className="font-semibold">Built by</dt>
         <dd>{SITE.author}</dd>
         <dt className="font-semibold">LinkedIn</dt>
@@ -37,6 +47,7 @@ export default function AboutPage() {
         <dt className="font-semibold">Code</dt>
         <dd><a className="text-accent underline-offset-2 hover:underline" href={SITE.repo} rel="noopener">{SITE.repo.replace(/^https?:\/\//, '')}</a></dd>
       </dl>
+      </div>
 
       <h2 className="t-title-2 mt-14">Spotted a mistake?</h2>
       <p className="t-callout mt-4 text-label-2">
