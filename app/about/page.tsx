@@ -13,22 +13,7 @@ export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <p className="t-eyebrow text-accent">About</p>
-      <h1 className="t-title-1 mt-1">Why I built Rewind</h1>
-
-      <div className="t-callout mt-6 space-y-4 text-label-2 [&_strong]:text-label">
-        {/* PLACEHOLDER: replace this paragraph with your own story, in your own words. */}
-        <p className="rounded-2xl border border-dashed border-separator p-4">
-          <strong>[Placeholder, write this yourself.]</strong> A few sentences on why you made this: what you noticed about case interview prep, why real history and incentives matter to you, and what you learned building it.
-        </p>
-        <p>
-          Most case practice is invented and tidy. Real decisions are made by people with partial information and competing incentives, and the outcome is often decided by luck as much as by judgment. Rewind is a way to practise the part that can be practised: reading evidence, mapping incentives, committing to a call, and being honest about how sure you are.
-        </p>
-        <p>
-          It is a free, open-source educational project. There are no accounts, no ads and no tracking cookies. Your scores never leave your browser.
-        </p>
-      </div>
-
-      <h2 className="t-title-2 mt-14">Who made it</h2>
+      <h1 className="t-title-1 mt-1">Who made it</h1>
       <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
       <Image
         src={portrait}
@@ -47,6 +32,17 @@ export default function AboutPage() {
         <dt className="font-semibold">Code</dt>
         <dd><a className="text-accent underline-offset-2 hover:underline" href={SITE.repo} rel="noopener">{SITE.repo.replace(/^https?:\/\//, '')}</a></dd>
       </dl>
+      </div>
+
+      <h2 className="t-title-2 mt-14">Why I built Rewind</h2>
+
+      <div className="t-callout mt-6 space-y-4 text-label-2 [&_strong]:text-label">
+        <p>
+          Most case practice is invented and tidy. Real decisions are made by people with partial information and competing incentives, and the outcome is often decided by luck as much as by judgment. Rewind is a way to practise the part that can be practised: reading evidence, mapping incentives, committing to a call, and being honest about how sure you are.
+        </p>
+        <p>
+          It is a free, open-source educational project. There are no accounts, no ads and no tracking cookies. Your scores never leave your browser.
+        </p>
       </div>
 
       <h2 className="t-title-2 mt-14">Spotted a mistake?</h2>
