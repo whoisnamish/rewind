@@ -26,6 +26,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   const [loaded, setLoaded] = useState(false);
   const [p, setP] = useState<CaseProgress | null>(null);
   const [viewing, setViewing] = useState(0);
+  const [jump, setJump] = useState(0);
   const [stage, setStage] = useState<'brief' | 'play' | 'rewind' | 'debrief'>('brief');
   const [tab, setTab] = useState<Tab>('evidence');
   const [canSave, setCanSave] = useState(true);
@@ -184,7 +185,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
             <SpotlightButton on={spotlight.on} onToggle={spotlight.toggle} />
           </div>
         </div>
-        <TimelineScrubber c={c} reached={p.reached} viewing={viewing} onView={(i) => { setViewing(i); if (i !== p.reached && tab === 'decide') setTab('evidence'); }} />
+        <TimelineScrubber c={c} reached={p.reached} viewing={viewing} onView={(i) => { setViewing(i); setJump((n) => n + 1); if (i !== p.reached && tab === 'decide') setTab('evidence'); }} />
       </div>
 
       <div ref={mainRef} tabIndex={-1} className="outline-none">
@@ -219,7 +220,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
           <>
             <section id="panel-evidence" aria-labelledby="h-evidence" className="mt-10">
               <h2 id="h-evidence" className="sr-only">The story so far</h2>
-              <StoryView checkpoints={c.checkpoints} evidence={allEvidence} people={people} sources={sources} current={viewing} />
+              <StoryView checkpoints={c.checkpoints} evidence={allEvidence} people={people} sources={sources} current={viewing} jump={jump} />
             </section>
 
             {lockedAnswer && lockedHere && (

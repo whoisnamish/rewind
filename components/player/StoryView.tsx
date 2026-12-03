@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import type { Checkpoint, Source } from '@/lib/schema/case';
 import { formatDate, type StakeholderView, type VisibleEvidence } from '@/lib/player/visibility';
 
@@ -37,12 +40,15 @@ export function StoryView({
   people,
   sources,
   current,
+  jump = 0,
 }: {
   checkpoints: Checkpoint[];
   evidence: VisibleEvidence[];
   people: StakeholderView[];
   sources: Map<string, Source>;
   current: number;
+  /** Changes each time a date is picked, so picking the same date again still jumps. */
+  jump?: number;
 }) {
   // Number each source the first time the story uses it.
   const refs: string[] = [];
@@ -61,13 +67,26 @@ export function StoryView({
           .sort((a, b) => a.date.localeCompare(b.date))
           .map((e) => ({ text: fallback(e), nums: e.sources.map(refNo) })),
   }));
+  // Picking a date on the timeline brings that chapter to the top of the screen.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const el = document.getElementById(`ch-${checkpoints[current]?.id}`)?.closest('section');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el && current > 0) el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }, [current, checkpoints, jump]);
+
   const cast = people.map((p) => ({ p, nums: p.sources.map(refNo) }));
 
   return (
     <div className="story grid gap-x-12 gap-y-14 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] 2xl:gap-x-20">
       <article className="min-w-0">
         {chapters.map(({ cp, i, paras }) => (
-          <section key={cp.id} aria-labelledby={`ch-${cp.id}`} className="mt-14 first:mt-0">
+          <section key={cp.id} aria-labelledby={`ch-${cp.id}`} className="mt-14 scroll-mt-36 first:mt-0">
             <h3 id={`ch-${cp.id}`} className={chapters.length === 1 ? 'sr-only' : 'story-chapter'}>
               <span className="story-date">
                 {formatDate(cp.date, 'month')}
@@ -85,7 +104,7 @@ export function StoryView({
         ))}
       </article>
 
-      <aside className="story-side min-w-0 xl:sticky xl:top-28 xl:max-h-[calc(100dvh-9rem)] xl:self-start xl:overflow-y-auto xl:pr-1">
+      <aside className="story-side min-w-0">
         {cast.length > 0 && (
           <section aria-labelledby="h-cast">
             <h3 id="h-cast" className="story-date">
@@ -95,7 +114,7 @@ export function StoryView({
               {cast.map(({ p, nums }) => (
                 <li key={p.id} className="story-person">
                   <p className="font-semibold">
-                    {p.name} <span className="font-normal opacity-80">· {p.role}</span>
+                    {p.name} <span className="font-normal">· {p.role}</span>
                   </p>
                   <p className="mt-1">
                     {p.wants}

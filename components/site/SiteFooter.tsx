@@ -13,10 +13,10 @@ export function SiteFooter() {
           </Link>
         </p>
         <ul className="t-footnote flex flex-wrap gap-x-5 gap-y-2 text-label-2 md:justify-end">
-          <li><Link className="hover:text-label" href="/methodology">Methodology</Link></li>
-          <li><Link className="hover:text-label" href="/about">About</Link></li>
-          <li><Link className="hover:text-label" href="/disclaimer">Disclaimer</Link></li>
-          <li><a className="hover:text-label" href={SITE.repo} rel="noopener">GitHub</a></li>
+          <li><Link className="inline-flex min-h-11 items-center hover:text-label" href="/methodology">Methodology</Link></li>
+          <li><Link className="inline-flex min-h-11 items-center hover:text-label" href="/about">About</Link></li>
+          <li><Link className="inline-flex min-h-11 items-center hover:text-label" href="/disclaimer">Disclaimer</Link></li>
+          <li><a className="inline-flex min-h-11 items-center hover:text-label" href={SITE.repo} rel="noopener">GitHub</a></li>
         </ul>
       </div>
     </footer>

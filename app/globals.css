@@ -524,3 +524,9 @@ html[data-focus='on'] footer {
 html[data-focus='on'] .chrome.sticky {
   top: 0;
 }
+
+/* Decorative glows must never make the page scroll sideways. */
+html,
+body {
+  overflow-x: clip;
+}
