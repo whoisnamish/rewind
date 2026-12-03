@@ -10,8 +10,7 @@ import { TimelineScrubber } from './TimelineScrubber';
 import { IconTile } from '@/components/visual/Icon';
 import { CheckpointLine } from '@/components/visual/CaseVisual';
 import { teaserOf } from '@/lib/content/teaser';
-import { EvidenceCard } from './EvidenceCard';
-import { StakeholderBoard } from './StakeholderBoard';
+import { StoryView } from './StoryView';
 import { DecisionFlow, emptyDraft } from './DecisionFlow';
 import { RewindReveal } from './RewindReveal';
 import { Debrief } from './Debrief';
@@ -29,12 +28,21 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   const [viewing, setViewing] = useState(0);
   const [stage, setStage] = useState<'brief' | 'play' | 'rewind' | 'debrief'>('brief');
   const [tab, setTab] = useState<Tab>('evidence');
-  const [scope, setScope] = useState<'checkpoint' | 'all'>('checkpoint');
   const [canSave, setCanSave] = useState(true);
   const reduce = useReducedMotion();
   const mainRef = useRef<HTMLDivElement>(null);
   const sources = useMemo(() => new Map(c.sources.map((s) => [s.id, s])), [c]);
   const spotlight = useSpotlight();
+
+  // While playing, the site's own header and footer step aside so only the case is on screen.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (stage === 'play') root.dataset.focus = 'on';
+    else delete root.dataset.focus;
+    return () => {
+      delete root.dataset.focus;
+    };
+  }, [stage]);
 
   // Resume saved progress after mount (localStorage only exists in the browser).
   useEffect(() => {
@@ -76,7 +84,6 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   const isLast = p.reached === c.checkpoints.length - 1;
   const viewedCp = c.checkpoints[viewing];
   const allEvidence = evidenceUpTo(c, viewing);
-  const shownEvidence = scope === 'checkpoint' ? allEvidence.filter((e) => e.checkpointIndex === viewing) : [...allEvidence].reverse();
   const people = stakeholdersAt(c, viewing);
   const lockedHere = c.decisions.find((d) => d.id === viewedCp.decisionId);
   const lockedAnswer = lockedHere && p.answers.find((a) => a.decisionId === lockedHere.id);
@@ -94,7 +101,6 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     update({ ...p, reached, draft: undefined });
     setViewing(reached);
     setTab('evidence');
-    setScope('checkpoint');
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     focusMain();
   };
@@ -211,27 +217,9 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
         ) : (
           /* Page 1: everything you need to know, then one button to the decision. */
           <>
-            <section id="panel-evidence" aria-labelledby="h-evidence" className="mt-6">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <h2 id="h-evidence" className="t-title-3">The facts</h2>
-                <div className="grid grid-cols-2 gap-1 rounded-[10px] bg-surface-2 p-0.5" role="radiogroup" aria-label="Which facts to show">
-                  {(['checkpoint', 'all'] as const).map((s) => (
-                    <button key={s} type="button" role="radio" aria-checked={scope === s} onClick={() => setScope(s)} className={`pressable t-caption min-h-8 rounded-lg px-3 font-semibold ${scope === s ? 'bg-surface shadow-sm' : 'text-label-2'}`}>
-                      {s === 'checkpoint' ? 'New this time' : `Everything so far (${allEvidence.length})`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="divide-y divide-separator">
-                {shownEvidence.map((e) => (
-                  <EvidenceCard key={e.id} e={e} sources={sources} isNew={scope === 'all' && e.checkpointIndex === viewing && viewing > 0} />
-                ))}
-              </div>
-            </section>
-
-            <section id="panel-stakeholders" aria-labelledby="h-stakeholders" className="mt-10">
-              <h2 id="h-stakeholders" className="t-title-3 mb-3">The people involved</h2>
-              <StakeholderBoard people={people} />
+            <section id="panel-evidence" aria-labelledby="h-evidence" className="mt-10">
+              <h2 id="h-evidence" className="sr-only">The story so far</h2>
+              <StoryView evidence={allEvidence} people={people} sources={sources} current={viewing} />
             </section>
 
             {lockedAnswer && lockedHere && (

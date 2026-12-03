@@ -468,3 +468,45 @@ html[data-spotlight='on'] body {
 html[data-spotlight='on'] .chrome.sticky {
   top: 0;
 }
+
+/* The facts as a story (components/player/StoryView.tsx). */
+.story-year {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.story-text {
+  font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
+  line-height: 1.7;
+  letter-spacing: -0.003em;
+  text-wrap: pretty;
+}
+.story-new {
+  color: var(--label);
+}
+.story-old {
+  color: var(--label-2);
+}
+.story-ref {
+  font-size: 0.65em;
+  font-weight: 600;
+  margin-left: 0.1em;
+}
+.story-ref a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.story-ref a:hover {
+  text-decoration: underline;
+}
+
+/* Focus while playing a case: the site header and footer step aside. */
+html[data-focus='on'] .site-header,
+html[data-focus='on'] footer {
+  display: none;
+}
+html[data-focus='on'] .chrome.sticky {
+  top: 0;
+}

@@ -270,3 +270,5 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - Start video is required: the case opens 45 seconds after you press play (remembered per case in this browser).
 - Timeline: checkpoints are now placed on the line by percentage, so the dots always sit on it.
 - Facts are a readable list, not a grid of boxes: one column of text at most 40rem wide, hairline dividers, the date and big number in a left column, higher-contrast body text at 1.6 line height, and plain "Source ↗" links. The floating background figures are hidden on case pages so nothing sits behind the text.
+- The facts read as a story (`components/player/StoryView.tsx`): one paragraph per year, each fact a sentence opening with its month ("In March, ...", named only when it changes), small reference numbers, and a numbered reference list at the end. The people involved are a paragraph too. Facts new at this checkpoint read brighter than older ones.
+- Focus while playing: the site header and footer are hidden on the case player so only the case is on screen.
