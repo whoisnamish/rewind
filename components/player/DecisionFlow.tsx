@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Case, Decision, Tag } from '@/lib/schema/case';
 import type { VisibleEvidence } from '@/lib/player/visibility';
@@ -16,16 +16,16 @@ import { CONFIDENCE, EVIDENCE, SO_WHAT } from '@/lib/scoring/weights';
  * glides to the active step so the change is impossible to miss.
  */
 const STEPS = [
-  { short: 'Choose', title: 'Make the call', hint: 'Which move would you make? One of these is what really happened. You find out which at the rewind.' },
-  { short: 'Who wins', title: 'Who wins, who loses?', hint: 'For each person, tap how each option would land for them, as they saw it at the time.' },
-  { short: 'Evidence', title: 'Show your evidence', hint: `Pick the ${EVIDENCE.minPicks} or ${EVIDENCE.maxPicks} cards that drove your call. Some cards are noise.` },
-  { short: 'Commit', title: 'Commit', hint: 'How sure are you, and what is the one line you would tell the CEO?' },
+  { short: 'Choose', title: 'What would you do?', hint: 'Pick one. One of these is what really happened.' },
+  { short: 'Who', title: 'Who does it help?', hint: 'For each person, does your choice help them, hurt them, or neither?' },
+  { short: 'Why', title: 'Why?', hint: `Tick the ${EVIDENCE.minPicks} or ${EVIDENCE.maxPicks} facts that made up your mind. Some facts are noise.` },
+  { short: 'Lock in', title: 'Lock it in', hint: 'How sure are you, and why, in one line?' },
 ] as const;
 
 const TAGS: { value: Tag; label: string; symbol: string; tone: string }[] = [
-  { value: 'benefits', label: 'Wins', symbol: '+', tone: 'text-benefits' },
-  { value: 'neutral', label: 'Neutral', symbol: '0', tone: 'text-label' },
-  { value: 'loses', label: 'Loses', symbol: '−', tone: 'text-loses' },
+  { value: 'benefits', label: 'Helps', symbol: '+', tone: 'text-benefits' },
+  { value: 'neutral', label: 'Neither', symbol: '0', tone: 'text-label' },
+  { value: 'loses', label: 'Hurts', symbol: '−', tone: 'text-loses' },
 ];
 
 const SPRING = { type: 'spring' as const, bounce: 0, duration: 0.4 };
@@ -64,8 +64,9 @@ export function DecisionFlow({
   const set = (patch: Partial<DecisionDraft>) => onDraft({ ...draft, ...patch });
   const step = Math.min(Math.max(draft.step, 0), 3);
 
-  const personDone = (id: string) => decision.options.every((o) => draft.tags[id]?.[o.id]);
-  const tagsLeft = people.reduce((n, p) => n + decision.options.filter((o) => !draft.tags[p.id]?.[o.id]).length, 0);
+  // You only judge your own choice: one tap per person.
+  const personDone = (id: string) => !!draft.optionId && !!draft.tags[id]?.[draft.optionId];
+  const tagsLeft = people.filter((p) => !personDone(p.id)).length;
   const evidenceOk = draft.evidenceIds.length >= EVIDENCE.minPicks && draft.evidenceIds.length <= EVIDENCE.maxPicks;
   const soWhatOk = draft.soWhat.trim().length >= 10;
   const done = [!!draft.optionId, tagsLeft === 0, evidenceOk, soWhatOk];
@@ -74,9 +75,9 @@ export function DecisionFlow({
 
   const blocker = [
     'Pick an option to continue',
-    `Tag ${tagsLeft} more`,
+    `${tagsLeft} more ${tagsLeft === 1 ? 'person' : 'people'} to go`,
     draft.evidenceIds.length < EVIDENCE.minPicks ? `Pick ${EVIDENCE.minPicks - draft.evidenceIds.length} more ${EVIDENCE.minPicks - draft.evidenceIds.length === 1 ? 'card' : 'cards'}` : '',
-    'Write your so-what (10+ characters)',
+    'Write one line on why (10+ characters)',
   ][step];
 
   const goto = (next: number) => {
@@ -92,7 +93,7 @@ export function DecisionFlow({
       decisionId: decision.id,
       optionId: draft.optionId!,
       evidenceIds: draft.evidenceIds,
-      tags: draft.tags,
+      tags: Object.fromEntries(Object.entries(draft.tags).map(([pid, t]) => [pid, { [draft.optionId!]: t[draft.optionId!] }])),
       confidence: draft.confidence,
       soWhat: draft.soWhat.trim(),
       lockedAt: new Date().toISOString(),
@@ -162,8 +163,7 @@ export function DecisionFlow({
                 decision={decision}
                 people={people}
                 tags={draft.tags}
-                pick={draft.optionId}
-                personDone={personDone}
+                pick={draft.optionId!}
                 onTag={(pid, oid, t) => set({ tags: { ...draft.tags, [pid]: { ...draft.tags[pid], [oid]: t } } })}
               />
             )}
@@ -297,155 +297,61 @@ function ChooseStep({ decision, value, onPick }: { decision: Decision; value?: s
   );
 }
 
-/* ---------- Step 2: one person at a time ---------- */
+/* ---------- Step 2: who does it help ---------- */
 
 function PeopleStep({
   decision,
   people,
   tags,
   pick,
-  personDone,
   onTag,
 }: {
   decision: Decision;
   people: Case['stakeholders'];
   tags: DecisionDraft['tags'];
-  pick?: string;
-  personDone: (id: string) => boolean;
+  pick: string;
   onTag: (pid: string, oid: string, t: Tag) => void;
 }) {
-  const reduce = useReducedMotion();
-  const firstOpen = Math.max(0, people.findIndex((p) => !personDone(p.id)));
-  const [index, setIndex] = useState(firstOpen);
-  const [dir, setDir] = useState(1);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const go = (i: number) => {
-    window.clearTimeout(timer.current);
-    setDir(i > index ? 1 : -1);
-    setIndex(i);
-  };
-  const p = people[index];
-  const doneCount = people.filter((x) => personDone(x.id)).length;
-
-  const tag = (oid: string, t: Tag) => {
-    const wasDone = personDone(p.id);
-    onTag(p.id, oid, t);
-    const nowDone = decision.options.every((o) => (o.id === oid ? t : tags[p.id]?.[o.id]));
-    // Finishing a person moves you on to the next unfinished one, after a beat so you see your last tap land.
-    if (!wasDone && nowDone) {
-      const next = people.findIndex((x, i) => i > index && !personDone(x.id));
-      const wrap = next === -1 ? people.findIndex((x, i) => i !== index && !personDone(x.id)) : next;
-      if (wrap !== -1) {
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => go(wrap), 450);
-      }
-    }
-  };
-
+  const option = decision.options.find((o) => o.id === pick);
   return (
     <div className="mt-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5" role="tablist" aria-label="People">
-          {people.map((x, i) => {
-            const d = personDone(x.id);
-            return (
-              <button
-                key={x.id}
-                type="button"
-                role="tab"
-                aria-selected={i === index}
-                aria-label={`${x.name}${d ? ', done' : ''}`}
-                onClick={() => go(i)}
-                className="grid h-8 w-8 place-items-center rounded-full"
-              >
-                <motion.span
-                  layout
-                  transition={SPRING}
-                  className={`block h-2.5 rounded-full ${i === index ? 'w-6 bg-accent' : d ? 'w-2.5 bg-benefits' : 'w-2.5 bg-separator'}`}
-                />
-              </button>
-            );
-          })}
-        </div>
-        <p className="t-footnote tabular text-label-2" aria-live="polite">
-          {doneCount} of {people.length} people done
-        </p>
-      </div>
-
-      <div className="relative mt-3 overflow-hidden">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={p.id}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, x: 40 * dir }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, x: -40 * dir }}
-            transition={reduce ? { duration: 0.15 } : SPRING}
-            className="rounded-2xl border border-separator bg-surface p-4"
-          >
-            <div className="flex items-start gap-3">
-              <span aria-hidden="true" className="btn-primary grid h-10 w-10 shrink-0 place-items-center rounded-full text-[0.9375rem] font-bold">
-                {p.name.replace(/^The /, '').charAt(0)}
-              </span>
+      <p className="t-subhead rounded-2xl bg-surface-2 px-3 py-2">
+        Your choice: <strong className="font-semibold">{option?.label}</strong>
+      </p>
+      <ul className="mt-3 divide-y divide-separator rounded-2xl border border-separator bg-surface">
+        {people.map((p) => {
+          const value = tags[p.id]?.[pick];
+          return (
+            <li key={p.id} className="flex flex-col gap-2 p-3 @[34rem]:flex-row @[34rem]:items-center @[34rem]:justify-between">
               <div className="min-w-0">
                 <p className="t-headline">{p.name}</p>
-                <p className="t-footnote text-label-2">{p.role}</p>
-                <p className="t-footnote mt-1.5 text-label-2">
-                  <span className="font-semibold text-label">Wants: </span>
-                  {p.wants}
-                </p>
+                <p className="t-footnote text-label-2">Wants: {p.wants}</p>
               </div>
-            </div>
-
-            <ul className="mt-4 space-y-2.5">
-              {decision.options.map((o) => {
-                const value = tags[p.id]?.[o.id];
-                return (
-                  <li key={o.id} className="flex flex-col gap-1.5 @[36rem]:flex-row @[36rem]:items-center @[36rem]:justify-between">
-                    <span className="t-subhead">
-                      If <strong className="font-semibold">{o.label.charAt(0).toLowerCase() + o.label.slice(1)}</strong>
-                      {pick === o.id && <span className="t-caption ml-2 rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent">your pick</span>}
-                    </span>
-                    <div className="relative grid grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1 @[36rem]:w-[288px]" role="radiogroup" aria-label={`${p.name}, if "${o.label}"`}>
-                      {TAGS.map((t) => {
-                        const selected = value === t.value;
-                        return (
-                          <button
-                            key={t.value}
-                            type="button"
-                            role="radio"
-                            aria-checked={selected}
-                            onClick={() => tag(o.id, t.value)}
-                            className={`pressable t-footnote relative min-h-10 rounded-lg px-2 font-semibold ${selected ? t.tone : 'text-label-2 hover:text-label'}`}
-                          >
-                            {selected && (
-                              <motion.span layoutId={`${p.id}-${o.id}`} transition={SPRING} className="absolute inset-0 rounded-lg bg-surface shadow-sm" aria-hidden="true" />
-                            )}
-                            <span className="relative">
-                              <span aria-hidden="true" className="mr-1">{t.symbol}</span>
-                              {t.label}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="mt-3 flex justify-between">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} className="pressable t-footnote min-h-10 rounded-full px-3 font-semibold text-accent disabled:invisible">
-          ‹ {people[index - 1]?.name}
-        </button>
-        <button type="button" onClick={() => go(index + 1)} disabled={index === people.length - 1} className="pressable t-footnote min-h-10 rounded-full px-3 font-semibold text-accent disabled:invisible">
-          {people[index + 1]?.name} ›
-        </button>
-      </div>
+              <div className="grid shrink-0 grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1 @[34rem]:w-[264px]" role="radiogroup" aria-label={`How your choice lands for ${p.name}`}>
+                {TAGS.map((t) => {
+                  const selected = value === t.value;
+                  return (
+                    <button
+                      key={t.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => onTag(p.id, pick, t.value)}
+                      className={`pressable t-footnote relative min-h-10 rounded-lg px-2 font-semibold ${selected ? t.tone : 'text-label-2 hover:text-label'}`}
+                    >
+                      {selected && <motion.span layoutId={`${p.id}-tag`} transition={SPRING} className="absolute inset-0 rounded-lg bg-surface shadow-sm" aria-hidden="true" />}
+                      <span className="relative">
+                        <span aria-hidden="true" className="mr-1">{t.symbol}</span>
+                        {t.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -562,7 +468,7 @@ function CommitStep({
 
       <div>
         <label htmlFor="sowhat" className="t-subhead block font-semibold">
-          Your &ldquo;so what&rdquo;: one line a CEO could act on
+          In one line, why?
         </label>
         <textarea
           id="sowhat"
@@ -570,7 +476,7 @@ function CommitStep({
           maxLength={SO_WHAT.maxLength}
           value={draft.soWhat}
           onChange={(e) => onSoWhat(e.target.value)}
-          placeholder="e.g. Because X, do Y now, before Z happens."
+          placeholder="e.g. Because X is happening, we should do Y now."
           aria-describedby="sowhat-count"
           className="t-callout mt-2 w-full resize-none rounded-2xl border border-separator bg-surface p-3 transition-shadow placeholder:text-label-3 focus:border-accent focus:shadow-[0_0_0_4px_var(--accent-soft)] focus:outline-none"
         />

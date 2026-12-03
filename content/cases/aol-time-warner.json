@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "id": "aol-time-warner",
+  "category": "disruption",
+  "meta": {
+    "title": "The Biggest Deal Ever",
+    "company": "Time Warner, merging with AOL",
+    "industry": "Media and internet",
+    "era": "2000–2009",
+    "region": "United States",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 18,
+    "hook": "The internet's biggest company offers to buy the world's biggest media company with its soaring stock. Say yes, and you build the future. Or you hand it your company at the top of a bubble."
+  },
+  "brief": {
+    "date": "2000-01-10",
+    "text": "It's January 2000. You sit on Time Warner's board: Warner Bros., HBO, CNN, Time magazine, Warner Music and one of the biggest cable networks in the country. America Online, the top internet service in the US, wants to combine with you in an all-stock deal. AOL has far less revenue than you, but its shares are worth far more. Over the next two and a half years you will decide whether to merge, how to deal with the regulators, and what to do when questions are raised about the numbers.",
+    "askedBy": "Time Warner's shareholders",
+    "objective": "Protect and grow the value of Time Warner for the people who own it."
+  },
+  "stakeholders": [
+    {
+      "id": "timewarner",
+      "name": "Time Warner",
+      "role": "Your company, the old-media giant",
+      "group": "board",
+      "wants": "A path into the internet age without giving its company away.",
+      "sources": ["cnn-2000"],
+      "since": "2000-01-10"
+    },
+    {
+      "id": "aol",
+      "name": "America Online",
+      "role": "The internet giant making the offer",
+      "group": "partner",
+      "wants": "Turn its highly valued stock into lasting assets: cable lines, content and brands.",
+      "sources": ["cnn-2000"],
+      "since": "2000-01-10"
+    },
+    {
+      "id": "shareholders",
+      "name": "Time Warner shareholders",
+      "role": "The owners whose shares get swapped",
+      "group": "shareholder",
+      "wants": "A fair price, and a combined company worth more than the two apart.",
+      "sources": ["cnn-2000"],
+      "since": "2000-01-10"
+    },
+    {
+      "id": "ftc",
+      "name": "Federal Trade Commission",
+      "role": "US competition regulator",
+      "group": "regulator",
+      "wants": "Keep the new broadband internet open to rival providers.",
+      "sources": ["ftc-2000"],
+      "since": "2000-12-14"
+    },
+    {
+      "id": "sec",
+      "name": "Securities and Exchange Commission",
+      "role": "US securities regulator",
+      "group": "regulator",
+      "wants": "Honest, accurate numbers for investors.",
+      "sources": ["cnn-2002-07"],
+      "since": "2002-07-24"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "date": "2000-01-10",
+      "title": "The offer",
+      "summary": "AOL proposes to combine the two companies in an all-stock deal that would give AOL's shareholders the majority of the new company.",
+      "evidence": [
+        {
+          "id": "e-terms",
+          "date": "2000-01-10",
+          "kind": "financial",
+          "headline": "AOL's owners would get 55%, yours 45%",
+          "body": "Time Warner shareholders would get 1.5 shares of the new company for each share they own. AOL's would get one for one. AOL's owners end up with 55% of the combined company. The deal is valued at roughly $182 billion in stock and debt, all paid in shares.",
+          "stat": { "value": "55 / 45", "label": "AOL / Time Warner ownership split" },
+          "sources": ["cnn-2000"]
+        },
+        {
+          "id": "e-reach",
+          "date": "2000-01-10",
+          "kind": "market",
+          "headline": "Subscribers plus cable lines",
+          "body": "AOL has more than 20 million subscribers across AOL and CompuServe. Time Warner has more than 13 million cable subscribers, the pipes AOL needs for high-speed broadband.",
+          "stat": { "value": "20M+", "label": "AOL and CompuServe subscribers" },
+          "sources": ["cnn-2000"]
+        },
+        {
+          "id": "e-valuation",
+          "date": "2000-01-10",
+          "kind": "financial",
+          "headline": "A $350 billion company on day one",
+          "body": "The combined company would have a market value of about $350 billion and yearly revenue above $30 billion. Most of that value comes from the stock market's price for AOL's shares, not from AOL's sales.",
+          "stat": { "value": "$350B", "label": "combined market value" },
+          "sources": ["cnn-2000"]
+        },
+        {
+          "id": "e-hype",
+          "date": "2000-01-10",
+          "kind": "event",
+          "headline": "Analysts love it",
+          "body": "A Bear Stearns media analyst called the pair 'an unprecedented powerhouse' and said that if the strategy is content, the alliance is unbeatable.",
+          "sources": ["cnn-2000"],
+          "redHerring": true,
+          "whyItMisleads": "Enthusiasm on announcement day tells you about the mood, not about whether the price is right. The real question is what AOL's stock is worth if internet valuations fall."
+        }
+      ],
+      "stakeholderUpdates": [],
+      "decisionId": "d1"
+    },
+    {
+      "id": "cp2",
+      "date": "2000-12-14",
+      "title": "The regulator's price",
+      "summary": "Shareholders have approved the deal, but the Federal Trade Commission will only clear it with conditions on how the new company runs its cable network.",
+      "evidence": [
+        {
+          "id": "e-ftc-concern",
+          "date": "2000-12-14",
+          "kind": "event",
+          "headline": "The FTC fears a closed broadband market",
+          "body": "The FTC said the merger, as proposed, would lessen competition in home broadband internet access. Its chairman said the concern was that the merged company would deny competitors access to the new broadband technology.",
+          "sources": ["ftc-2000"]
+        },
+        {
+          "id": "e-ftc-open",
+          "date": "2000-12-14",
+          "kind": "competitor",
+          "headline": "Open the cable lines to rivals",
+          "body": "Under the proposed order, AOL Time Warner would have to open its cable system to competing internet providers and must not interfere with the content they carry.",
+          "sources": ["ftc-2000"]
+        },
+        {
+          "id": "e-ftc-dsl",
+          "date": "2000-12-14",
+          "kind": "competitor",
+          "headline": "Keep selling DSL too",
+          "body": "AOL would also have to market its DSL service in Time Warner cable areas at the same prices as everywhere else, so it can't quietly steer customers to its own cable.",
+          "sources": ["ftc-2000"]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "ftc",
+          "date": "2000-12-14",
+          "change": "Will clear the deal only with open-access conditions.",
+          "sources": ["ftc-2000"]
+        }
+      ],
+      "decisionId": "d2"
+    },
+    {
+      "id": "cp3",
+      "date": "2002-04-24",
+      "title": "The $54 billion charge",
+      "summary": "A year after closing, the merged company writes down much of what it paid, and the internet side is shrinking.",
+      "evidence": [
+        {
+          "id": "e-writedown",
+          "date": "2002-04-24",
+          "kind": "financial",
+          "headline": "A $54 billion first-quarter loss",
+          "body": "AOL Time Warner reported a net loss of $54.2 billion for the quarter, mostly from a one-time $54 billion charge for the fall in value of what was bought in the merger, booked under a new accounting rule.",
+          "stat": { "value": "$54B", "label": "one-time charge, Q1 2002" },
+          "sources": ["cnn-2002-04"]
+        },
+        {
+          "id": "e-ads",
+          "date": "2002-04-24",
+          "kind": "market",
+          "headline": "Online ads are the weak spot",
+          "body": "The company cut its profit growth target for the year, blaming weak online advertising at America Online, which had done even worse than expected since January.",
+          "sources": ["cnn-2002-04"]
+        },
+        {
+          "id": "e-levin",
+          "date": "2002-04-24",
+          "kind": "event",
+          "headline": "A new boss",
+          "body": "Gerald Levin, the Time Warner chief who agreed the deal, is retiring. Richard Parsons takes over as chief executive next month.",
+          "sources": ["cnn-2002-04"]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "shareholders",
+          "date": "2002-04-24",
+          "change": "Waiting impatiently for the growth they were promised.",
+          "sources": ["cnn-2002-04"]
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "date": "2002-07-31",
+      "title": "Questions about the numbers",
+      "summary": "A newspaper investigation questions how AOL booked advertising revenue around the time of the merger, and regulators start asking too.",
+      "evidence": [
+        {
+          "id": "e-pittman",
+          "date": "2002-07-18",
+          "kind": "event",
+          "headline": "The No. 2 executive leaves",
+          "body": "Chief operating officer Robert Pittman, who ran America Online and was linked to the big growth promises made after the merger, quit in a management shake-up. Time Warner executives took over more of the company.",
+          "sources": ["cnn-2002-07-18"]
+        },
+        {
+          "id": "e-sec",
+          "date": "2002-07-24",
+          "kind": "event",
+          "headline": "The SEC opens an inquiry",
+          "body": "After a Washington Post report on 'unconventional' deals that boosted AOL's ad sales, the SEC began a fact-finding inquiry. The CEO said the allegations were without merit and that the auditors had signed off. The shares fell 13% in early trading the next day.",
+          "sources": ["cnn-2002-07"]
+        },
+        {
+          "id": "e-doj",
+          "date": "2002-07-31",
+          "kind": "event",
+          "headline": "The Justice Department too",
+          "body": "The Justice Department opened its own inquiry into the America Online unit. The deals in question involved about $270 million of the company's $38 billion 2001 revenue. The company and its auditor stood by the accounting.",
+          "stat": { "value": "$270M", "label": "revenue in question" },
+          "sources": ["pbs-2002"]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "sec",
+          "date": "2002-07-24",
+          "change": "Is looking into AOL's accounting for 2000 and 2001.",
+          "sources": ["cnn-2002-07"]
+        }
+      ],
+      "decisionId": "d3"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "checkpointId": "cp1",
+      "question": "AOL offers an all-stock merger that gives its owners 55% of the new company. What should Time Warner's board do?",
+      "options": [
+        {
+          "id": "d1-a",
+          "label": "Accept the all-stock deal",
+          "detail": "Agree to the 55/45 split, paid entirely in AOL-priced shares, and bet on the combined company.",
+          "supports": ["e-reach", "e-hype"],
+          "contradicts": ["e-valuation", "e-terms"],
+          "outcomeScore": 10,
+          "actual": true
+        },
+        {
+          "id": "d1-b",
+          "label": "Merge, but protect the price",
+          "detail": "Push for better terms that limit the damage if AOL's share price falls before or after closing.",
+          "supports": ["e-reach", "e-valuation"],
+          "contradicts": ["e-hype"],
+          "outcomeScore": 45
+        },
+        {
+          "id": "d1-c",
+          "label": "Partner instead of merging",
+          "detail": "Sell AOL access to the cable lines and license content in a deal, and keep Time Warner independent.",
+          "supports": ["e-valuation", "e-terms"],
+          "contradicts": ["e-hype"],
+          "outcomeScore": 85
+        }
+      ],
+      "keyEvidence": ["e-terms", "e-valuation"],
+      "incentives": [
+        {
+          "stakeholderId": "timewarner",
+          "byOption": { "d1-a": "loses", "d1-b": "neutral", "d1-c": "benefits" },
+          "alsoAccept": { "d1-a": ["benefits"], "d1-b": ["loses", "benefits"] },
+          "note": "On announcement day the deal looked like Time Warner's ticket into the internet age."
+        },
+        {
+          "stakeholderId": "aol",
+          "byOption": { "d1-a": "benefits", "d1-b": "neutral", "d1-c": "loses" },
+          "alsoAccept": { "d1-c": ["neutral"] },
+          "note": "AOL got to swap its richly valued stock for real assets."
+        },
+        {
+          "stakeholderId": "shareholders",
+          "byOption": { "d1-a": "loses", "d1-b": "neutral", "d1-c": "benefits" },
+          "alsoAccept": { "d1-a": ["benefits"], "d1-b": ["benefits"] }
+        }
+      ],
+      "modelSoWhat": "When the other side pays in its own stock, you are buying that stock. Check what the deal is worth if the buyer's share price is wrong, and get protection or keep your independence."
+    },
+    {
+      "id": "d2",
+      "checkpointId": "cp2",
+      "question": "The FTC will only clear the merger if the company opens its cable lines to rival internet providers. What do you do?",
+      "options": [
+        {
+          "id": "d2-a",
+          "label": "Accept the conditions and close",
+          "detail": "Sign the consent order, open the cable network to rivals and get the deal done.",
+          "supports": ["e-ftc-open", "e-ftc-dsl"],
+          "contradicts": [],
+          "outcomeScore": 70,
+          "actual": true
+        },
+        {
+          "id": "d2-b",
+          "label": "Fight the FTC in court",
+          "detail": "Refuse the conditions and argue in court that the merger doesn't harm competition.",
+          "supports": ["e-reach"],
+          "contradicts": ["e-ftc-concern", "e-ftc-open"],
+          "outcomeScore": 25
+        },
+        {
+          "id": "d2-c",
+          "label": "Use the delay to renegotiate",
+          "detail": "Tell AOL the conditions change the deal's value and reopen the price before closing.",
+          "supports": ["e-ftc-open", "e-ftc-concern"],
+          "contradicts": [],
+          "outcomeScore": 60
+        }
+      ],
+      "keyEvidence": ["e-ftc-open", "e-ftc-concern"],
+      "incentives": [
+        {
+          "stakeholderId": "ftc",
+          "byOption": { "d2-a": "benefits", "d2-b": "loses", "d2-c": "neutral" },
+          "alsoAccept": { "d2-c": ["benefits"] }
+        },
+        {
+          "stakeholderId": "aol",
+          "byOption": { "d2-a": "benefits", "d2-b": "loses", "d2-c": "loses" },
+          "alsoAccept": { "d2-a": ["neutral"] }
+        },
+        {
+          "stakeholderId": "shareholders",
+          "byOption": { "d2-a": "neutral", "d2-b": "loses", "d2-c": "benefits" },
+          "alsoAccept": { "d2-a": ["benefits", "loses"], "d2-c": ["neutral"] }
+        }
+      ],
+      "modelSoWhat": "Regulators' conditions are part of the price. Accepting them is usually right, but only if the deal still makes sense with them."
+    },
+    {
+      "id": "d3",
+      "checkpointId": "cp4",
+      "question": "The SEC and the Justice Department are asking about how AOL booked ad revenue. How should the board respond?",
+      "options": [
+        {
+          "id": "d3-a",
+          "label": "Stand by the numbers",
+          "detail": "Say the accounting was proper and approved by the auditors, cooperate with the inquiries, and change nothing unless forced to.",
+          "supports": ["e-doj"],
+          "contradicts": ["e-sec", "e-pittman"],
+          "outcomeScore": 20,
+          "actual": true
+        },
+        {
+          "id": "d3-b",
+          "label": "Investigate yourself and restate fast",
+          "detail": "Hire independent reviewers, look at every questioned deal, and correct the numbers before regulators make you.",
+          "supports": ["e-sec", "e-doj"],
+          "contradicts": [],
+          "outcomeScore": 85
+        },
+        {
+          "id": "d3-c",
+          "label": "Say nothing until it's over",
+          "detail": "Decline to comment publicly while the inquiries run, to avoid saying anything that could be used later.",
+          "supports": ["e-doj"],
+          "contradicts": ["e-sec"],
+          "outcomeScore": 30
+        }
+      ],
+      "keyEvidence": ["e-sec", "e-doj"],
+      "incentives": [
+        {
+          "stakeholderId": "sec",
+          "byOption": { "d3-a": "neutral", "d3-b": "benefits", "d3-c": "loses" },
+          "alsoAccept": { "d3-a": ["loses"] }
+        },
+        {
+          "stakeholderId": "shareholders",
+          "byOption": { "d3-a": "loses", "d3-b": "benefits", "d3-c": "loses" },
+          "alsoAccept": { "d3-b": ["neutral"], "d3-a": ["neutral"] },
+          "note": "A fast, honest restatement hurts once. A drawn-out fight keeps the doubt alive."
+        },
+        {
+          "stakeholderId": "timewarner",
+          "byOption": { "d3-a": "loses", "d3-b": "benefits", "d3-c": "loses" },
+          "alsoAccept": { "d3-a": ["neutral", "benefits"] }
+        }
+      ],
+      "modelSoWhat": "When serious questions are raised about your numbers, get ahead of them. An independent look and a quick correction cost less than years of investigations."
+    }
+  ],
+  "rewind": {
+    "decisionsRevealed": [
+      {
+        "decisionId": "d1",
+        "whatHappened": "Time Warner's board accepted. The deal was announced on January 10, 2000, as the largest merger in history, with AOL's owners holding 55% of the new company. By the end of 2002 the company had written off roughly what AOL paid, and its shares were down about 80% from 2000.",
+        "incentives": "Both sides believed the internet would reshape media. AOL turned its high share price into hard assets. Time Warner's owners paid for that with their share of the company.",
+        "sources": ["cnn-2000", "cnn-2003-01-29", "pbs-2003"]
+      },
+      {
+        "decisionId": "d2",
+        "whatHappened": "The companies accepted the FTC's open-access order, announced on December 14, 2000, and the merger closed in January 2001. The conditions did not end up being the problem; the falling value of AOL's business was.",
+        "incentives": "Getting the deal done mattered more to both sides than the cost of the conditions.",
+        "sources": ["ftc-2000", "cnn-2002-04"]
+      },
+      {
+        "decisionId": "d3",
+        "whatHappened": "The company first stood by its accounting, then restated $190 million of ad revenue. In March 2005 it settled SEC charges of overstating online ad revenue and subscribers, without admitting or denying them, paid a $300 million civil penalty and restated about $500 million more.",
+        "incentives": "Defending the numbers protected executives and the story of the merger in the short term. It left the company facing years of investigations.",
+        "sources": ["sec-2005"]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2003-01-12",
+        "title": "Case steps down",
+        "body": "AOL co-founder Steve Case said he would step down as chairman, saying shareholders' disappointment with the merger was focused on him personally and he didn't want to be a distraction.",
+        "sources": ["pbs-2003"]
+      },
+      {
+        "date": "2003-01-29",
+        "title": "The biggest loss in US history",
+        "body": "Another huge charge for AOL's shrinking value left AOL Time Warner with an annual loss of about $99 billion for 2002, the biggest ever reported by a US company at the time.",
+        "stat": { "value": "~$99B", "label": "2002 net loss" },
+        "sources": ["cnn-2003-01-29"]
+      },
+      {
+        "date": "2005-03-21",
+        "title": "SEC settlement",
+        "body": "Time Warner, by then without 'AOL' in its name, agreed to pay $300 million in civil penalties to settle SEC fraud charges, without admitting or denying them.",
+        "stat": { "value": "$300M", "label": "SEC civil penalty" },
+        "sources": ["sec-2005"]
+      },
+      {
+        "date": "2009-12-09",
+        "title": "The divorce",
+        "body": "Time Warner spun AOL off as a separate company worth a little more than $3 billion, ending what CNNMoney called one of the worst mergers of all time.",
+        "stat": { "value": "~$3B", "label": "AOL's value at the spin-off" },
+        "sources": ["cnn-2009"]
+      }
+    ],
+    "missedSignals": [
+      {
+        "evidenceId": "e-valuation",
+        "text": "Most of the deal's value rested on AOL's share price, not its sales. If internet stocks fell, Time Warner's owners would have paid with a much bigger slice than they got back."
+      },
+      {
+        "evidenceId": "e-terms",
+        "text": "The company with the larger revenue ended up with the smaller share. That only made sense if AOL's stock price was right."
+      },
+      {
+        "evidenceId": "e-sec",
+        "text": "Insisting the numbers were fine didn't stop the inquiry. Correcting them early would have shortened the story."
+      }
+    ],
+    "lesson": "A merger paid in stock is only as good as that stock. Before swapping real businesses for a high share price, ask what happens if the price is wrong, and when your numbers are questioned, fix them before someone else does."
+  },
+  "videos": [
+    {
+      "placement": "start",
+      "recorded": "2000-01-10",
+      "youtubeId": "wMlf1Y74L48",
+      "title": "AOL/Time Warner Merger, Jan. 2000: Scott Rosenberg on CNN",
+      "channel": "Scott Rosenberg",
+      "date": "2009-05-06",
+      "why": "CNN on the day of the announcement in January 2000, as people tried to make sense of the deal."
+    },
+    {
+      "youtubeId": "b6Dn8n3rRJs",
+      "title": "Steve Case Says He Would Have Done the AOL-Time Warner Deal Differently",
+      "channel": "Bloomberg Tech",
+      "date": "2020-01-14",
+      "why": "Twenty years on, AOL's co-founder looks back at the deal and what he would change."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cnn-2000",
+      "title": "AOL and Time Warner to merge",
+      "publisher": "CNNfn",
+      "date": "2000-01-10",
+      "type": "secondary",
+      "url": "https://money.cnn.com/2000/01/10/deals/aol_warner/"
+    },
+    {
+      "id": "ftc-2000",
+      "title": "FTC Approves AOL/Time Warner Merger with Conditions",
+      "publisher": "Federal Trade Commission",
+      "date": "2000-12-14",
+      "type": "primary",
+      "url": "https://web.archive.org/web/20131203002133/http://ftc.gov/opa/2000/12/aol.shtm"
+    },
+    {
+      "id": "cnn-2002-04",
+      "title": "AOL logs $54.2 billion loss",
+      "publisher": "CNN/Money",
+      "date": "2002-04-24",
+      "type": "secondary",
+      "url": "https://money.cnn.com/2002/04/24/technology/aol/"
+    },
+    {
+      "id": "cnn-2002-07-18",
+      "title": "Management change at AOL",
+      "publisher": "CNN/Money",
+      "date": "2002-07-18",
+      "type": "secondary",
+      "url": "https://money.cnn.com/2002/07/18/news/aol/index.htm"
+    },
+    {
+      "id": "cnn-2002-07",
+      "title": "SEC probes AOL Time Warner",
+      "publisher": "CNN/Money",
+      "date": "2002-07-24",
+      "type": "secondary",
+      "url": "https://money.cnn.com/2002/07/24/technology/aol/index.htm"
+    },
+    {
+      "id": "pbs-2002",
+      "title": "Justice Dept. Launches Inquiry Into AOL Time Warner",
+      "publisher": "PBS NewsHour",
+      "date": "2002-07-31",
+      "type": "secondary",
+      "url": "https://www.pbs.org/newshour/politics/law-july-dec02-aoltw_07-31"
+    },
+    {
+      "id": "pbs-2003",
+      "title": "Case to step down as AOL Time Warner chairman",
+      "publisher": "PBS NewsHour",
+      "date": "2003-01-13",
+      "type": "secondary",
+      "url": "https://www.pbs.org/newshour/nation/media-jan-june03-case_01-13"
+    },
+    {
+      "id": "cnn-2003-01-29",
+      "title": "AOL loses $44.9 billion in fourth quarter",
+      "publisher": "CNN/Money",
+      "date": "2003-01-29",
+      "type": "secondary",
+      "url": "https://money.cnn.com/2003/01/29/technology/aol/"
+    },
+    {
+      "id": "sec-2005",
+      "title": "SEC Charges Time Warner with Fraud, Aiding and Abetting Frauds by Others, and Violating a Prior Cease-and-Desist Order",
+      "publisher": "Securities and Exchange Commission",
+      "date": "2005-03-21",
+      "type": "primary",
+      "url": "https://www.sec.gov/news/press/2005-38.htm"
+    },
+    {
+      "id": "cnn-2009",
+      "title": "The new AOL faces a tough fight",
+      "publisher": "CNNMoney.com",
+      "date": "2009-12-09",
+      "type": "secondary",
+      "url": "https://money.cnn.com/2009/12/09/technology/aol_spinoff/"
+    }
+  ]
+}

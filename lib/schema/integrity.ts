@@ -42,6 +42,11 @@ export function checkCaseIntegrity(c: Case): string[] {
 
   if (dateToTime(c.brief.date) > dateToTime(c.checkpoints[0].date))
     errors.push('Brief is dated after the first checkpoint');
+  for (const v of c.videos ?? []) {
+    if (v.placement !== 'start') continue;
+    if (!v.recorded) errors.push(`Start video "${v.youtubeId}" needs a "recorded" date`);
+    else if (dateToTime(v.recorded) > dateToTime(c.brief.date)) errors.push(`LOOKAHEAD: start video "${v.youtubeId}" was recorded after the brief`);
+  }
 
   let previous = -Infinity;
   c.checkpoints.forEach((cp, i) => {

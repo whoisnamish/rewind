@@ -19,6 +19,7 @@ import { buddyHint } from '@/lib/buddy';
 import { Guide } from '@/components/site/Guide';
 import { HapticsSwitch, SpotlightButton, useSpotlight } from './Spotlight';
 import { haptic } from '@/lib/haptics';
+import { VideoCard } from './VideoCard';
 
 type Tab = 'evidence' | 'stakeholders' | 'decide';
 
@@ -329,6 +330,12 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
         <section aria-labelledby="brief-h" className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
           <h2 id="brief-h" className="sr-only">Brief</h2>
           <div>
+            {c.videos?.filter((v) => v.placement === 'start').map((v) => (
+              <div key={v.youtubeId} className="mb-8">
+                <p className="t-eyebrow mb-2 text-accent">Set the scene</p>
+                <VideoCard v={v} />
+              </div>
+            ))}
             <p className="t-eyebrow tabular text-label-2">{formatDate(c.brief.date)}</p>
             <p className="t-title-3 mt-3 font-normal leading-relaxed">{c.brief.text}</p>
             <div className="card mt-8 flex gap-4 border-l-4 border-l-accent p-5">

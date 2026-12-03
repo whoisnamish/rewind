@@ -257,3 +257,12 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 
 - Replaced the trailing cursor buddy with a guide cursor (`components/site/GuideCursor.tsx`, `lib/guide.ts`). Any component calls `showGuide({ target, text })` or renders `<Guide>`; the green pointer fades in, glides to the target on two no-bounce springs, opens its bubble and types the hint, then leaves after 5 seconds, on a click or on Esc. It stays pinned while scrolling, never blocks clicks, keeps the bubble on screen, and is announced to screen readers. Reduced motion shows it at the target with the full text.
 - Hints across the site, personalised from this browser's progress: home (new visitor vs welcome back), library (the case you left half-done), record, and inside a case (spoiler check, objective, dated evidence, each decision, advancing, looking back, the rewind and the debrief). Most show once per tab session.
+
+## Phase 6e: AOL and Time Warner, videos, haptics, spotlight
+
+- Added `content/cases/aol-time-warner.json`: you sit on Time Warner's board from the January 2000 offer to the 2002 accounting inquiries. Sources: CNN/Money, the FTC's 2000 consent order, PBS NewsHour and the SEC's 2005 settlement. SEC charges are described as settled without admitting or denying.
+- Every case's debrief has a "Watch" section of verified YouTube videos (checked through YouTube's oEmbed). They load only on click, from youtube-nocookie.com, and only after the rewind, so they can't spoil anything.
+- Haptics on phones (`lib/haptics.ts`): a light tap on buttons, a stronger one on locking a decision and rewinding. Uses the Vibration API, or a native switch tick on iPhone. Can be turned off.
+- Spotlight mode in the case player: full screen, header, footer and floating figures hidden, room dimmed. Esc leaves.
+- Start videos: Blockbuster, Fujifilm, Dentsu and AOL open with a "Set the scene" video on the brief. Only footage from before the case starts is allowed there (`placement: "start"` plus a `recorded` date, checked by the no-lookahead validator). McKinsey has none yet: no clean pre-2013 video was found.
+- Simpler decisions: plainer step names (Choose, Who, Why, Lock in). "Who" now asks only how your own choice lands for each person, one tap each, all on one screen. Incentive scoring counts only the options you were asked about.

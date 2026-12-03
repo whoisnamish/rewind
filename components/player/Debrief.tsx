@@ -193,12 +193,12 @@ export function Debrief({
         </ul>
       </section>
 
-      {c.videos && c.videos.length > 0 && (
+      {c.videos?.some((v) => v.placement === 'end') && (
         <section aria-labelledby="watch-h" className="mt-14">
           <h2 id="watch-h" className="t-title-2">Watch</h2>
           <p className="t-subhead mt-1 text-label-2">Real footage and reporting, now that you know how it ended.</p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {c.videos.map((v) => (
+            {c.videos.filter((v) => v.placement === 'end').map((v) => (
               <VideoCard key={v.youtubeId} v={v} />
             ))}
           </div>

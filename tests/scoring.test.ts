@@ -68,8 +68,11 @@ describe('incentiveScore', () => {
     const tags = { ceo: { a: 'benefits', b: 'loses', c: 'loses' }, bank: { a: 'loses', b: 'benefits', c: 'neutral' } } as const;
     expect(incentiveScore(tags, decision)).toBe(100);
   });
-  it('counts untagged cells as misses', () => {
-    expect(incentiveScore({ ceo: { a: 'benefits' } }, decision)).toBe(17); // 1 of 6
+  it('only scores the options the player was asked about', () => {
+    expect(incentiveScore({ ceo: { a: 'benefits' }, bank: { a: 'loses' } }, decision)).toBe(100); // 2 of 2
+  });
+  it('counts an untagged person on an asked option as a miss', () => {
+    expect(incentiveScore({ ceo: { a: 'benefits' } }, decision)).toBe(50); // 1 of 2
   });
   it('is 0 with no tags at all', () => {
     expect(incentiveScore({}, decision)).toBe(0);

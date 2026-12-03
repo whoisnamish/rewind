@@ -33,13 +33,16 @@ export function evidenceScore(picked: string[], keyEvidence: string[], redHerrin
 
 /**
  * INCENTIVE SCORE (0-100): share of stakeholder-by-option tags that match the answer key.
- * A tag matches if it equals the key or is in the key's "also accept" list. Untagged cells count as misses.
+ * A tag matches if it equals the key or is in the key's "also accept" list.
+ * Only options the player was asked about count (the player tags their chosen option for each person);
+ * within those, an untagged person counts as a miss.
  */
 export function incentiveScore(tags: DecisionAnswer['tags'], decision: Decision): number {
   let total = 0;
   let correct = 0;
+  const asked = decision.options.filter((o) => Object.values(tags).some((byOption) => byOption?.[o.id]));
   for (const inc of decision.incentives) {
-    for (const option of decision.options) {
+    for (const option of asked) {
       total++;
       const given = tags[inc.stakeholderId]?.[option.id];
       if (!given) continue;

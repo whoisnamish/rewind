@@ -658,6 +658,15 @@
   },
   "videos": [
     {
+      "placement": "start",
+      "recorded": "1999-12",
+      "youtubeId": "3oGGUdX2wRM",
+      "title": "Fujicolor Superia Werbung Mr. Bean 1999",
+      "channel": "AlteReklame",
+      "date": "2012-07-08",
+      "why": "A 1999 German TV ad for Fujicolor film, from when film was still the whole business. No German needed."
+    },
+    {
       "youtubeId": "0kSI-Mt17mE",
       "title": "Fujifilm's secret to survival",
       "channel": "CNN Business",

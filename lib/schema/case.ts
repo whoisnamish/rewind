@@ -119,8 +119,14 @@ export const Rewind = z.object({
   lesson: z.string().min(10).max(320),
 });
 
-/** A YouTube video shown only after the rewind, so it can never leak the ending early. */
+/**
+ * A YouTube video. 'end' videos show after the rewind. 'start' videos show on the brief, so they must be
+ * footage from before the case starts (`recorded` on or before the brief date): no spoilers.
+ */
 export const Video = z.object({
+  placement: z.enum(['start', 'end']).default('end'),
+  /** When the footage itself is from, if different from the upload date. */
+  recorded: DateString.optional(),
   youtubeId: z.string().regex(/^[\w-]{11}$/, 'A YouTube id is 11 letters, digits, - or _'),
   title: z.string().min(1),
   channel: z.string().min(1),
@@ -153,7 +159,7 @@ export const Case = z.object({
   decisions: z.array(Decision).min(2).max(3),
   rewind: Rewind,
   sources: z.array(Source).min(3),
-  videos: z.array(Video).max(3).optional(),
+  videos: z.array(Video).max(4).optional(),
 });
 
 export type Case = z.infer<typeof Case>;

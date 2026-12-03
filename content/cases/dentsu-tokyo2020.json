@@ -458,6 +458,15 @@
   },
   "videos": [
     {
+      "placement": "start",
+      "recorded": "2013-09-07",
+      "youtubeId": "rF4JP-nynfE",
+      "title": "Announcement of the host city for the Games of the XXXII Olympiad in 2020",
+      "channel": "Olympic Games",
+      "date": "2013-09-10",
+      "why": "September 2013: the IOC picks Tokyo for 2020. This is the Games you are about to sell."
+    },
+    {
       "youtubeId": "uiYFMova5Hw",
       "title": "Japan ad giant Dentsu Group indicted over Tokyo 2020 Olympics bid-rigging",
       "channel": "BBC News",
