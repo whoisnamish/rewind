@@ -6,10 +6,10 @@ export const SITE = {
     'A detective-style strategy case tool. Step through real disruption decisions seeing only what was known at the time, read the stakeholders’ incentives, make the call, then rewind to see what happened and why.',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rewind-cases.vercel.app').replace(/\/$/, ''),
   // Placeholders for the owner to fill in.
-  author: 'Your Name',
+  author: 'Namish Oberoi',
   repo: 'https://github.com/whoisnamish/rewind',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
-  email: 'you@example.com',
+  linkedin: 'https://www.linkedin.com/in/namishoberoi/',
+  email: 'namishoberoi2008@gmail.com',
 } as const;
 
 export const NAV = [

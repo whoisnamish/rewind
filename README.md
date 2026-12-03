@@ -108,7 +108,10 @@ Rewind is an educational project. It isn't connected to any company or person in
 
 *Placeholder: a short bio goes here.*
 
-- LinkedIn: *add link*
+Built by Namish Oberoi.
+
+- LinkedIn: https://www.linkedin.com/in/namishoberoi/
+- Email: namishoberoi2008@gmail.com
 - GitHub: [@whoisnamish](https://github.com/whoisnamish)
 
 Released under the [MIT License](LICENSE).

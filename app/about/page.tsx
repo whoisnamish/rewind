@@ -29,9 +29,11 @@ export default function AboutPage() {
       <h2 className="t-title-2 mt-14">Who made it</h2>
       <dl className="t-callout mt-4 grid gap-3 sm:grid-cols-[8rem_1fr]">
         <dt className="font-semibold">Built by</dt>
-        <dd className="text-label-2">{SITE.author}</dd>
+        <dd>{SITE.author}</dd>
         <dt className="font-semibold">LinkedIn</dt>
         <dd><a className="text-accent underline-offset-2 hover:underline" href={SITE.linkedin} rel="noopener">{SITE.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></dd>
+        <dt className="font-semibold">Email</dt>
+        <dd><a className="text-accent underline-offset-2 hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
         <dt className="font-semibold">Code</dt>
         <dd><a className="text-accent underline-offset-2 hover:underline" href={SITE.repo} rel="noopener">{SITE.repo.replace(/^https?:\/\//, '')}</a></dd>
       </dl>
