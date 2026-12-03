@@ -100,8 +100,10 @@ export function Buddy() {
       animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.6 }}
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
     >
-      <svg className="buddy-pointer" viewBox="0 0 20 20" width="26" height="26">
-        <path d="M2.5 1.8 17.2 8.4 10.4 10.4 7.9 17.3Z" />
+      {/* Same arrow drawn twice with round joins: a thin page-coloured rim, then the green body. */}
+      <svg className="buddy-pointer" viewBox="0 0 22 22" width="26" height="26">
+        <path className="buddy-rim" d="M4 3.2 17.6 9.4 11.2 11.3 8.9 17.7Z" />
+        <path className="buddy-body" d="M4 3.2 17.6 9.4 11.2 11.3 8.9 17.7Z" />
       </svg>
       <AnimatePresence>
         {line && (
@@ -113,10 +115,38 @@ export function Buddy() {
             exit={{ opacity: 0, scale: 0.9 }}
             transition={reduced ? { duration: 0.12 } : { type: 'spring', bounce: 0.25, duration: 0.4 }}
           >
-            {line}
+            <Typed text={line} instant={!!reduced} />
           </motion.p>
         )}
       </AnimatePresence>
     </motion.div>
+  );
+}
+
+/**
+ * Types the text out a letter at a time. The full text sits underneath, invisible, so the bubble
+ * takes its final size at once and doesn't grow while typing.
+ */
+function Typed({ text, instant }: { text: string; instant: boolean }) {
+  const [shown, setShown] = useState(instant ? text.length : 0);
+  useEffect(() => {
+    if (instant) return;
+    let n = 0;
+    const id = window.setInterval(() => {
+      n += 1;
+      setShown(n);
+      if (n >= text.length) clearInterval(id);
+    }, 24);
+    return () => clearInterval(id);
+  }, [text, instant]);
+  const done = shown >= text.length;
+  return (
+    <span className="buddy-typed">
+      <span className="buddy-typed-size">{text}</span>
+      <span className="buddy-typed-text">
+        {text.slice(0, shown)}
+        {!done && <span className="buddy-caret" />}
+      </span>
+    </span>
   );
 }

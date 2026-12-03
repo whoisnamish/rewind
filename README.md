@@ -16,7 +16,7 @@
 Rewind is a free web app where you replay real business decisions. You see only what was public at the time, make the call yourself, and then rewind to see what really happened.
 
 **Live site:** coming soon.
-**Status:** three cases are playable: Blockbuster, Fujifilm and a bonus McKinsey/Purdue case. TomTom, Better Place and a bonus Dentsu/Tokyo 2020 case are in research.
+**Status:** four cases are playable: Blockbuster, Fujifilm and two bonus cases, McKinsey/Purdue and Dentsu/Tokyo 2020. TomTom and Better Place are in research.
 
 ## Why I built it
 
@@ -64,14 +64,14 @@ Every rule and weight is explained in plain English on the site's Methodology pa
 | TomTom | TomTom | 2007-2009 | In research |
 | Better Place | Better Place | 2008-2012 | In research |
 | The Advisor's Dilemma (bonus) | McKinsey and Purdue Pharma | 2013-2018 | Playable |
-| Dentsu and Tokyo 2020 (bonus) | Dentsu | 2014-2021 | In research |
+| Dentsu and Tokyo 2020 (bonus) | Dentsu | 2014-2023 | Playable |
 
 ## How it was built
 
 - **Real sources only.** Facts come from company filings and annual reports. Every card has a date and a link.
 - **No peeking ahead.** A script checks that nothing on a checkpoint is dated after it. On its first run it caught a Blockbuster card citing a filing two days too late.
 - **No AI and no accounts.** Scoring is simple rules anyone can read, and your progress stays in your browser. That keeps it free.
-- **Tested.** 55 automated tests cover the scoring and the case files, plus I played every case by hand on desktop and phone.
+- **Tested.** 58 automated tests cover the scoring and the case files, plus I played every case by hand on desktop and phone.
 
 The full diary is in [BUILD_LOG.md](BUILD_LOG.md).
 

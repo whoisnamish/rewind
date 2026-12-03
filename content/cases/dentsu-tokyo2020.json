@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "id": "dentsu-tokyo2020",
+  "category": "advisors-dilemma",
+  "meta": {
+    "title": "Selling the Games",
+    "company": "Dentsu, marketing agent for Tokyo 2020",
+    "industry": "Advertising and sports marketing",
+    "era": "2014–2023",
+    "region": "Japan",
+    "difficulty": "advanced",
+    "estimatedMinutes": 20,
+    "hook": "Japan's biggest ad agency is the sole marketing agent for a home Olympics. It sells record sponsorships, then helps the organisers pick who runs the test events. Where does helping end?"
+  },
+  "brief": {
+    "date": "2015-04-30",
+    "text": "It's spring 2015. You run Dentsu's work for the Tokyo 2020 Olympics and Paralympics. In April 2014 the organising committee made Dentsu its exclusive marketing agency: you help write the marketing plan and you sell the sponsorships. Olympic sponsorship is normally one company per category, and the committee needs money. A former Dentsu executive now sits on the committee's board. Over the next eight years you will decide how to sell the Games, how close to get to the organisers who hire you, and what to do when prosecutors come asking.",
+    "askedBy": "The Tokyo 2020 organising committee",
+    "objective": "Raise as much money as possible for the Games while keeping Dentsu's role clean, competitive and legal."
+  },
+  "stakeholders": [
+    {
+      "id": "dentsu",
+      "name": "Dentsu",
+      "role": "Your firm, the exclusive marketing agency",
+      "group": "executive",
+      "wants": "Deliver a record Games for its biggest client and stay the agency every big Japanese event turns to.",
+      "sources": ["dentsu-2014"],
+      "since": "2014-04"
+    },
+    {
+      "id": "committee",
+      "name": "Tokyo 2020 organising committee",
+      "role": "The client that hired Dentsu",
+      "group": "partner",
+      "wants": "Raise money from Japanese sponsors and run the Games on time and on budget.",
+      "sources": ["dentsu-2014", "ioc-2014"],
+      "since": "2014-04"
+    },
+    {
+      "id": "sponsors",
+      "name": "Japanese sponsors",
+      "role": "Companies paying to be Olympic partners",
+      "group": "customers",
+      "wants": "Exclusive rights that are worth what they pay. Sharing a category makes each deal worth less.",
+      "sources": ["dentsuho-2015"],
+      "since": "2015-04"
+    },
+    {
+      "id": "rivals",
+      "name": "Other agencies and event firms",
+      "role": "Competitors for Games contracts",
+      "group": "supplier",
+      "wants": "A fair shot at the work around the Games, from test events to running venues.",
+      "sources": ["obayashi-2017"],
+      "since": "2017-12"
+    },
+    {
+      "id": "jftc",
+      "name": "Japan Fair Trade Commission",
+      "role": "Enforces the Antimonopoly Act",
+      "group": "regulator",
+      "wants": "Open, competitive bidding. It rewards firms that report cartels first.",
+      "sources": ["obayashi-2017"],
+      "since": "2017-12"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "date": "2015-04-30",
+      "title": "One company per category?",
+      "summary": "The first sponsors are signing. The committee and Dentsu have to decide how strictly to keep the Olympic rule of one sponsor per business category.",
+      "evidence": [
+        {
+          "id": "e-appoint",
+          "date": "2014-04-17",
+          "kind": "event",
+          "headline": "Dentsu named exclusive marketing agency for Tokyo 2020",
+          "body": "The organising committee appointed Dentsu as its exclusive marketing agency. Dentsu will help develop the marketing plan and sell the sponsorships.",
+          "sources": ["dentsu-2014"]
+        },
+        {
+          "id": "e-board",
+          "date": "2014-06-05",
+          "kind": "event",
+          "headline": "A new member joins the committee's executive board",
+          "body": "The committee's executive board, its highest decision-making body, welcomed Haruyuki Takahashi, chairman of a firm called Commons, as its 35th member.",
+          "sources": ["ioc-2014"]
+        },
+        {
+          "id": "e-banks",
+          "date": "2015-04-16",
+          "kind": "competitor",
+          "headline": "Two rival banks share one sponsor category",
+          "body": "Mizuho and Sumitomo Mitsui both signed as Gold Partners in 'Banking'. Sponsorship normally follows one company per category, but the committee and the IOC agreed an exception so both banks could join. That made 12 Gold Partners.",
+          "stat": { "value": "12", "label": "Gold Partners by April 2015" },
+          "sources": ["dentsuho-2015"]
+        }
+      ],
+      "stakeholderUpdates": [],
+      "decisionId": "d1"
+    },
+    {
+      "id": "cp2",
+      "date": "2017-10-31",
+      "title": "A record, and a warning",
+      "summary": "The sponsorship push has worked better than anyone planned. But Dentsu itself has just been convicted over how it treats its own staff.",
+      "evidence": [
+        {
+          "id": "e-record",
+          "date": "2017-09-14",
+          "kind": "financial",
+          "headline": "$2.8bn of domestic sponsorship, a summer Games record",
+          "body": "Tokyo 2020 had signed 43 domestic sponsorship deals worth $2.8bn, almost three times any previous summer Games. The IOC's John Coates said it was three times the original budget of about $1bn.",
+          "stat": { "value": "$2.8bn", "label": "domestic sponsorship, Sept 2017" },
+          "sources": ["sb-2017"]
+        },
+        {
+          "id": "e-labour",
+          "date": "2017-10-06",
+          "kind": "event",
+          "headline": "Court fines Dentsu over illegal overtime",
+          "body": "A Tokyo court fined Dentsu ¥500,000 for labour violations linked to the 2015 suicide of a 24-year-old new employee. The judge said illegal long working hours 'were becoming the norm' at the company.",
+          "sources": ["jt-labour-2017"]
+        },
+        {
+          "id": "e-coates",
+          "date": "2017-09-14",
+          "kind": "event",
+          "headline": "The IOC praises the result",
+          "body": "The IOC's coordination chief called 43 domestic partnerships 'a remarkable achievement'. Tokyo's sponsorship success makes Dentsu look indispensable to the organisers.",
+          "sources": ["sb-2017"],
+          "redHerring": true,
+          "whyItMisleads": "Praise for sales says nothing about how the agency handles the next, different job. Being indispensable to a client is exactly when the line between helping it and running its purchasing gets blurry."
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "sponsors",
+          "date": "2017-09-14",
+          "change": "43 companies have signed on, far more than planned.",
+          "sources": ["sb-2017"]
+        }
+      ]
+    },
+    {
+      "id": "cp3",
+      "date": "2018-02-28",
+      "title": "Who runs the test events?",
+      "summary": "Before the Games, each venue needs a test event. The committee is short of experience and asks Dentsu's sports team for help working out which companies should plan and run each one. The contracts will go out to bid.",
+      "evidence": [
+        {
+          "id": "e-obayashi",
+          "date": "2017-12-19",
+          "kind": "event",
+          "headline": "Japan's biggest builders raided over rigged maglev bids",
+          "body": "Prosecutors and the Fair Trade Commission searched Japan's four biggest contractors over tenders for the Tokyo-Osaka maglev line. Obayashi admitted it had colluded with the other three, which under the commission's leniency rules exempts it from a fine.",
+          "sources": ["obayashi-2017"]
+        },
+        {
+          "id": "e-labour-recall",
+          "date": "2017-10-06",
+          "kind": "event",
+          "headline": "The judge's view of Dentsu's culture",
+          "body": "Four months earlier, the court that fined Dentsu said the company 'did not implement drastic measures' even after earlier warnings over working hours.",
+          "sources": ["jt-labour-2017"]
+        },
+        {
+          "id": "e-record-recall",
+          "date": "2017-09-14",
+          "kind": "financial",
+          "headline": "The committee depends on Dentsu",
+          "body": "With 43 sponsors signed and three times the planned money raised, Dentsu is the committee's most important outside partner, and it also competes for Games work.",
+          "sources": ["sb-2017"]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "jftc",
+          "date": "2017-12-19",
+          "change": "Is going after bid-rigging on big national projects, and rewarding firms that confess first.",
+          "sources": ["obayashi-2017"]
+        }
+      ],
+      "decisionId": "d2"
+    },
+    {
+      "id": "cp4",
+      "date": "2023-02-28",
+      "title": "Charged",
+      "summary": "The Games are over. A bribery probe into the committee has spread into how Games contracts were handed out, and prosecutors have now charged Dentsu.",
+      "evidence": [
+        {
+          "id": "e-arrest",
+          "date": "2022-08-17",
+          "kind": "event",
+          "headline": "Ex-board member arrested on bribery suspicion",
+          "body": "Prosecutors arrested Haruyuki Takahashi, the former Dentsu executive who sat on the committee's board, on suspicion of taking ¥51 million from a sponsor. He denied wrongdoing and said the money was for consulting.",
+          "stat": { "value": "¥51M", "label": "alleged payments from one sponsor" },
+          "sources": ["nbc-2022"]
+        },
+        {
+          "id": "e-indict",
+          "date": "2023-02-28",
+          "kind": "event",
+          "headline": "Dentsu and five other firms charged with bid-rigging",
+          "body": "Prosecutors charged Dentsu Group and five other companies, including Hakuhodo, Tokyu Agency and Cerespo, plus seven people, among them a committee official and a former Dentsu sports executive, with breaking the antimonopoly law over Games contracts.",
+          "sources": ["espn-2023"]
+        },
+        {
+          "id": "e-maglev-ruling",
+          "date": "2018-10-23",
+          "kind": "event",
+          "headline": "How the maglev case ended for the firms that confessed",
+          "body": "In the maglev case, Obayashi and Shimizu reported to the Fair Trade Commission and pleaded guilty. A court fined them ¥200 million and ¥180 million, and said Obayashi's liability was 'nonetheless grave'. Kajima and Taisei denied the charges.",
+          "sources": ["jt-maglev-2018"]
+        }
+      ],
+      "stakeholderUpdates": [
+        {
+          "stakeholderId": "rivals",
+          "date": "2023-02-28",
+          "change": "Five of them are charged alongside Dentsu.",
+          "sources": ["espn-2023"]
+        }
+      ],
+      "decisionId": "d3"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "checkpointId": "cp1",
+      "question": "Demand for sponsorship is huge. How strictly should Dentsu keep the one-sponsor-per-category rule?",
+      "options": [
+        {
+          "id": "d1-a",
+          "label": "Strict: one sponsor per category",
+          "detail": "Keep full exclusivity everywhere so each deal is worth the most, even if that leaves some willing buyers out.",
+          "supports": ["e-appoint"],
+          "contradicts": ["e-banks"],
+          "outcomeScore": 45
+        },
+        {
+          "id": "d1-b",
+          "label": "Allow pairs where demand is huge",
+          "detail": "Agree with the IOC to let two rivals share a category, as with the banks, when both want in and both will pay.",
+          "supports": ["e-banks", "e-appoint"],
+          "contradicts": [],
+          "outcomeScore": 80,
+          "actual": true
+        },
+        {
+          "id": "d1-c",
+          "label": "Sell to everyone who will pay",
+          "detail": "Drop exclusivity as a rule and sign as many sponsors as possible in every category.",
+          "supports": ["e-banks"],
+          "contradicts": ["e-appoint"],
+          "outcomeScore": 30
+        }
+      ],
+      "keyEvidence": ["e-banks", "e-appoint"],
+      "incentives": [
+        {
+          "stakeholderId": "dentsu",
+          "byOption": { "d1-a": "neutral", "d1-b": "benefits", "d1-c": "benefits" },
+          "alsoAccept": { "d1-c": ["neutral"] }
+        },
+        {
+          "stakeholderId": "committee",
+          "byOption": { "d1-a": "neutral", "d1-b": "benefits", "d1-c": "benefits" },
+          "alsoAccept": { "d1-c": ["neutral"] }
+        },
+        {
+          "stakeholderId": "sponsors",
+          "byOption": { "d1-a": "benefits", "d1-b": "neutral", "d1-c": "loses" },
+          "alsoAccept": { "d1-b": ["loses", "benefits"] },
+          "note": "Shared categories let more companies in, but each one's exclusivity is worth less."
+        }
+      ],
+      "modelSoWhat": "Bend the rule where demand clearly exceeds supply and the IOC agrees, but keep exclusivity as the default. That is how you raise record money without cheapening the product."
+    },
+    {
+      "id": "d2",
+      "checkpointId": "cp3",
+      "question": "The committee asks Dentsu to help decide which firms should get each test-event contract before the bids. What do you do?",
+      "options": [
+        {
+          "id": "d2-a",
+          "label": "Draw up who should win each bid",
+          "detail": "Work with the committee official to match firms to events in advance, and make sure only the chosen firm bids for each.",
+          "supports": ["e-record-recall"],
+          "contradicts": ["e-obayashi", "e-labour-recall"],
+          "outcomeScore": 5,
+          "actual": true
+        },
+        {
+          "id": "d2-b",
+          "label": "Advise on the process, not winners",
+          "detail": "Help the committee write clear specs and run open tenders, but stay out of who wins anything Dentsu might bid on.",
+          "supports": ["e-obayashi"],
+          "contradicts": ["e-record-recall"],
+          "outcomeScore": 90
+        },
+        {
+          "id": "d2-c",
+          "label": "Bid only, give no help",
+          "detail": "Decline to advise on test events at all, and compete for the contracts like anyone else.",
+          "supports": ["e-obayashi", "e-labour-recall"],
+          "contradicts": ["e-record-recall"],
+          "outcomeScore": 75
+        },
+        {
+          "id": "d2-d",
+          "label": "Step out of test events",
+          "detail": "Help the committee, but don't bid for any test-event or venue work, so there is no conflict.",
+          "supports": ["e-obayashi"],
+          "contradicts": ["e-record-recall"],
+          "outcomeScore": 80
+        }
+      ],
+      "keyEvidence": ["e-obayashi", "e-record-recall"],
+      "incentives": [
+        {
+          "stakeholderId": "dentsu",
+          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "neutral", "d2-d": "neutral" },
+          "alsoAccept": { "d2-a": ["benefits"], "d2-d": ["loses"] },
+          "note": "Choosing winners looks like a quick way to secure work. It became a criminal conviction."
+        },
+        {
+          "stakeholderId": "committee",
+          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "neutral", "d2-d": "benefits" },
+          "alsoAccept": { "d2-a": ["benefits"], "d2-c": ["loses"] }
+        },
+        {
+          "stakeholderId": "rivals",
+          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "benefits", "d2-d": "benefits" },
+          "alsoAccept": { "d2-a": ["benefits"] },
+          "note": "Firms picked in advance gained work. Everyone else lost the chance to compete."
+        },
+        {
+          "stakeholderId": "jftc",
+          "byOption": { "d2-a": "loses", "d2-b": "benefits", "d2-c": "benefits", "d2-d": "benefits" }
+        }
+      ],
+      "modelSoWhat": "An agent can help a client buy well, or compete for the work, but not both. Advise on the process and stay out of choosing winners for contracts you want."
+    },
+    {
+      "id": "d3",
+      "checkpointId": "cp4",
+      "question": "Dentsu has been charged with rigging Games contracts. How should it respond?",
+      "options": [
+        {
+          "id": "d3-a",
+          "label": "Admit it all and cooperate",
+          "detail": "Plead guilty to every charge, accept the penalties and publish a full account of what went wrong.",
+          "supports": ["e-indict", "e-maglev-ruling"],
+          "contradicts": [],
+          "outcomeScore": 70
+        },
+        {
+          "id": "d3-b",
+          "label": "Admit some, fight the rest",
+          "detail": "Admit rigging the test-event planning contracts, deny the larger charge about running the Games, and appeal if it loses.",
+          "supports": ["e-maglev-ruling"],
+          "contradicts": ["e-indict"],
+          "outcomeScore": 35,
+          "actual": true
+        },
+        {
+          "id": "d3-c",
+          "label": "Deny everything",
+          "detail": "Plead not guilty on all charges and argue the committee was in charge of every contract.",
+          "supports": ["e-arrest"],
+          "contradicts": ["e-indict", "e-maglev-ruling"],
+          "outcomeScore": 15
+        }
+      ],
+      "keyEvidence": ["e-indict", "e-maglev-ruling"],
+      "incentives": [
+        {
+          "stakeholderId": "dentsu",
+          "byOption": { "d3-a": "benefits", "d3-b": "neutral", "d3-c": "loses" },
+          "alsoAccept": { "d3-a": ["neutral"], "d3-b": ["loses"] },
+          "note": "Fighting keeps the larger claim open but drags the case through every court."
+        },
+        {
+          "stakeholderId": "jftc",
+          "byOption": { "d3-a": "benefits", "d3-b": "neutral", "d3-c": "loses" }
+        },
+        {
+          "stakeholderId": "rivals",
+          "byOption": { "d3-a": "neutral", "d3-b": "neutral", "d3-c": "neutral" }
+        }
+      ],
+      "modelSoWhat": "When the core facts are clear, a full admission ends the story faster. Fighting the bigger charge only pays off if the evidence is really on your side."
+    }
+  ],
+  "rewind": {
+    "decisionsRevealed": [
+      {
+        "decisionId": "d1",
+        "whatHappened": "Tokyo bent the rule where demand was strongest. Two banks shared 'Banking' from April 2015, and by September 2017 Tokyo had 43 domestic deals worth $2.8bn, about three times its original budget and a record for a summer Games.",
+        "incentives": "More sponsors meant more money for the committee and more commission work for its agent. Sponsors accepted sharing to get in at all.",
+        "sources": ["dentsuho-2015", "sb-2017"]
+      },
+      {
+        "decisionId": "d2",
+        "whatHappened": "According to the indictment, between February and July 2018 a Dentsu sports executive and a committee official decided in advance which firms would win contracts to plan test events and manage venues, and arranged for only those firms to bid. Courts found Dentsu guilty.",
+        "incentives": "Helping an overstretched client pick suppliers felt like service, and it kept work with Dentsu and a few allies. It cost rivals a fair chance and turned into the agency's biggest legal problem.",
+        "sources": ["jt-ruling-2025", "dentsu-2025"]
+      },
+      {
+        "decisionId": "d3",
+        "whatHappened": "Dentsu admitted rigging the test-event planning contracts but denied the wider charges about running the Games. It lost at every level: the district court fined it ¥300 million, the Tokyo High Court upheld that, and the Supreme Court made it final in December 2025. It also sued to overturn the Fair Trade Commission's separate orders.",
+        "incentives": "Contesting the larger charge protected Dentsu's position on the bigger contracts, but kept the case in the news for nearly three more years.",
+        "sources": ["sportcal-2025", "dentsu-2025", "jiji-2025"]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2025-01-30",
+        "title": "Guilty",
+        "body": "The Tokyo District Court fined Dentsu Group ¥300 million and gave former sports executive Koji Henmi two years in prison, suspended for four years. Dentsu said the ruling differed significantly from its claims and appealed.",
+        "stat": { "value": "¥300M", "label": "criminal fine" },
+        "sources": ["jt-ruling-2025", "sportcal-2025"]
+      },
+      {
+        "date": "2025-06-23",
+        "title": "The regulator's orders",
+        "body": "The Fair Trade Commission ordered Dentsu Group and Dentsu Inc. to pay surcharges of about ¥921 million between them. Dentsu acknowledged the test-event planning violations but sued to overturn the orders.",
+        "stat": { "value": "¥921M", "label": "surcharges on two Dentsu companies" },
+        "sources": ["dentsu-2025"]
+      },
+      {
+        "date": "2025-12-10",
+        "title": "Final",
+        "body": "Japan's Supreme Court upheld the ¥300 million fine and Henmi's suspended sentence, ending the criminal case.",
+        "sources": ["jiji-2025"]
+      }
+    ],
+    "missedSignals": [
+      {
+        "evidenceId": "e-obayashi",
+        "text": "Months before the test-event bids, prosecutors were raiding Japan's biggest builders for exactly this: agreeing winners before a public tender."
+      },
+      {
+        "evidenceId": "e-record-recall",
+        "text": "The more a client depends on you, the more careful you have to be not to run its buying decisions for your own benefit."
+      },
+      {
+        "evidenceId": "e-labour-recall",
+        "text": "A court had just said Dentsu was slow to fix problems even after warnings. That was a reason to set hard rules around the Games work."
+      }
+    ],
+    "lesson": "Being the client's indispensable helper is not a licence to decide who wins its contracts. An agent that also competes for the work has to stay out of choosing winners, or it ends up rigging the market it sells into."
+  },
+  "sources": [
+    {
+      "id": "dentsu-2014",
+      "title": "Dentsu appointed exclusive marketing agency by the Tokyo 2020 Organising Committee",
+      "publisher": "Dentsu (via Dentsu-ho)",
+      "date": "2014-04-17",
+      "type": "primary",
+      "url": "https://dentsu-ho.com/en/articles/1039"
+    },
+    {
+      "id": "ioc-2014",
+      "title": "Tokyo 2020 Executive Board establishes Advisory Meeting",
+      "publisher": "International Olympic Committee",
+      "date": "2014-06-05",
+      "type": "primary",
+      "url": "https://web.archive.org/web/2016/https://www.olympic.org/news/tokyo-2020-executive-board-establishes-advisory-meeting"
+    },
+    {
+      "id": "dentsuho-2015",
+      "title": "Mizuho and Sumitomo Mitsui become Tokyo 2020 Gold Partners",
+      "publisher": "Dentsu-ho",
+      "date": "2015-04-16",
+      "type": "secondary",
+      "url": "https://dentsu-ho.com/en/articles/2433"
+    },
+    {
+      "id": "sb-2017",
+      "title": "Tokyo 2020 sets new benchmark with sponsorship efforts",
+      "publisher": "SportBusiness",
+      "date": "2017-09-14",
+      "type": "secondary",
+      "url": "https://sponsorship.sportbusiness.com/news/tokyo-2020-sets-new-benchmark-with-sponsorship-efforts"
+    },
+    {
+      "id": "jt-labour-2017",
+      "title": "Court orders Dentsu to pay $4,400 fine over illegal working hours that led to suicide of 24-year-old recruit",
+      "publisher": "The Japan Times (Kyodo)",
+      "date": "2017-10-06",
+      "type": "secondary",
+      "url": "https://www.japantimes.co.jp/news/2017/10/06/national/crime-legal/court-orders-dentsu-pay-4400-fine-illegal-working-hours-led-suicide-24-year-old-recruit/"
+    },
+    {
+      "id": "obayashi-2017",
+      "title": "Major contractor Obayashi admits antitrust violation over maglev bid",
+      "publisher": "The Japan Times",
+      "date": "2017-12-19",
+      "type": "secondary",
+      "url": "https://www.japantimes.co.jp/news/2017/12/19/national/crime-legal/major-contractor-obayashi-admits-antitrust-violation-maglev-bid/"
+    },
+    {
+      "id": "jt-maglev-2018",
+      "title": "Court fines two contractors over maglev project bid rigging",
+      "publisher": "The Japan Times (Kyodo)",
+      "date": "2018-10-23",
+      "type": "secondary",
+      "url": "https://www.japantimes.co.jp/news/2018/10/23/national/crime-legal/court-fines-two-contractors-maglev-project-bid-rigging/"
+    },
+    {
+      "id": "nbc-2022",
+      "title": "Japan makes arrests on bribery suspicions in Tokyo Olympics",
+      "publisher": "Associated Press, via NBC Sports",
+      "date": "2022-08-17",
+      "type": "secondary",
+      "url": "https://www.nbcsports.com/olympics/news/tokyo-olympics-dentsu-bribery-arrests-japan"
+    },
+    {
+      "id": "espn-2023",
+      "title": "Companies charged as part of Tokyo Olympic bid-rigging scandal",
+      "publisher": "Associated Press, via ESPN",
+      "date": "2023-02-28",
+      "type": "secondary",
+      "url": "https://www.espn.com/olympics/story/_/id/35753119"
+    },
+    {
+      "id": "jt-ruling-2025",
+      "title": "Dentsu Group ordered to pay ¥300 million over Tokyo Games bid-rigging",
+      "publisher": "The Japan Times",
+      "date": "2025-01-30",
+      "type": "secondary",
+      "url": "https://www.japantimes.co.jp/news/2025/01/30/japan/crime-legal/dentsu-fine/"
+    },
+    {
+      "id": "sportcal-2025",
+      "title": "Dentsu fined but will appeal over Tokyo 2020 bid rigging charges",
+      "publisher": "Sportcal",
+      "date": "2025-01-30",
+      "type": "secondary",
+      "url": "https://www.sportcal.com/news/dentsu-fined-but-will-appeal-over-tokyo-2020-bid-rigging-charges/"
+    },
+    {
+      "id": "dentsu-2025",
+      "title": "Receipt of Cease and Desist Orders from the Japan Fair Trade Commission and Filing of Lawsuit for Revocation",
+      "publisher": "Dentsu Group",
+      "date": "2025-06-23",
+      "type": "primary",
+      "url": "https://www.group.dentsu.com/en/news/release/001490.html"
+    },
+    {
+      "id": "jiji-2025",
+      "title": "Fines for Dentsu Group over Tokyo Games bid-rigging finalized",
+      "publisher": "Jiji Press, via Adnkronos",
+      "date": "2025-12-10",
+      "type": "secondary",
+      "url": "https://english.adnkronos.com/2025/12/10/fines-for-dentsu-group-over-tokyo-games-bid-rigging-finalized/"
+    }
+  ]
+}

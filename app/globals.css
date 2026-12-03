@@ -376,10 +376,42 @@ html[data-intro='reveal'] .site-header { animation: intro-header 900ms cubic-bez
   transform-origin: 0 0;
 }
 .buddy-pointer path {
-  fill: var(--benefits);
-  stroke: var(--bg);
-  stroke-width: 1.4;
   stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.buddy-rim {
+  fill: var(--bg);
+  stroke: var(--bg);
+  stroke-width: 5.2;
+}
+.buddy-body {
+  fill: var(--benefits);
+  stroke: var(--benefits);
+  stroke-width: 2.6;
+}
+.buddy-typed {
+  display: grid;
+}
+.buddy-typed > * {
+  grid-area: 1 / 1;
+}
+.buddy-typed-size {
+  visibility: hidden;
+}
+.buddy-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  border-radius: 1px;
+  animation: buddy-caret 0.9s steps(1) infinite;
+}
+@keyframes buddy-caret {
+  50% {
+    opacity: 0;
+  }
 }
 .buddy-pointer {
   filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.25));

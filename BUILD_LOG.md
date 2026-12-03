@@ -242,7 +242,13 @@ Feedback from playing the Fujifilm case: the decision felt complicated, moving b
 - The case passed validation and the no-lookahead check on its first run.
 
 ## Phase 6b: cursor buddy
-- A small green pointer now trails the mouse on desktop, in the site's "wins" green. The idea came from heyclicky's on-screen buddy. The normal cursor stays, and the buddy follows just below and to the right of it on a soft spring.
+- A small green pointer with rounded corners now trails the mouse on desktop, in the site's "wins" green. Its tips type themselves out letter by letter. The bubble takes its full size straight away, so it doesn't grow while typing. The idea came from heyclicky's on-screen buddy. The normal cursor stays, and the buddy follows just below and to the right of it on a soft spring.
 - It speaks up in a speech bubble. Point at the McKinsey case in the library and it says Dentsu and Tokyo 2020 is the next Advisor's Dilemma. Open the McKinsey case and it says the same once, for about five seconds. The tips live in `lib/buddy.ts`, keyed by case.
 - Near the right or bottom edge the bubble flips so it stays on screen. It only appears with a real mouse (no phones or tablets) and is hidden during the home intro and in forced-colours mode. Reduced motion drops the trailing spring. Screen readers get the same tip as hidden text on the case page.
 - A snag while testing: the dev server kept serving an old copy of the stylesheet, so the new styles seemed missing. Clearing the `.next` dev cache fixed it.
+
+## Phase 6c: Dentsu and Tokyo 2020 (bonus case)
+
+- Added `content/cases/dentsu-tokyo2020.json`: 4 checkpoints, 3 decisions (how to sell sponsorships, how to help with test-event contracts, how to answer the charges), 13 dated sources.
+- Only people convicted are named as having rigged bids. Takahashi's bribery case is described as an arrest he denies.
+- The buddy now points McKinsey players to Dentsu and Dentsu players back to McKinsey.
