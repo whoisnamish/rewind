@@ -28,6 +28,10 @@ export default function Home() {
           <span className="hero-gradient">Then rewind the tape.</span>
         </h1>
 
+        <p className="rise hero-explain mx-auto mt-6 max-w-2xl text-label" style={{ ['--i' as string]: 2 }}>
+          Rewind drops you into a real business decision from history, like Blockbuster facing Netflix. You read only what was known at the time, make the call yourself, then see what really happened and how good your reasoning was.
+        </p>
+
         <ul className="rise t-subhead mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-label-2" style={{ ['--i' as string]: 2 }}>
           {FEATURES.map(([label, icon]) => (
             <li key={label} className="inline-flex items-center gap-1.5">
@@ -90,7 +94,7 @@ export default function Home() {
             <p className="t-subhead mt-1 font-semibold text-label-2">{featured.meta.company}</p>
             <p className="t-callout mt-4 max-w-xl text-label-2">{featured.meta.hook}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {[featured.meta.region, featured.meta.difficulty, `~${featured.meta.estimatedMinutes} min`].map((t) => (
+              {[featured.meta.region, featured.meta.difficulty.charAt(0).toUpperCase() + featured.meta.difficulty.slice(1), `~${featured.meta.estimatedMinutes} min`].map((t) => (
                 <li key={t} className="t-footnote rounded-full bg-surface-2 px-3 py-1 font-semibold text-label-2 capitalize">{t}</li>
               ))}
             </ul>

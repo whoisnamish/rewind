@@ -51,3 +51,8 @@ export function formatDate(d: string, style: 'long' | 'short' | 'month' = 'long'
   if (style === 'month' || !day) return `${(style === 'short' ? SHORT : MONTHS)[m - 1]} ${y}`;
   return style === 'short' ? `${SHORT[m - 1]} ${day}, ${y}` : `${MONTHS[m - 1]} ${day}, ${y}`;
 }
+
+/** Sentence-case a label for display: 'intermediate' -> 'Intermediate'. */
+export function cap(s: string): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}

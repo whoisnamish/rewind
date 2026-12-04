@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Case } from '@/lib/schema/case';
-import { evidenceUpTo, formatDate, stakeholdersAt } from '@/lib/player/visibility';
+import { evidenceUpTo, cap, formatDate, stakeholdersAt } from '@/lib/player/visibility';
 import { clearProgress, getProgress, saveProgress, storageAvailable, type CaseProgress, type SpoilerAnswer } from '@/lib/storage/store';
 import type { DecisionAnswer } from '@/lib/scoring/types';
 import { Lockup } from '@/components/site/Logo';
@@ -16,6 +16,7 @@ import { teaserOf } from '@/lib/content/teaser';
 import { StoryView } from './StoryView';
 import { DecisionFlow, emptyDraft } from './DecisionFlow';
 import { RewindReveal } from './RewindReveal';
+import { Verdict } from './Verdict';
 import { Debrief } from './Debrief';
 import { buddyHint } from '@/lib/buddy';
 import { Guide } from '@/components/site/Guide';
@@ -30,7 +31,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
   const [p, setP] = useState<CaseProgress | null>(null);
   const [viewing, setViewing] = useState(0);
   const [jump, setJump] = useState(0);
-  const [stage, setStage] = useState<'brief' | 'play' | 'rewind' | 'debrief'>('brief');
+  const [stage, setStage] = useState<'brief' | 'play' | 'verdict' | 'rewind' | 'debrief'>('brief');
   const [tab, setTab] = useState<Tab>('evidence');
   const [canSave, setCanSave] = useState(true);
   const reduce = useReducedMotion();
@@ -97,7 +98,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     haptic(isLast ? 'success' : 'select');
     if (isLast) {
       update({ ...p, finished: true, draft: undefined });
-      setStage('rewind');
+      setStage('verdict');
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       return;
     }
@@ -123,6 +124,8 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     setStage('brief');
     window.scrollTo({ top: 0 });
   };
+
+  if (stage === 'verdict') return <Verdict c={c} answers={p.answers} onDone={() => { setStage('rewind'); window.scrollTo({ top: 0 }); }} />;
 
   if (stage === 'rewind')
     return (
@@ -320,7 +323,7 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
         <Guide target="#spoiler-h" delay={1200} once={`spoiler-${c.id}`} text={`Quick check before you step into ${c.meta.company.split(",")[0]}. Your answer only tags your record.`} />
       )}
       <p className="t-footnote mt-3 text-label-2">
-        {c.meta.era} · {c.meta.region} · {c.meta.difficulty} · about {c.meta.estimatedMinutes} minutes
+        {c.meta.era} · {c.meta.region} · {cap(c.meta.difficulty)} · about {c.meta.estimatedMinutes} minutes
       </p>
 
       {startVideo && (

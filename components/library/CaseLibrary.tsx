@@ -91,7 +91,7 @@ function Filter({ label, value, options, onChange }: { label: string; value: str
       <label htmlFor={id} className="t-footnote block font-semibold text-label-2">{label}</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="t-subhead mt-1 min-h-10 rounded-xl border border-separator bg-surface px-3 capitalize">
         {options.map((o) => (
-          <option key={o} value={o}>{o}</option>
+          <option key={o} value={o}>{o.charAt(0).toUpperCase() + o.slice(1)}</option>
         ))}
       </select>
     </div>

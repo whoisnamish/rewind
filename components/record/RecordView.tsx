@@ -101,7 +101,7 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
       </dl>
 
       <p className="t-callout mt-6 text-label-2">
-        Overall you sit in <strong className="text-label">{QUADRANT_COPY[overall].title.toLowerCase()}</strong>: {QUADRANT_COPY[overall].headline.toLowerCase()}
+        Overall you sit in <strong className="text-label">{QUADRANT_COPY[overall].title}</strong>. {QUADRANT_COPY[overall].headline}
       </p>
 
       <Section title="Decision quality vs outcome, over time" sub="If the two lines move apart, you are learning to separate process from luck.">
@@ -177,18 +177,18 @@ function RecordControls({
 }) {
   if (!hasData) return null;
   return (
-    <section aria-label="Reset" className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-separator p-4">
+    <section aria-label="Reset" className="mt-8 flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-5 lg:flex-row lg:items-center">
       {inProgress.length > 0 && (
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <span className="t-subhead font-semibold">In progress:</span>
           {inProgress.map((c) => (
-            <span key={c.id} className="t-subhead inline-flex items-center gap-1 rounded-full bg-surface-2 py-1 pr-1 pl-3">
-              <Link href={`/cases/${c.id}`} className="text-accent underline-offset-2 hover:underline">{c.title}</Link>
+            <span key={c.id} className="t-subhead inline-flex max-w-full items-center gap-1 rounded-full bg-surface-2 py-1 pr-1 pl-3">
+              <Link href={`/cases/${c.id}`} className="truncate text-accent underline-offset-2 hover:underline">{c.title}</Link>
               <button
                 type="button"
                 onClick={() => clearProgress(c.id)}
                 aria-label={`Restart ${c.title} from the beginning`}
-                className="pressable min-h-9 rounded-full px-3 font-semibold text-label-2 hover:text-label"
+                className="pressable min-h-9 shrink-0 rounded-full px-3 font-semibold text-label-2 hover:text-label"
               >
                 Restart
               </button>
@@ -196,10 +196,10 @@ function RecordControls({
           ))}
         </div>
       )}
-      <div className="ml-auto flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:ml-auto lg:justify-end">
         {confirming ? (
           <>
-            <span className="t-subhead">Delete every score and case in progress? This can&apos;t be undone.</span>
+            <p className="t-subhead w-full sm:w-auto lg:max-w-xs">Delete every score and case in progress? This can&apos;t be undone.</p>
             <button type="button" onClick={() => { resetAll(); setConfirming(false); }} className="pressable t-subhead min-h-11 rounded-full bg-loses px-5 font-semibold text-bg">
               Yes, reset everything
             </button>
