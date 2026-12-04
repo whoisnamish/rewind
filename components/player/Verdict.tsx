@@ -148,7 +148,7 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
   // The report: each line starts once the one before it has finished typing.
   const starts = useMemo(() => {
     const out: number[] = [];
-    for (const l of report) out.push(out.length ? out[out.length - 1] + (reduce ? 0.5 : report[out.length - 1].text.split(' ').length * 0.06 + 0.7) : 0.3);
+    for (let k = 0; k < report.length; k++) out.push(out.length ? out[out.length - 1] + (reduce ? 0.5 : report[out.length - 1].text.split(' ').length * 0.06 + 0.7) : 0.3);
     return out;
   }, [report, reduce]);
   const reportMs = ((starts.at(-1) ?? 0) + 1.2) * 1000;
