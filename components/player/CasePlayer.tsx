@@ -1,11 +1,14 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Case } from '@/lib/schema/case';
 import { evidenceUpTo, formatDate, stakeholdersAt } from '@/lib/player/visibility';
 import { clearProgress, getProgress, saveProgress, storageAvailable, type CaseProgress, type SpoilerAnswer } from '@/lib/storage/store';
 import type { DecisionAnswer } from '@/lib/scoring/types';
+import { Lockup } from '@/components/site/Logo';
 import { TimelineScrubber } from './TimelineScrubber';
 import { IconTile } from '@/components/visual/Icon';
 import { CheckpointLine } from '@/components/visual/CaseVisual';
@@ -173,10 +176,14 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
         </p>
       )}
       <div className="chrome sticky top-16 z-30 -mx-4 border-b border-separator px-4 pt-4 pb-1 sm:-mx-6 sm:px-6">
-        <div className="mb-3 flex items-baseline justify-between gap-3">
-          <p className="t-footnote truncate text-label-2">
-            <span className="font-semibold text-label">{c.meta.title}</span> · {c.meta.company}
-          </p>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="t-footnote flex min-w-0 items-center gap-2 text-label-2">
+            <Link href="/" aria-label="Rewind home" className="pressable shrink-0 self-center rounded-lg">
+              <Lockup />
+            </Link>
+            <span className="text-separator" aria-hidden="true">|</span>
+            <span className="truncate"><span className="font-semibold text-label">{c.meta.title}</span> · {c.meta.company}</span>
+          </div>
           <div className="flex shrink-0 items-center gap-2">
             <p className="t-footnote tabular text-label-2">
               Checkpoint {p.reached + 1} of {c.checkpoints.length}

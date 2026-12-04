@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { load, resetAll, storageAvailable, subscribe, type StoreData } from '@/lib/storage/store';
+import { clearProgress, load, resetAll, storageAvailable, subscribe, type StoreData } from '@/lib/storage/store';
 import { calibrationSummary, quadrant } from '@/lib/scoring/score';
 import { QUADRANT_COPY } from '@/components/charts/QuadrantChart';
 import { CalibrationChart, SpoilerChart, TrendChart, type CalibrationBucket } from '@/components/charts/RecordCharts';
@@ -28,6 +28,13 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
 
   if (results.length === 0) {
     return (
+      <>
+      <RecordControls
+        inProgress={inProgress.map((p) => ({ id: p.caseId, title: titles[p.caseId] ?? p.caseId }))}
+        hasData={results.length > 0 || inProgress.length > 0}
+        confirming={confirming}
+        setConfirming={setConfirming}
+      />
       <div className="card mt-10 p-8 text-center">
         {!canSave && <StorageNote />}
         <p className="t-title-3">No finished cases yet</p>
@@ -38,6 +45,7 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
           {inProgress[0] ? `Resume ${titles[inProgress[0].caseId] ?? 'your case'}` : 'Pick a case'}
         </Link>
       </div>
+      </>
     );
   }
 
@@ -74,6 +82,12 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
   return (
     <>
       {!canSave && <StorageNote />}
+      <RecordControls
+        inProgress={inProgress.map((p) => ({ id: p.caseId, title: titles[p.caseId] ?? p.caseId }))}
+        hasData={results.length > 0 || inProgress.length > 0}
+        confirming={confirming}
+        setConfirming={setConfirming}
+      />
 
       <dl className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Cases finished" value={String(results.length)} />
@@ -114,24 +128,6 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
         </ul>
       </Section>
 
-      <section className="mt-16 rounded-3xl border border-separator p-6">
-        <h2 className="t-headline">Reset my record</h2>
-        <p className="t-subhead mt-1 text-label-2">Deletes every score and every case in progress from this browser. This can&apos;t be undone.</p>
-        {confirming ? (
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => { resetAll(); setConfirming(false); }} className="pressable t-subhead min-h-11 rounded-full bg-loses px-5 font-semibold text-bg">
-              Yes, delete everything
-            </button>
-            <button type="button" onClick={() => setConfirming(false)} className="pressable t-subhead min-h-11 rounded-full bg-surface-2 px-5 font-semibold">
-              Cancel
-            </button>
-          </div>
-        ) : (
-          <button type="button" onClick={() => setConfirming(true)} className="pressable t-subhead mt-4 min-h-11 rounded-full bg-loses-soft px-5 font-semibold text-loses">
-            Reset record
-          </button>
-        )}
-      </section>
     </>
   );
 }
@@ -164,5 +160,59 @@ function StorageNote() {
     <p role="status" className="t-subhead mt-8 rounded-2xl bg-accent-soft p-4 text-label">
       Your browser is blocking local storage (private mode does this), so scores only last until you close the tab.
     </p>
+  );
+}
+
+/** Restart one case in progress, or wipe the whole record. Sits at the top so it is easy to find. */
+function RecordControls({
+  inProgress,
+  hasData,
+  confirming,
+  setConfirming,
+}: {
+  inProgress: { id: string; title: string }[];
+  hasData: boolean;
+  confirming: boolean;
+  setConfirming: (v: boolean) => void;
+}) {
+  if (!hasData) return null;
+  return (
+    <section aria-label="Reset" className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-separator p-4">
+      {inProgress.length > 0 && (
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <span className="t-subhead font-semibold">In progress:</span>
+          {inProgress.map((c) => (
+            <span key={c.id} className="t-subhead inline-flex items-center gap-1 rounded-full bg-surface-2 py-1 pr-1 pl-3">
+              <Link href={`/cases/${c.id}`} className="text-accent underline-offset-2 hover:underline">{c.title}</Link>
+              <button
+                type="button"
+                onClick={() => clearProgress(c.id)}
+                aria-label={`Restart ${c.title} from the beginning`}
+                className="pressable min-h-9 rounded-full px-3 font-semibold text-label-2 hover:text-label"
+              >
+                Restart
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="ml-auto flex flex-wrap items-center gap-2">
+        {confirming ? (
+          <>
+            <span className="t-subhead">Delete every score and case in progress? This can&apos;t be undone.</span>
+            <button type="button" onClick={() => { resetAll(); setConfirming(false); }} className="pressable t-subhead min-h-11 rounded-full bg-loses px-5 font-semibold text-bg">
+              Yes, reset everything
+            </button>
+            <button type="button" onClick={() => setConfirming(false)} className="pressable t-subhead min-h-11 rounded-full bg-surface-2 px-5 font-semibold">
+              Cancel
+            </button>
+          </>
+        ) : (
+          <button type="button" onClick={() => setConfirming(true)} className="pressable t-subhead min-h-11 rounded-full bg-loses-soft px-5 font-semibold text-loses">
+            Reset all cases
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
