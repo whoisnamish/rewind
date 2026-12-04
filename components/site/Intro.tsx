@@ -1,6 +1,6 @@
 'use client';
 
-import { animate, type AnimationSequence } from 'motion/react';
+import { AnimatePresence, animate, motion, type AnimationSequence } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND, MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
 
@@ -8,6 +8,8 @@ import { BRAND, MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
  * First-visit intro on the home page. One continuous sequence:
  *   1. on black, the six arrows of the mark draw themselves, fill, and the tile settles in behind them
  *   2. "Rewind" tracks in below, and the full logo holds for a beat
+ *   2b. first visit only: the logo steps back and three big pages explain Rewind on the same black screen;
+ *       each page holds five seconds and moves on by itself, then the logo comes back
  *   3. the tile dissolves, so the home page shows through the hexagon at the centre of the ring,
  *      then the ring zooms past the edges of the screen and the hero rises in behind it.
  *
@@ -33,8 +35,26 @@ const HOLE_APOTHEM = HOLE_R * Math.cos(Math.PI / 6);
 // centred on the tile so its box centre (motion scales SVG around fill-box centre) is the logo's centre.
 const CURTAIN = `M-600 -600H648V648H-600Z M${HOLE.join(' L')}Z`;
 
+// First-visit welcome, told on the intro's black screen before the zoom into the site.
+export const WELCOME_KEY = 'rewind:welcomed';
+const SLIDE_MS = 5000;
+const SLIDES = [
+  { big: 'Welcome to Rewind.', small: '' },
+  {
+    big: 'Step into real business decisions from history.',
+    small: 'Like Blockbuster facing Netflix, or Fujifilm watching film disappear. Every fact is real and dated.',
+  },
+  {
+    big: 'You only see what they knew then.',
+    small: 'Read the story, make the call yourself, then we rewind the tape and show you what really happened.',
+  },
+  { big: 'Ready to jump into the adventure?', small: '' },
+];
+
 export function Intro() {
   const [active, setActive] = useState(true);
+  const [slide, setSlide] = useState(-1);
+  const welcomeDone = useRef<(() => void) | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
 
@@ -77,6 +97,19 @@ export function Intro() {
       setActive(false);
     };
 
+    // Any interaction skips ahead. During the build-up that means jumping to the end of the current
+    // step; the reveal itself is short enough to let finish.
+    let skipping = false;
+    const onInteract = () => {
+      if (skipping) return;
+      skipping = true;
+      skipped = true;
+      skip();
+      timers.push(window.setTimeout(() => (skipping = false), 50));
+    };
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
+    for (const e of events) window.addEventListener(e, onInteract, { passive: true });
+
     async function run() {
       if (reduced) {
         // The finished logo, a short hold, then a plain cross-fade to the page.
@@ -111,6 +144,40 @@ export function Intro() {
       await wait(450); // the hold
       if (stopped) return;
 
+      // 2b: the first-visit welcome, on the same black screen.
+      let seen = true;
+      try {
+        seen = localStorage.getItem(WELCOME_KEY) === '1';
+      } catch {
+        /* storage blocked: skip the welcome */
+      }
+      if (!seen) {
+        for (const e of events) window.removeEventListener(e, onInteract); // taps now turn pages, not skip
+        skipped = false;
+        await play([
+          [q('[data-a="logo"]'), { opacity: 0, scale: 0.94 }, { duration: 0.5, ease: EASE_OUT, at: 0 }],
+          [q('[data-a="word"]'), { opacity: 0, y: -8 }, { duration: 0.4, ease: EASE_OUT, at: 0 }],
+        ]);
+        if (stopped) return;
+        await new Promise<void>((resolve) => {
+          welcomeDone.current = resolve;
+          setSlide(0);
+        });
+        if (stopped) return;
+        try {
+          localStorage.setItem(WELCOME_KEY, '1');
+        } catch {
+          /* ignore */
+        }
+        await play([
+          [q('[data-a="logo"]'), { opacity: 1, scale: 1 }, { duration: 0.6, ease: EASE_OUT, at: 0.15 }],
+          [q('[data-a="word"]'), { opacity: 1, y: 0 }, { duration: 0.5, ease: EASE_OUT, at: 0.25 }],
+        ]);
+        if (stopped) return;
+        await wait(350);
+        if (stopped) return;
+      }
+
       // 3: the page appears through the logo.
       el.style.background = 'transparent'; // the curtain path is black too, so nothing changes on screen
       const box = svg.current!.getBoundingClientRect();
@@ -129,19 +196,6 @@ export function Intro() {
       finish();
     }
 
-    // Any interaction skips ahead. During the build-up that means jumping to the end of the current
-    // step; the reveal itself is short enough to let finish.
-    let skipping = false;
-    const onInteract = () => {
-      if (skipping) return;
-      skipping = true;
-      skipped = true;
-      skip();
-      timers.push(window.setTimeout(() => (skipping = false), 50));
-    };
-    const events = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
-    for (const e of events) window.addEventListener(e, onInteract, { passive: true });
-
     run();
     return () => {
       stopped = true;
@@ -151,10 +205,36 @@ export function Intro() {
     };
   }, []);
 
+  const next = () => {
+    if (slide < SLIDES.length - 1) setSlide(slide + 1);
+    else {
+      setSlide(-1);
+      welcomeDone.current?.();
+    }
+  };
+
+  // Each page holds for five seconds, then moves on by itself.
+  useEffect(() => {
+    if (slide < 0) return;
+    const t = window.setTimeout(() => {
+      if (slide < SLIDES.length - 1) setSlide(slide + 1);
+      else {
+        setSlide(-1);
+        welcomeDone.current?.();
+      }
+    }, SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [slide]);
+
   if (!active) return null;
 
   return (
-    <div ref={root} className="intro" aria-hidden="true">
+    <div ref={root} className="intro" aria-hidden={slide < 0}>
+      <AnimatePresence mode="wait">
+        {slide >= 0 && (
+          <WelcomeSlide key={slide} big={SLIDES[slide].big} small={SLIDES[slide].small} onNext={next} />
+        )}
+      </AnimatePresence>
       <svg ref={svg} className="intro-mark" viewBox="0 0 48 48" overflow="visible">
         <g data-a="zoom" style={{ transformOrigin: 'center' }}>
           <path d={CURTAIN} fill="#000" fillRule="evenodd" />
@@ -188,5 +268,57 @@ export function Intro() {
         ))}
       </p>
     </div>
+  );
+}
+
+/**
+ * One page of the welcome: big white SF Pro text, centred. Words rise in out of a soft blur,
+ * hold, then the whole line lifts away. The parent moves on every few seconds; a tap moves on now.
+ */
+function WelcomeSlide({ big, small, onNext }: { big: string; small: string; onNext: () => void }) {
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const words = big.split(' ');
+  const spring = { type: 'spring' as const, bounce: 0, duration: 0.9 };
+
+  return (
+    <motion.section
+      aria-live="polite"
+      className="welcome"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={
+        reduced
+          ? { opacity: 0, transition: { duration: 0.3 } }
+          : { opacity: 0, y: -24, filter: 'blur(10px)', transition: { duration: 0.6, ease: EASE_IN_OUT } }
+      }
+      onClick={onNext}
+    >
+      <div className="welcome-inner">
+        <h1 className="welcome-big">
+          {words.map((w, i) => (
+            <motion.span
+              key={i}
+              className="inline-block"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: '0.35em', filter: 'blur(12px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={reduced ? { duration: 0.4 } : { ...spring, delay: 0.15 + i * 0.08 }}
+            >
+              {w}
+              {i < words.length - 1 ? '\u00a0' : ''}
+            </motion.span>
+          ))}
+        </h1>
+        {small && (
+          <motion.p
+            className="welcome-small"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={reduced ? { duration: 0.4 } : { ...spring, delay: 0.35 + words.length * 0.08 }}
+          >
+            {small}
+          </motion.p>
+        )}
+      </div>
+    </motion.section>
   );
 }

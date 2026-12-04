@@ -454,7 +454,7 @@ html[data-intro='play'] .buddy {
 
 /* Spotlight mode (components/player/Spotlight.tsx): only the case stays lit. */
 html[data-spotlight='on'] .site-header,
-html[data-spotlight='on'] footer,
+html[data-spotlight='on'] .site-footer,
 html[data-spotlight='on'] .figures {
   display: none;
 }
@@ -518,7 +518,7 @@ html[data-spotlight='on'] .chrome.sticky {
 
 /* Focus while playing a case: the site header and footer step aside. */
 html[data-focus='on'] .site-header,
-html[data-focus='on'] footer {
+html[data-focus='on'] .site-footer {
   display: none;
 }
 html[data-focus='on'] .chrome.sticky {
@@ -563,3 +563,44 @@ body {
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
+
+/* First-visit welcome inside the intro (components/site/Intro.tsx): big centred white SF Pro on black. */
+.welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  cursor: pointer;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+  color: #fff;
+  will-change: transform, opacity, filter;
+}
+.welcome-inner { width: 100%; max-width: 72rem; margin: 0 auto; }
+.welcome-big {
+  font-size: clamp(2.75rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.welcome-small {
+  margin: 2rem auto 0;
+  max-width: 46rem;
+  font-size: clamp(1.25rem, 1.6vw + 0.85rem, 2.125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+/* No scrollbar while the intro and welcome play. */
+html[data-intro='play'],
+html[data-intro='play'] body {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+html[data-intro='play']::-webkit-scrollbar { display: none; }

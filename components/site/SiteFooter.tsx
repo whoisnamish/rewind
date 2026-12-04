@@ -3,7 +3,7 @@ import { SITE } from '@/lib/site';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-separator">
+    <footer className="site-footer mt-24 border-t border-separator">
       <div className="mx-auto grid max-w-[88rem] gap-6 px-4 py-10 sm:px-6 md:grid-cols-[2fr_1fr]">
         <p className="t-footnote max-w-xl text-label-2">
           <strong className="font-semibold text-label">Educational tool.</strong> Rewind is not affiliated with any company featured.

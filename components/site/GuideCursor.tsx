@@ -161,9 +161,9 @@ export function GuideCursor() {
       }, reduced ? 0 : GLIDE.x * 1000);
     };
 
-    // Wait out the home-page intro animation and the first-visit welcome.
+    // Wait out the home-page intro animation (which includes the first-visit welcome).
     const tryBegin = () => {
-      if (document.documentElement.dataset.intro === 'play' || document.documentElement.dataset.welcome === 'open') wait = window.setTimeout(tryBegin, 200);
+      if (document.documentElement.dataset.intro === 'play') wait = window.setTimeout(tryBegin, 200);
       else begin();
     };
     tryBegin();
