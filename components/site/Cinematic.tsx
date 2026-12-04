@@ -37,7 +37,7 @@ function parse(text: string): { w: string; lit: boolean }[] {
   return out;
 }
 
-export type Tone = 'yellow' | 'blue' | 'green' | 'red';
+export type Tone = 'yellow' | 'blue' | 'red';
 
 /** Words of one line, each rising in after the last. Words between *stars* take the tone colour. */
 export function Words({ text, delay = 0, step = 0.08, tone = 'yellow' }: { text: string; delay?: number; step?: number; tone?: Tone }) {

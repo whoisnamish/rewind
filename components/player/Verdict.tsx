@@ -29,14 +29,14 @@ function outlook(score: number): string {
 }
 
 function toneFor(score: number): Tone {
-  if (score >= 75) return 'green';
+  if (score >= 75) return 'blue';
   if (score >= 30) return 'yellow';
   return 'red';
 }
 
 type Line = { text: string; kind?: 'head' | 'dim'; tone?: Tone };
 
-/** The Rewind mark spinning back like a tape, its tile cycling white, yellow and blue. */
+/** The Rewind mark spinning back like a tape, glyph only, cycling white, yellow and blue. */
 function Spinner({ ms, onDone }: { ms: number; onDone: () => void }) {
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -57,28 +57,25 @@ function Spinner({ ms, onDone }: { ms: number; onDone: () => void }) {
         viewBox="0 0 48 48"
         className="h-[min(38vw,38vh)] w-[min(38vw,38vh)]"
         aria-hidden="true"
-        // Counter-clockwise, speeding up and easing off in waves so it never feels mechanical.
-        animate={reduce ? undefined : { rotate: [0, -120, -540, -720, -1260, -1440, -1530] }}
-        transition={{ duration: s, times: [0, 0.14, 0.34, 0.5, 0.72, 0.88, 1], ease: 'easeInOut' }}
+        // A steady counter-clockwise loading spin.
+        animate={reduce ? undefined : { rotate: -360 }}
+        transition={{ duration: 1.1, ease: 'linear', repeat: Infinity }}
       >
-        <motion.rect
-          width="48"
-          height="48"
-          rx="11"
-          animate={{ fill: ['#ffffff', '#ffd23f', '#5ac8fa', '#ffffff', '#ffd23f', '#5ac8fa', '#ffd23f'] }}
+        <motion.g
+          transform={MARK_TRANSFORM}
+          animate={{ fill: ['#ffffff', '#ffd23f', '#5ac8fa', '#ffffff', '#ffd23f', '#5ac8fa', '#ffffff'] }}
           transition={{ duration: s, ease: 'easeInOut' }}
-        />
-        <g transform={MARK_TRANSFORM} fill="#000">
+        >
           {MARK_PATHS.map((d) => (
             <path key={d} d={d} />
           ))}
-        </g>
+        </motion.g>
       </motion.svg>
     </motion.section>
   );
 }
 
-const CONFETTI = ['#ffd23f', '#5ac8fa', '#30d158', '#ffffff'];
+const CONFETTI = ['#ffd23f', '#5ac8fa', '#ffffff', '#ffd23f'];
 
 /** A short burst of colour for a good run. Decorative only. */
 function Celebrate({ delay }: { delay: number }) {
@@ -188,7 +185,7 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
             <div className="cine-report" aria-live="polite">
               <div className="space-y-4">
                 {report.map((l, i) => (
-                  <p key={i} className={l.kind === 'head' ? `cine-head pt-4${good ? ' tone-green' : ''}` : l.kind === 'dim' ? 'cine-dim' : ''}>
+                  <p key={i} className={l.kind === 'head' ? 'cine-head pt-4' : l.kind === 'dim' ? 'cine-dim' : ''}>
                     <Words text={l.text} tone={l.tone} delay={starts[i]} step={0.06} />
                   </p>
                 ))}

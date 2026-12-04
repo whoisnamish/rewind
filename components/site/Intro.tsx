@@ -43,7 +43,7 @@ const SLIDES: { text: string; tone: Tone }[] = [
   { text: 'Welcome to *Rewind.*', tone: 'yellow' },
   { text: 'Step into *real business decisions* from history.', tone: 'blue' },
   { text: 'You only see what they *knew then.*', tone: 'yellow' },
-  { text: 'Ready to jump into the *adventure?*', tone: 'green' },
+  { text: 'Ready to jump into the *adventure?*', tone: 'blue' },
 ];
 
 export function Intro() {
