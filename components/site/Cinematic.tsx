@@ -21,16 +21,34 @@ function prefersReduced() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Words of one line, each rising in after the last. */
-export function Words({ text, delay = 0, step = 0.08 }: { text: string; delay?: number; step?: number }) {
+/** Splits a line into words, marking the ones between *stars*. */
+function parse(text: string): { w: string; lit: boolean }[] {
+  const out: { w: string; lit: boolean }[] = [];
+  let on = false;
+  for (const raw of text.split(' ')) {
+    let w = raw;
+    const starts = w.startsWith('*');
+    if (starts) w = w.slice(1);
+    const ends = /\*[^\w]*$/.test(w);
+    if (ends) w = w.replace(/\*([^\w]*)$/, '$1');
+    out.push({ w, lit: on || starts });
+    on = (on || starts) && !ends;
+  }
+  return out;
+}
+
+export type Tone = 'yellow' | 'blue' | 'green' | 'red';
+
+/** Words of one line, each rising in after the last. Words between *stars* take the tone colour. */
+export function Words({ text, delay = 0, step = 0.08, tone = 'yellow' }: { text: string; delay?: number; step?: number; tone?: Tone }) {
   const reduced = prefersReduced();
-  const words = text.split(' ');
+  const words = parse(text);
   return (
     <>
-      {words.map((w, i) => (
+      {words.map(({ w, lit }, i) => (
         <motion.span
           key={i}
-          className="inline-block"
+          className={lit ? `inline-block tone-${tone}` : 'inline-block'}
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: '0.35em', filter: 'blur(12px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={reduced ? { duration: 0.4, delay } : { ...SPRING, delay: delay + i * step }}
@@ -44,7 +62,7 @@ export function Words({ text, delay = 0, step = 0.08 }: { text: string; delay?: 
 }
 
 /** One full-screen page with a single big line. Use inside AnimatePresence with a key. */
-export function BigLine({ text, onNext }: { text: string; onNext?: () => void }) {
+export function BigLine({ text, tone, onNext }: { text: string; tone?: Tone; onNext?: () => void }) {
   const reduced = prefersReduced();
   return (
     <motion.section
@@ -60,7 +78,7 @@ export function BigLine({ text, onNext }: { text: string; onNext?: () => void })
       onClick={onNext}
     >
       <h1 className="cine-big">
-        <Words text={text} delay={0.12} />
+        <Words text={text} tone={tone} delay={0.12} />
       </h1>
     </motion.section>
   );

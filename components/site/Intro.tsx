@@ -3,7 +3,7 @@
 import { AnimatePresence, animate, type AnimationSequence } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND, MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
-import { BigLine, slideMs } from './Cinematic';
+import { BigLine, slideMs, type Tone } from './Cinematic';
 
 /**
  * First-visit intro on the home page. One continuous sequence:
@@ -37,12 +37,13 @@ const HOLE_APOTHEM = HOLE_R * Math.cos(Math.PI / 6);
 const CURTAIN = `M-600 -600H648V648H-600Z M${HOLE.join(' L')}Z`;
 
 // First-visit welcome, told on the intro's black screen before the zoom into the site.
-export const WELCOME_KEY = 'rewind:welcomed';
-const SLIDES = [
-  'Welcome to Rewind.',
-  'Step into real business decisions from history.',
-  'You only see what they knew then.',
-  'Ready to jump into the adventure?',
+/** Bumped to v2 so everyone sees the welcome again once. */
+export const WELCOME_KEY = 'rewind:welcomed:v2';
+const SLIDES: { text: string; tone: Tone }[] = [
+  { text: 'Welcome to *Rewind.*', tone: 'yellow' },
+  { text: 'Step into *real business decisions* from history.', tone: 'blue' },
+  { text: 'You only see what they *knew then.*', tone: 'yellow' },
+  { text: 'Ready to jump into the *adventure?*', tone: 'green' },
 ];
 
 export function Intro() {
@@ -216,7 +217,7 @@ export function Intro() {
         setSlide(-1);
         welcomeDone.current?.();
       }
-    }, slideMs(SLIDES[slide]));
+    }, slideMs(SLIDES[slide].text));
     return () => clearTimeout(t);
   }, [slide]);
 
@@ -226,7 +227,7 @@ export function Intro() {
     <div ref={root} className="intro" aria-hidden={slide < 0}>
       <AnimatePresence mode="wait">
         {slide >= 0 && (
-          <BigLine key={slide} text={SLIDES[slide]} onNext={next} />
+          <BigLine key={slide} text={SLIDES[slide].text} tone={SLIDES[slide].tone} onNext={next} />
         )}
       </AnimatePresence>
       <svg ref={svg} className="intro-mark" viewBox="0 0 48 48" overflow="visible">

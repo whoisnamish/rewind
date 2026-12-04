@@ -1,13 +1,14 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Case } from '@/lib/schema/case';
 import type { DecisionAnswer } from '@/lib/scoring/types';
 import { scoreCase } from '@/lib/scoring/score';
 import { formatDate } from '@/lib/player/visibility';
 import { QUADRANT_COPY } from '@/components/charts/QuadrantChart';
-import { BigLine, Words, slideMs } from '@/components/site/Cinematic';
+import { BigLine, Words, slideMs, type Tone } from '@/components/site/Cinematic';
+import { MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
 
 /**
  * The verdict, in the same cinematic format as the welcome: black screen, big white SF Pro.
@@ -18,7 +19,7 @@ import { BigLine, Words, slideMs } from '@/components/site/Cinematic';
  * debrief uses for outcome match. The screen says it's our model's estimate, not a fact.
  */
 
-const INTRO = ['We evaluated your decisions.', 'Then we played each one forward.', 'Here’s how it would have gone.'];
+const INTRO = ['We evaluated *your decisions.*', 'Then we played each one *forward.*', 'Here’s how it would have *gone.*'];
 
 function outlook(score: number): string {
   if (score >= 75) return 'Most likely it holds up.';
@@ -27,47 +28,131 @@ function outlook(score: number): string {
   return 'More likely than not, it backfires.';
 }
 
-type Line = { text: string; kind?: 'head' | 'dim' };
+function toneFor(score: number): Tone {
+  if (score >= 75) return 'green';
+  if (score >= 30) return 'yellow';
+  return 'red';
+}
+
+type Line = { text: string; kind?: 'head' | 'dim'; tone?: Tone };
+
+/** The Rewind mark spinning back like a tape, its tile cycling white, yellow and blue. */
+function Spinner({ ms, onDone }: { ms: number; onDone: () => void }) {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const t = window.setTimeout(onDone, ms);
+    return () => clearTimeout(t);
+  }, [ms, onDone]);
+  const s = ms / 1000;
+  return (
+    <motion.section
+      className="cine"
+      aria-label="Evaluating your decisions"
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.6, filter: 'blur(12px)', transition: { duration: 0.5 } }}
+      transition={{ type: 'spring', bounce: 0, duration: 0.8 }}
+    >
+      <motion.svg
+        viewBox="0 0 48 48"
+        className="h-[min(38vw,38vh)] w-[min(38vw,38vh)]"
+        aria-hidden="true"
+        // Counter-clockwise, speeding up and easing off in waves so it never feels mechanical.
+        animate={reduce ? undefined : { rotate: [0, -120, -540, -720, -1260, -1440, -1530] }}
+        transition={{ duration: s, times: [0, 0.14, 0.34, 0.5, 0.72, 0.88, 1], ease: 'easeInOut' }}
+      >
+        <motion.rect
+          width="48"
+          height="48"
+          rx="11"
+          animate={{ fill: ['#ffffff', '#ffd23f', '#5ac8fa', '#ffffff', '#ffd23f', '#5ac8fa', '#ffd23f'] }}
+          transition={{ duration: s, ease: 'easeInOut' }}
+        />
+        <g transform={MARK_TRANSFORM} fill="#000">
+          {MARK_PATHS.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+      </motion.svg>
+    </motion.section>
+  );
+}
+
+const CONFETTI = ['#ffd23f', '#5ac8fa', '#30d158', '#ffffff'];
+
+/** A short burst of colour for a good run. Decorative only. */
+function Celebrate({ delay }: { delay: number }) {
+  const bits = useMemo(
+    () =>
+      Array.from({ length: 48 }, (_, i) => {
+        // Fixed pseudo-random spread, so render stays pure.
+        const rnd = (k: number) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+        const a = (i / 48) * Math.PI * 2 + rnd(1) * 0.3;
+        const r = 30 + rnd(2) * 25;
+        return { x: Math.cos(a) * r, y: Math.sin(a) * r, rot: rnd(3) * 540 - 270, c: CONFETTI[i % 4], w: 6 + rnd(4) * 8 };
+      }),
+    [],
+  );
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[61] overflow-hidden">
+      {bits.map((b, i) => (
+        <motion.span
+          key={i}
+          className="absolute left-1/2 top-1/2 rounded-[2px]"
+          style={{ width: b.w, height: b.w * 0.45, background: b.c }}
+          initial={{ x: 0, y: 0, opacity: 0, rotate: 0 }}
+          animate={{ x: `${b.x}vw`, y: [`0vh`, `${b.y}vh`, `${b.y + 40}vh`], opacity: [0, 1, 1, 0], rotate: b.rot }}
+          transition={{ delay, duration: 2.6, ease: [0.16, 1, 0.3, 1], times: [0, 0.4, 1] }}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnswer[]; onDone: () => void }) {
   const reduce = useReducedMotion();
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(-1);
+  const [spinMs] = useState(() => 5000 + Math.round(Math.random() * 2000));
+  const endSpin = useCallback(() => setPage(0), []);
   const inReport = page >= INTRO.length;
 
-  const report = useMemo<Line[]>(() => {
+  const { report, good } = useMemo(() => {
     const s = scoreCase(c, answers);
     const out: Line[] = [];
+    const scores: number[] = [];
     for (const a of answers) {
       const d = c.decisions.find((x) => x.id === a.decisionId);
       const o = d?.options.find((x) => x.id === a.optionId);
       const cp = c.checkpoints.find((x) => x.id === d?.checkpointId);
       if (!d || !o || !cp) continue;
-      out.push({ text: `${formatDate(cp.date, 'month')}. You chose “${o.label}”.` });
+      const tone = toneFor(o.outcomeScore);
+      out.push({ text: `${formatDate(cp.date, 'month')}. You chose *“${o.label}”.*`, tone });
       out.push({
-        text: `Our model gives that about a ${o.outcomeScore}% chance of working. ${outlook(o.outcomeScore)}${o.actual ? ' It’s also what they really did.' : ''}`,
+        text: `Our model gives that about a *${o.outcomeScore}%* chance of working. ${outlook(o.outcomeScore)}${o.actual ? ' It’s also what they really did.' : ''}`,
         kind: 'dim',
+        tone,
       });
+      scores.push(o.outcomeScore);
     }
-    out.push({ text: `Your reasoning scored ${s.decisionQuality} out of 100.` });
+    const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+    const good = s.quadrant === 'deserved-success' || avg >= 70;
+    out.push({ text: `Your reasoning scored *${s.decisionQuality}* out of 100.`, tone: toneFor(s.decisionQuality) });
     out.push({ text: QUADRANT_COPY[s.quadrant].headline, kind: 'head' });
-    return out;
+    return { report: out, good };
   }, [c, answers]);
 
   // Intro pages move on by themselves.
   useEffect(() => {
-    if (inReport) return;
+    if (inReport || page < 0) return;
     const t = window.setTimeout(() => setPage((p) => p + 1), slideMs(INTRO[page]));
     return () => clearTimeout(t);
   }, [page, inReport]);
 
   // The report: each line starts once the one before it has finished typing.
   const starts = useMemo(() => {
-    let t = 0.3;
-    return report.map((l) => {
-      const at = t;
-      t += reduce ? 0.5 : l.text.split(' ').length * 0.06 + 0.7;
-      return at;
-    });
+    const out: number[] = [];
+    for (const l of report) out.push(out.length ? out[out.length - 1] + (reduce ? 0.5 : report[out.length - 1].text.split(' ').length * 0.06 + 0.7) : 0.3);
+    return out;
   }, [report, reduce]);
   const reportMs = ((starts.at(-1) ?? 0) + 1.2) * 1000;
   const [reportDone, setReportDone] = useState(false);
@@ -88,8 +173,10 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
   return (
     <div role="dialog" aria-modal="true" aria-label="Your verdict" className="verdict fixed inset-0 z-[60] overflow-hidden bg-black">
       <AnimatePresence mode="wait">
-        {!inReport ? (
-          <BigLine key={page} text={INTRO[page]} onNext={() => setPage((p) => p + 1)} />
+        {page < 0 ? (
+          <Spinner key="spin" ms={spinMs} onDone={endSpin} />
+        ) : !inReport ? (
+          <BigLine key={page} text={INTRO[page]} tone="yellow" onNext={() => setPage((p) => p + 1)} />
         ) : (
           <motion.section
             key="report"
@@ -101,11 +188,12 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
             <div className="cine-report" aria-live="polite">
               <div className="space-y-4">
                 {report.map((l, i) => (
-                  <p key={i} className={l.kind === 'head' ? 'cine-head pt-4' : l.kind === 'dim' ? 'cine-dim' : ''}>
-                    <Words text={l.text} delay={starts[i]} step={0.06} />
+                  <p key={i} className={l.kind === 'head' ? `cine-head pt-4${good ? ' tone-green' : ''}` : l.kind === 'dim' ? 'cine-dim' : ''}>
+                    <Words text={l.text} tone={l.tone} delay={starts[i]} step={0.06} />
                   </p>
                 ))}
               </div>
+              {good && !reduce && <Celebrate delay={starts.at(-1) ?? 0} />}
               <motion.div
                 className="mt-10 flex justify-center"
                 initial={{ opacity: 0 }}

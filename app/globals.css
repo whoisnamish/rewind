@@ -582,6 +582,12 @@ body {
 .cine-report p.cine-dim { font-weight: 500; color: rgb(255 255 255 / 0.85); }
 .cine-report p.cine-head { font-size: clamp(2.25rem, min(5vw, 7vh), 5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; }
 
+/* Highlight colours for the cinematic lines. */
+.tone-yellow { color: #ffd23f; }
+.tone-blue { color: #5ac8fa; }
+.tone-green { color: #30d158; }
+.tone-red { color: #ff453a; }
+
 /* No scrollbar while the intro and welcome play. */
 html[data-intro='play'],
 html[data-intro='play'] body {
