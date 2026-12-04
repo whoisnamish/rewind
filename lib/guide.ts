@@ -1,5 +1,5 @@
 /**
- * The guide cursor: a green pointer that glides to one thing on the page and types a short hint.
+ * The guide cursor: a pointer that glides to one thing on the page and types a short hint.
  *
  * Any client component can call `showGuide({ target, text })`. components/site/GuideCursor.tsx
  * draws it and is mounted once in app/layout.tsx. Or render `<Guide>` (components/site/Guide.tsx)

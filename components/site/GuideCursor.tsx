@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hideGuide, showGuide, subscribeGuide, type ActiveGuide } from '@/lib/guide';
 
 /**
- * The guide cursor. A green pointer that glides to whatever `showGuide()` names and types a hint.
+ * The guide cursor. A pointer that glides to whatever `showGuide()` names and types a hint.
  *
  * 1. Appears just off your mouse (or the bottom-right corner on touch), fading and growing in.
  * 2. Glides to the target with no bounce; x and y run as separate springs so the path curves.

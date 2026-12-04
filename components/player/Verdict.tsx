@@ -63,7 +63,7 @@ function Spinner({ ms, onDone }: { ms: number; onDone: () => void }) {
       >
         <motion.g
           transform={MARK_TRANSFORM}
-          animate={{ fill: ['#ffffff', '#ffd23f', '#5ac8fa', '#ffffff', '#ffd23f', '#5ac8fa', '#ffffff'] }}
+          animate={{ fill: ['#ffffff', '#ffd23f', '#5aa2ff', '#ffffff', '#ffd23f', '#5aa2ff', '#ffffff'] }}
           transition={{ duration: s, ease: 'easeInOut' }}
         >
           {MARK_PATHS.map((d) => (
@@ -75,7 +75,7 @@ function Spinner({ ms, onDone }: { ms: number; onDone: () => void }) {
   );
 }
 
-const CONFETTI = ['#ffd23f', '#5ac8fa', '#ffffff', '#ffd23f'];
+const CONFETTI = ['#ffd23f', '#5aa2ff', '#ffffff', '#ffd23f'];
 
 /** A short burst of colour for a good run. Decorative only. */
 function Celebrate({ delay }: { delay: number }) {
