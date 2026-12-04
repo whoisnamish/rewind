@@ -531,30 +531,6 @@ body {
   overflow-x: clip;
 }
 
-/* The verdict (components/player/Verdict.tsx): black screen, SF Pro, gradient text. */
-.verdict {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
-}
-.verdict-grad {
-  background: linear-gradient(100deg, #ffffff 0%, #c9d6ff 35%, var(--grad-b, #7aa2ff) 70%, var(--grad-c, #ffd36b) 100%);
-  background-attachment: fixed;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.verdict-line {
-  font-size: clamp(1.25rem, 1.2vw + 0.95rem, 2rem);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-.verdict-big {
-  font-size: clamp(2rem, 3.5vw + 1rem, 4rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-}
-
 /* Plain-language line under the home hero, in SF Pro. */
 .hero-explain {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
@@ -564,8 +540,8 @@ body {
   text-wrap: pretty;
 }
 
-/* First-visit welcome inside the intro (components/site/Intro.tsx): big centred white SF Pro on black. */
-.welcome {
+/* Cinematic text (components/site/Cinematic.tsx): the welcome and the verdict. Big centred white SF Pro on black. */
+.cine {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -574,28 +550,37 @@ body {
   padding: 2rem;
   cursor: pointer;
   text-align: center;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
   color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
   will-change: transform, opacity, filter;
 }
-.welcome-inner { width: 100%; max-width: 72rem; margin: 0 auto; }
-.welcome-big {
-  font-size: clamp(2.75rem, 8vw, 8rem);
+.cine-big {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  font-size: clamp(3rem, 9.5vw, 9.5rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
-.welcome-small {
-  margin: 2rem auto 0;
-  max-width: 46rem;
-  font-size: clamp(1.25rem, 1.6vw + 0.85rem, 2.125rem);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+.cine-report {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  text-align: center;
   color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+}
+.cine-report p {
+  font-size: clamp(1.25rem, min(1.6vw, 2.6vh) + 0.75rem, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
+.cine-report p.cine-dim { font-weight: 500; color: rgb(255 255 255 / 0.85); }
+.cine-report p.cine-head { font-size: clamp(2.25rem, min(5vw, 7vh), 5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; }
 
 /* No scrollbar while the intro and welcome play. */
 html[data-intro='play'],

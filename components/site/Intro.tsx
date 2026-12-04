@@ -1,15 +1,16 @@
 'use client';
 
-import { AnimatePresence, animate, motion, type AnimationSequence } from 'motion/react';
+import { AnimatePresence, animate, type AnimationSequence } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND, MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
+import { BigLine, slideMs } from './Cinematic';
 
 /**
  * First-visit intro on the home page. One continuous sequence:
  *   1. on black, the six arrows of the mark draw themselves, fill, and the tile settles in behind them
  *   2. "Rewind" tracks in below, and the full logo holds for a beat
  *   2b. first visit only: the logo steps back and three big pages explain Rewind on the same black screen;
- *       each page holds five seconds and moves on by itself, then the logo comes back
+ *       each page holds just long enough to read, and moves on by itself, then the logo comes back
  *   3. the tile dissolves, so the home page shows through the hexagon at the centre of the ring,
  *      then the ring zooms past the edges of the screen and the hero rises in behind it.
  *
@@ -37,18 +38,11 @@ const CURTAIN = `M-600 -600H648V648H-600Z M${HOLE.join(' L')}Z`;
 
 // First-visit welcome, told on the intro's black screen before the zoom into the site.
 export const WELCOME_KEY = 'rewind:welcomed';
-const SLIDE_MS = 5000;
 const SLIDES = [
-  { big: 'Welcome to Rewind.', small: '' },
-  {
-    big: 'Step into real business decisions from history.',
-    small: 'Like Blockbuster facing Netflix, or Fujifilm watching film disappear. Every fact is real and dated.',
-  },
-  {
-    big: 'You only see what they knew then.',
-    small: 'Read the story, make the call yourself, then we rewind the tape and show you what really happened.',
-  },
-  { big: 'Ready to jump into the adventure?', small: '' },
+  'Welcome to Rewind.',
+  'Step into real business decisions from history.',
+  'You only see what they knew then.',
+  'Ready to jump into the adventure?',
 ];
 
 export function Intro() {
@@ -213,7 +207,7 @@ export function Intro() {
     }
   };
 
-  // Each page holds for five seconds, then moves on by itself.
+  // Each page holds long enough to read, then moves on by itself.
   useEffect(() => {
     if (slide < 0) return;
     const t = window.setTimeout(() => {
@@ -222,7 +216,7 @@ export function Intro() {
         setSlide(-1);
         welcomeDone.current?.();
       }
-    }, SLIDE_MS);
+    }, slideMs(SLIDES[slide]));
     return () => clearTimeout(t);
   }, [slide]);
 
@@ -232,7 +226,7 @@ export function Intro() {
     <div ref={root} className="intro" aria-hidden={slide < 0}>
       <AnimatePresence mode="wait">
         {slide >= 0 && (
-          <WelcomeSlide key={slide} big={SLIDES[slide].big} small={SLIDES[slide].small} onNext={next} />
+          <BigLine key={slide} text={SLIDES[slide]} onNext={next} />
         )}
       </AnimatePresence>
       <svg ref={svg} className="intro-mark" viewBox="0 0 48 48" overflow="visible">
@@ -268,57 +262,5 @@ export function Intro() {
         ))}
       </p>
     </div>
-  );
-}
-
-/**
- * One page of the welcome: big white SF Pro text, centred. Words rise in out of a soft blur,
- * hold, then the whole line lifts away. The parent moves on every few seconds; a tap moves on now.
- */
-function WelcomeSlide({ big, small, onNext }: { big: string; small: string; onNext: () => void }) {
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const words = big.split(' ');
-  const spring = { type: 'spring' as const, bounce: 0, duration: 0.9 };
-
-  return (
-    <motion.section
-      aria-live="polite"
-      className="welcome"
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      exit={
-        reduced
-          ? { opacity: 0, transition: { duration: 0.3 } }
-          : { opacity: 0, y: -24, filter: 'blur(10px)', transition: { duration: 0.6, ease: EASE_IN_OUT } }
-      }
-      onClick={onNext}
-    >
-      <div className="welcome-inner">
-        <h1 className="welcome-big">
-          {words.map((w, i) => (
-            <motion.span
-              key={i}
-              className="inline-block"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: '0.35em', filter: 'blur(12px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={reduced ? { duration: 0.4 } : { ...spring, delay: 0.15 + i * 0.08 }}
-            >
-              {w}
-              {i < words.length - 1 ? '\u00a0' : ''}
-            </motion.span>
-          ))}
-        </h1>
-        {small && (
-          <motion.p
-            className="welcome-small"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={reduced ? { duration: 0.4 } : { ...spring, delay: 0.35 + words.length * 0.08 }}
-          >
-            {small}
-          </motion.p>
-        )}
-      </div>
-    </motion.section>
   );
 }

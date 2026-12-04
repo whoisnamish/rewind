@@ -1,69 +1,82 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Case } from '@/lib/schema/case';
 import type { DecisionAnswer } from '@/lib/scoring/types';
 import { scoreCase } from '@/lib/scoring/score';
 import { formatDate } from '@/lib/player/visibility';
 import { QUADRANT_COPY } from '@/components/charts/QuadrantChart';
+import { BigLine, Words, slideMs } from '@/components/site/Cinematic';
 
 /**
- * The verdict. A black screen where the result of your calls types itself out, one line at a time,
- * in gradient text, before the rewind shows what really happened.
- * Each word fades and rises in on the GPU (opacity + transform only), so it stays at 60 fps.
- * Reduced motion: every line simply fades in. Skippable at any moment.
+ * The verdict, in the same cinematic format as the welcome: black screen, big white SF Pro.
+ * First a few big lines, one page each, timed to their length. Then the report types itself out:
+ * for each decision, what you chose and how our model rates it played forward, then your score.
+ *
+ * The "chance" is each option's hindsight score (0-100) from the case file, the same number the
+ * debrief uses for outcome match. The screen says it's our model's estimate, not a fact.
  */
 
-const WORD_MS = 55;
-const LINE_PAUSE_MS = 650;
+const INTRO = ['We evaluated your decisions.', 'Then we played each one forward.', 'Here’s how it would have gone.'];
+
+function outlook(score: number): string {
+  if (score >= 75) return 'Most likely it holds up.';
+  if (score >= 55) return 'Probably fine, with some bumps.';
+  if (score >= 35) return 'A coin flip. It could go either way.';
+  return 'More likely than not, it backfires.';
+}
+
+type Line = { text: string; kind?: 'head' | 'dim' };
 
 export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnswer[]; onDone: () => void }) {
   const reduce = useReducedMotion();
+  const [page, setPage] = useState(0);
+  const inReport = page >= INTRO.length;
 
-  const lines = useMemo(() => {
+  const report = useMemo<Line[]>(() => {
     const s = scoreCase(c, answers);
-    const out: { text: string; big?: boolean }[] = [{ text: 'We evaluated your decisions.', big: true }];
+    const out: Line[] = [];
     for (const a of answers) {
       const d = c.decisions.find((x) => x.id === a.decisionId);
       const o = d?.options.find((x) => x.id === a.optionId);
       const cp = c.checkpoints.find((x) => x.id === d?.checkpointId);
       if (!d || !o || !cp) continue;
-      out.push({ text: `${formatDate(cp.date, 'month')}: you chose “${o.label}”.` });
-      out.push({ text: `Played forward, our model says that call holds up ${o.outcomeScore} out of 100.` });
+      out.push({ text: `${formatDate(cp.date, 'month')}. You chose “${o.label}”.` });
+      out.push({
+        text: `Our model gives that about a ${o.outcomeScore}% chance of working. ${outlook(o.outcomeScore)}${o.actual ? ' It’s also what they really did.' : ''}`,
+        kind: 'dim',
+      });
     }
-    out.push({ text: `Your reasoning scored ${s.decisionQuality} out of 100. Your calls matched history ${s.outcomeMatch} out of 100.` });
-    out.push({ text: QUADRANT_COPY[s.quadrant].headline, big: true });
-    out.push({ text: 'Now rewind the tape and see what really happened.' });
+    out.push({ text: `Your reasoning scored ${s.decisionQuality} out of 100.` });
+    out.push({ text: QUADRANT_COPY[s.quadrant].headline, kind: 'head' });
     return out;
   }, [c, answers]);
 
-  // When each line starts, based on the word count of the lines before it.
+  // Intro pages move on by themselves.
+  useEffect(() => {
+    if (inReport) return;
+    const t = window.setTimeout(() => setPage((p) => p + 1), slideMs(INTRO[page]));
+    return () => clearTimeout(t);
+  }, [page, inReport]);
+
+  // The report: each line starts once the one before it has finished typing.
   const starts = useMemo(() => {
-    let t = 400;
-    return lines.map((l) => {
+    let t = 0.3;
+    return report.map((l) => {
       const at = t;
-      t += reduce ? 700 : l.text.split(' ').length * WORD_MS + LINE_PAUSE_MS;
+      t += reduce ? 0.5 : l.text.split(' ').length * 0.06 + 0.7;
       return at;
     });
-  }, [lines, reduce]);
-
-  const [shown, setShown] = useState(0);
-  const done = shown >= lines.length;
-
+  }, [report, reduce]);
+  const reportMs = ((starts.at(-1) ?? 0) + 1.2) * 1000;
+  const [reportDone, setReportDone] = useState(false);
   useEffect(() => {
-    const timers = starts.map((at, i) => window.setTimeout(() => setShown((n) => Math.max(n, i + 1)), at));
-    return () => timers.forEach(clearTimeout);
-  }, [starts]);
+    if (!inReport) return;
+    const t = window.setTimeout(() => setReportDone(true), reportMs);
+    return () => clearTimeout(t);
+  }, [inReport, reportMs]);
 
-  // Keep the newest line in view, like a credit roll.
-  const boxRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = boxRef.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
-  }, [shown, reduce]);
-
-  // Lock the page behind the curtain.
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -73,52 +86,45 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
   }, []);
 
   return (
-    <div ref={boxRef} role="dialog" aria-modal="true" aria-labelledby="verdict-h" className="verdict fixed inset-0 z-[60] overflow-y-auto bg-black">
-      <div className="mx-auto flex min-h-full max-w-4xl flex-col justify-center px-6 py-20 sm:px-10">
-        <h1 id="verdict-h" className="sr-only">Your verdict</h1>
-        <div aria-live="polite" className="space-y-5">
-          {lines.slice(0, shown).map((l, i) => (
-            <p key={i} className={l.big ? 'verdict-big' : 'verdict-line'}>
-              {reduce ? (
-                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="verdict-grad">
-                  {l.text}
-                </motion.span>
-              ) : (
-                l.text.split(' ').map((w, j) => (
-                  <motion.span
-                    key={j}
-                    className="verdict-grad inline-block will-change-transform"
-                    initial={{ opacity: 0, y: '0.35em' }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: (j * WORD_MS) / 1000, type: 'spring', bounce: 0, duration: 0.5 }}
-                  >
-                    {w}&nbsp;
-                  </motion.span>
-                ))
-              )}
-            </p>
-          ))}
-        </div>
-
-        <div className="mt-14 flex min-h-12 items-center gap-3">
-          {done ? (
-            <motion.button
-              type="button"
-              autoFocus
-              onClick={onDone}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="pressable t-headline min-h-12 rounded-full btn-primary px-6"
-            >
-              Rewind the tape →
-            </motion.button>
-          ) : (
-            <button type="button" onClick={() => setShown(lines.length)} className="pressable t-subhead min-h-11 rounded-full bg-white/10 px-5 font-semibold text-white">
-              Skip
-            </button>
-          )}
-        </div>
-      </div>
+    <div role="dialog" aria-modal="true" aria-label="Your verdict" className="verdict fixed inset-0 z-[60] overflow-hidden bg-black">
+      <AnimatePresence mode="wait">
+        {!inReport ? (
+          <BigLine key={page} text={INTRO[page]} onNext={() => setPage((p) => p + 1)} />
+        ) : (
+          <motion.section
+            key="report"
+            className="absolute inset-0 grid justify-items-center overflow-y-auto px-6 py-12 [align-content:safe_center] [scrollbar-width:none]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="cine-report" aria-live="polite">
+              <div className="space-y-4">
+                {report.map((l, i) => (
+                  <p key={i} className={l.kind === 'head' ? 'cine-head pt-4' : l.kind === 'dim' ? 'cine-dim' : ''}>
+                    <Words text={l.text} delay={starts[i]} step={0.06} />
+                  </p>
+                ))}
+              </div>
+              <motion.div
+                className="mt-10 flex justify-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: reportDone ? 1 : 0 }}
+                transition={{ duration: 0.5 }}
+              >
+                <button
+                  type="button"
+                  onClick={onDone}
+                  tabIndex={reportDone ? 0 : -1}
+                  className="min-h-12 rounded-full bg-white px-7 text-[1.0625rem] font-semibold text-black transition-transform active:scale-[0.97]"
+                >
+                  Rewind the tape
+                </button>
+              </motion.div>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
