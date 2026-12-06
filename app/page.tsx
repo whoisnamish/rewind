@@ -23,9 +23,9 @@ export default function Home() {
           </span>
         </p>
         <h1 className="rise t-display mt-6 max-w-6xl text-[clamp(3rem,8.5vw,7rem)]" style={{ ['--i' as string]: 1 }}>
-          Make the call they made.
+          Be the boss of a real company.
           <br />
-          <span className="hero-gradient">Then rewind the tape.</span>
+          <span className="hero-gradient">See if you’d have got it right.</span>
         </h1>
 
         <p className="rise hero-explain mx-auto mt-6 max-w-2xl text-label" style={{ ['--i' as string]: 2 }}>
