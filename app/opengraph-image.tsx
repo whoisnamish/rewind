@@ -8,7 +8,7 @@ export const contentType = 'image/png';
 export default function Image() {
   return new ImageResponse(
     (
-      <OgFrame eyebrow="Strategy cases from real history" title="Be the boss of a real company. See if you’d have got it right.">
+      <OgFrame eyebrow="Strategy cases from real history" title="Run a real company. Were you right?">
         <OgNote>Real decisions · only what was known then · scored on reasoning, not luck</OgNote>
       </OgFrame>
     ),
