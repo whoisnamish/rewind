@@ -26,18 +26,23 @@ I was preparing for consulting internship interviews, and every practice case wa
 
 1. **Spoiler check.** Tell it if you already know the ending.
 2. **The brief.** A real date, a real person asking for advice, and a goal.
-3. **The timeline.** Move through dated checkpoints. Each one adds evidence cards with sources. Some cards are true but misleading.
+3. **The story.** Move through dated checkpoints. Each one adds a chapter of the story, with numbered sources. Some facts are true but misleading.
 4. **Who wins.** For each option, mark which stakeholders win or lose.
 5. **Lock your call.** Pick an option, the evidence behind it, and how confident you are.
-6. **Rewind.** See your call next to the real one, what happened next, and your scores.
+6. **Verdict.** Each call gets the model's chance of it working, typed out on a black screen.
+7. **Rewind.** See your call next to the real one, what happened next, and your scores.
 
-| The timeline | The decision |
+| The story | The decision |
 |---|---|
-| ![The timeline and evidence](docs/images/3-timeline.jpg) | ![Choosing an option](docs/images/5-decision.jpg) |
+| ![The case told as a dated story with sources](docs/images/3-timeline.jpg) | ![Choosing an option](docs/images/5-decision.jpg) |
 
-| The rewind | The debrief |
+| The verdict | The rewind |
 |---|---|
-| ![Your calls next to what the company really did](docs/images/6-rewind.jpg) | ![Three scores and the outcome-bias 2x2](docs/images/7-debrief.jpg) |
+| ![Each call with the model's chance of it working](docs/images/8-verdict.jpg) | ![Your calls next to what the company really did](docs/images/6-rewind.jpg) |
+
+| The debrief | |
+|---|---|
+| ![Three scores and the outcome-bias 2x2](docs/images/7-debrief.jpg) | |
 
 ## Good call or lucky call?
 
