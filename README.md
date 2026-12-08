@@ -2,7 +2,7 @@
 
 # Rewind
 
-**Make the call they made. Then rewind the tape.**
+**You’re the boss. What do you do?**
 
 [![CI](https://github.com/whoisnamish/rewind/actions/workflows/ci.yml/badge.svg)](https://github.com/whoisnamish/rewind/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1d6fd6.svg)](LICENSE)
