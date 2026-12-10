@@ -1,4 +1,7 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+
+import { GlassPress } from '@/components/site/Glass';
 
 import { useEffect, useMemo, useState } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
@@ -77,7 +80,7 @@ export function RewindReveal({ c, answers, onDone }: { c: Case; answers: Decisio
       <h1 id="rewind-h" className="t-title-1 mt-1">What actually happened</h1>
 
       {/* The tape */}
-      <div className="card mt-8 px-5 pt-10 pb-6" aria-hidden="true">
+      <div className="mt-8" aria-hidden="true"><GlassCard className="px-5 pt-10 pb-6 h-full rounded-[22px]">
         <div className="relative h-[3px] rounded-full bg-surface-2">
           <div className="absolute inset-y-0 left-0 rounded-full bg-accent/60" style={{ width: `${((lastCheckpoint - start) / (end - start)) * 100}%` }} />
           {c.checkpoints.map((cp) => (
@@ -98,7 +101,7 @@ export function RewindReveal({ c, answers, onDone }: { c: Case; answers: Decisio
           <span>What you knew ▸ what came next</span>
           <span>{formatDate(c.rewind.timeline.at(-1)!.date, 'month')}</span>
         </div>
-      </div>
+      </GlassCard></div>
 
       <ol className="mt-8 space-y-4" aria-live="polite">
         {visible.map((b) => (
@@ -115,13 +118,9 @@ export function RewindReveal({ c, answers, onDone }: { c: Case; answers: Decisio
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         {phase === 'done' ? (
-          <button type="button" onClick={onDone} autoFocus className="pressable t-headline min-h-12 rounded-full btn-primary px-6">
-            See your debrief
-          </button>
+          <GlassPress size="lg" autoFocus onPress={onDone}>See your debrief</GlassPress>
         ) : (
-          <button type="button" onClick={skip} className="pressable t-subhead min-h-11 rounded-full bg-surface-2 px-5 font-semibold">
-            Skip animation
-          </button>
+          <GlassPress tone="neutral" onPress={skip}>Skip animation</GlassPress>
         )}
       </div>
     </div>
@@ -136,7 +135,7 @@ function DecisionBeat({ c, decisionId, answer }: { c: Case; decisionId: string; 
   const cp = c.checkpoints.find((x) => x.id === d.checkpointId)!;
   const same = mine?.id === actual.id;
   return (
-    <article className="card overflow-hidden">
+    <article><GlassCard className="overflow-hidden h-full rounded-[22px]">
       <div className="grid sm:grid-cols-2">
         <div className="border-b border-separator p-4 sm:border-r sm:border-b-0">
           <p className="t-caption text-label-2">You chose</p>
@@ -155,7 +154,7 @@ function DecisionBeat({ c, decisionId, answer }: { c: Case; decisionId: string; 
           {reveal.incentives}
         </p>
       </div>
-    </article>
+    </GlassCard></article>
   );
 }
 

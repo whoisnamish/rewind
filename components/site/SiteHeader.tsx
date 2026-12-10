@@ -1,13 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger } from '@/components/liquid-glass/glass-dropdown-menu';
 import { useEffect, useState } from 'react';
 import { NAV } from '@/lib/site';
 import { Lockup } from './Logo';
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -45,37 +47,21 @@ export function SiteHeader() {
           ))}
         </ul>
 
-        {/* Phones: a menu button and a drop-down panel */}
-        <button
-          type="button"
-          className="pressable t-subhead flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold sm:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className="text-label-2">
-            {open ? (
-              <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            ) : (
-              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            )}
-          </svg>
-          Menu
-        </button>
+        {/* Phones: a glass menu that unfolds from its button */}
+        <div className="sm:hidden">
+          <GlassDropdownMenu over="edge">
+            <GlassDropdownMenuTrigger>Menu</GlassDropdownMenuTrigger>
+            <GlassDropdownMenuContent>
+              {NAV.map((item) => (
+                <GlassDropdownMenuItem key={item.href} onSelect={() => router.push(item.href)}>
+                  {isActive(item.href) ? '● ' : ''}
+                  {item.label}
+                </GlassDropdownMenuItem>
+              ))}
+            </GlassDropdownMenuContent>
+          </GlassDropdownMenu>
+        </div>
       </nav>
-      <ul id="mobile-nav" hidden={!open} className="border-t border-separator px-4 py-2 sm:hidden">
-        {NAV.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              className={`t-callout flex min-h-12 items-center rounded-xl px-3 ${isActive(item.href) ? 'font-semibold text-accent' : ''}`}
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
     </header>
   );
 }

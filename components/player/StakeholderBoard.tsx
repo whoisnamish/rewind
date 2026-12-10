@@ -1,3 +1,4 @@
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import type { StakeholderView } from '@/lib/player/visibility';
 import { formatDate } from '@/lib/player/visibility';
 
@@ -29,7 +30,7 @@ export function StakeholderBoard({ people }: { people: StakeholderView[] }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]" aria-label="Stakeholders">
       {people.map((p) => (
-        <li key={p.id} className="card flex flex-col p-4">
+        <li key={p.id}><GlassCard className="flex flex-col p-4 h-full rounded-[22px]">
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -73,7 +74,7 @@ export function StakeholderBoard({ people }: { people: StakeholderView[] }) {
               </p>
             )}
           </details>
-        </li>
+        </GlassCard></li>
       ))}
     </ul>
   );

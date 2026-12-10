@@ -1,4 +1,7 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+
+import { GlassPress } from '@/components/site/Glass';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -35,7 +38,7 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
         confirming={confirming}
         setConfirming={setConfirming}
       />
-      <div className="card mt-10 p-8 text-center">
+      <div className="mt-10"><GlassCard className="p-8 text-center h-full rounded-[22px]">
         {!canSave && <StorageNote />}
         <p className="t-title-3">No finished cases yet</p>
         <p className="t-callout mx-auto mt-2 max-w-md text-label-2">
@@ -44,7 +47,7 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
         <Link href={inProgress[0] ? `/cases/${inProgress[0].caseId}` : '/cases'} className="pressable t-headline mt-6 inline-flex min-h-12 items-center rounded-full btn-primary px-6">
           {inProgress[0] ? `Resume ${titles[inProgress[0].caseId] ?? 'your case'}` : 'Pick a case'}
         </Link>
-      </div>
+      </GlassCard></div>
       </>
     );
   }
@@ -134,14 +137,14 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
 
 function Stat({ label, value, suffix, note }: { label: string; value: string; suffix?: string; note?: string }) {
   return (
-    <div className="card p-4">
+    <div><GlassCard className="p-4 h-full rounded-[22px]">
       <dt className="t-footnote font-semibold text-label-2">{label}</dt>
       <dd className="mt-1">
         <span className="tabular text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]">{value}</span>
         {suffix && <span className="t-footnote text-label-2">{suffix}</span>}
         {note && <span className="t-caption mt-1 block text-label-2">{note}</span>}
       </dd>
-    </div>
+    </GlassCard></div>
   );
 }
 
@@ -150,7 +153,7 @@ function Section({ title, sub, children }: { title: string; sub?: string; childr
     <section className="mt-14">
       <h2 className="t-title-3">{title}</h2>
       {sub && <p className="t-subhead mt-1 text-label-2">{sub}</p>}
-      <div className="card mt-4 p-5">{children}</div>
+      <div className="mt-4"><GlassCard className="p-5 h-full rounded-[22px]">{children}</GlassCard></div>
     </section>
   );
 }
@@ -184,14 +187,7 @@ function RecordControls({
           {inProgress.map((c) => (
             <span key={c.id} className="t-subhead inline-flex max-w-full items-center gap-1 rounded-full bg-surface-2 py-1 pr-1 pl-3">
               <Link href={`/cases/${c.id}`} className="truncate text-accent underline-offset-2 hover:underline">{c.title}</Link>
-              <button
-                type="button"
-                onClick={() => clearProgress(c.id)}
-                aria-label={`Restart ${c.title} from the beginning`}
-                className="pressable min-h-9 shrink-0 rounded-full px-3 font-semibold text-label-2 hover:text-label"
-              >
-                Restart
-              </button>
+              <GlassPress tone="neutral" size="sm" onPress={() => clearProgress(c.id)}>Restart</GlassPress>
             </span>
           ))}
         </div>
@@ -200,17 +196,11 @@ function RecordControls({
         {confirming ? (
           <>
             <p className="t-subhead w-full sm:w-auto lg:max-w-xs">Delete every score and case in progress? This can&apos;t be undone.</p>
-            <button type="button" onClick={() => { resetAll(); setConfirming(false); }} className="pressable t-subhead min-h-11 rounded-full bg-loses px-5 font-semibold text-bg">
-              Yes, reset everything
-            </button>
-            <button type="button" onClick={() => setConfirming(false)} className="pressable t-subhead min-h-11 rounded-full bg-surface-2 px-5 font-semibold">
-              Cancel
-            </button>
+            <GlassPress tone="danger" onPress={() => { resetAll(); setConfirming(false); }}>Yes, reset everything</GlassPress>
+            <GlassPress tone="neutral" onPress={() => setConfirming(false)}>Cancel</GlassPress>
           </>
         ) : (
-          <button type="button" onClick={() => setConfirming(true)} className="pressable t-subhead min-h-11 rounded-full bg-loses-soft px-5 font-semibold text-loses">
-            Reset all cases
-          </button>
+          <GlassPress tone="neutral" onPress={() => setConfirming(true)}>Reset all cases</GlassPress>
         )}
       </div>
     </section>

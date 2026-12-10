@@ -1,4 +1,5 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 import Link from 'next/link';
 
@@ -14,6 +15,7 @@ import { IconTile } from '@/components/visual/Icon';
 import { CheckpointLine } from '@/components/visual/CaseVisual';
 import { teaserOf } from '@/lib/content/teaser';
 import { StoryView } from './StoryView';
+import { GlassChoices, GlassPress } from '@/components/site/Glass';
 import { DecisionFlow, emptyDraft } from './DecisionFlow';
 import { RewindReveal } from './RewindReveal';
 import { Verdict } from './Verdict';
@@ -220,9 +222,9 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
         {deciding && draft && pendingDecision ? (
           /* Page 2: only the decision. The facts are one tap away. */
           <div id="panel-decide" className="mx-auto mt-6 max-w-3xl">
-            <button type="button" onClick={() => openPage('read')} className="pressable t-subhead mb-3 min-h-11 rounded-full px-3 font-semibold text-accent">
-              ← Back to the facts
-            </button>
+            <div className="mb-3">
+              <GlassPress tone="neutral" size="sm" onPress={() => openPage('read')}>← Back to the facts</GlassPress>
+            </div>
             <DecisionFlow c={c} decision={pendingDecision} evidence={allEvidence} draft={draft} onDraft={(d) => update({ ...p, draft: d })} onLock={lock} />
           </div>
         ) : (
@@ -234,20 +236,20 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
             </section>
 
             {lockedAnswer && lockedHere && (
-              <div className="card mt-10 p-4 sm:p-5">
+              <div className="mt-10"><GlassCard className="p-4 sm:p-5 h-full rounded-[22px]">
                 <p className="t-eyebrow text-label-2">Your locked decision</p>
                 <p className="t-headline mt-1">{lockedHere.options.find((o) => o.id === lockedAnswer.optionId)?.label}</p>
                 <p className="t-subhead mt-1 text-label-2">&ldquo;{lockedAnswer.soWhat}&rdquo; · {Math.round(lockedAnswer.confidence * 100)}% confident</p>
-              </div>
+              </GlassCard></div>
             )}
 
             {showDecide && (
               <div className="mt-12 flex flex-col items-center gap-3 rounded-3xl bg-accent-soft p-6 text-center sm:p-8">
                 <p className="t-eyebrow text-accent">Decision time</p>
                 <p className="t-title-3 max-w-2xl">{pendingDecision?.question}</p>
-                <button type="button" onClick={() => openPage('decide')} className="pressable t-headline mt-2 min-h-12 rounded-full btn-primary px-6">
-                  I&apos;ve read the facts. Decide →
-                </button>
+                <div className="mt-2">
+                  <GlassPress size="lg" onPress={() => openPage('decide')}>I&apos;ve read the facts. Decide</GlassPress>
+                </div>
               </div>
             )}
           </>
@@ -267,23 +269,15 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
                   : `Next: ${formatDate(c.checkpoints[p.reached + 1].date, 'month')}`}
           </p>
           {viewing < p.reached ? (
-            <button id="back-btn" type="button" onClick={() => setViewing(p.reached)} className="pressable t-subhead min-h-11 shrink-0 rounded-full bg-surface-2 px-5 font-semibold">
-              Back to now
-            </button>
+            <GlassPress id="back-btn" tone="neutral" className="shrink-0" onPress={() => setViewing(p.reached)}>Back to now</GlassPress>
           ) : pendingDecision ? (
             deciding ? (
-            <button id="decide-btn" type="button" onClick={() => openPage('read')} className="pressable t-subhead min-h-11 shrink-0 rounded-full bg-surface-2 px-5 font-semibold">
-              ← The facts
-            </button>
+            <GlassPress id="decide-btn" tone="neutral" className="shrink-0" onPress={() => openPage('read')}>← The facts</GlassPress>
           ) : (
-            <button id="decide-btn" type="button" onClick={() => openPage('decide')} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
-              Decide →
-            </button>
+            <GlassPress id="decide-btn" className="shrink-0" onPress={() => openPage('decide')}>Decide</GlassPress>
           )
           ) : (
-            <button id="advance-btn" type="button" onClick={advance} className="pressable t-subhead min-h-11 shrink-0 rounded-full btn-primary px-5 font-semibold">
-              {isLast ? 'Rewind the tape' : 'Advance in time'}
-            </button>
+            <GlassPress id="advance-btn" className="shrink-0" onPress={advance}>{isLast ? 'Rewind the tape' : 'Advance in time'}</GlassPress>
           )}
         </div>
       </div>
@@ -334,43 +328,43 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
       )}
 
       {!watched ? null : !spoiler ? (
-        <fieldset className="card mt-10 p-5 sm:p-6">
+        <fieldset className="mt-10"><GlassCard className="p-5 sm:p-6 h-full rounded-[22px]">
           <legend className="sr-only">Spoiler check</legend>
           <h2 id="spoiler-h" className="t-title-3">Before you start: do you already know how this story ended?</h2>
           <p className="t-subhead mt-1 text-label-2">Be honest. It doesn&apos;t change your score, but it lets your record compare spoiled and unspoiled play.</p>
-          <div className="mt-5 grid gap-2 sm:grid-cols-3">
-            {([
-              ['yes', 'Yes'],
-              ['roughly', 'Roughly'],
-              ['no', 'No'],
-            ] as const).map(([v, l]) => (
-              <button key={v} type="button" onClick={() => setSpoiler(v)} className="pressable t-headline min-h-12 rounded-xl border border-separator hover:bg-surface-2">
-                {l}
-              </button>
-            ))}
+          <div className="mt-5">
+            <GlassChoices
+              label="Do you know how this ends?"
+              options={[
+                ['yes', 'Yes'],
+                ['roughly', 'Roughly'],
+                ['no', 'No'],
+              ] as const}
+              onChange={(v) => setSpoiler(v)}
+            />
           </div>
-        </fieldset>
+        </GlassCard></fieldset>
       ) : (
         <section aria-labelledby="brief-h" className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
           <h2 id="brief-h" className="sr-only">Brief</h2>
           <div>
             <p className="t-eyebrow tabular text-label-2">{formatDate(c.brief.date)}</p>
             <p className="t-title-3 mt-3 font-normal leading-relaxed">{c.brief.text}</p>
-            <div className="card mt-8 flex gap-4 border-l-4 border-l-accent p-5">
+            <div className="mt-8"><GlassCard className="flex gap-4 border-l-4 border-l-accent p-5 h-full rounded-[22px]">
               <IconTile name="mark" />
               <div>
                 <p className="t-eyebrow text-accent">Your objective</p>
                 <p id="brief-objective" className="t-headline mt-1.5">{c.brief.objective}</p>
                 <p className="t-footnote mt-2 text-label-2">Asked by {c.brief.askedBy}. Keep it in view.</p>
               </div>
+            </GlassCard></div>
+            <div className="mt-10 hidden lg:block">
+              <GlassPress size="lg" onPress={() => onStart(spoiler)}>Open the case file</GlassPress>
             </div>
-            <button type="button" onClick={() => onStart(spoiler)} className="pressable t-headline mt-10 hidden min-h-12 rounded-full btn-primary px-6 lg:inline-flex lg:items-center">
-              Open the case file <span aria-hidden="true" className="ml-1.5">→</span>
-            </button>
           </div>
 
           {/* What's ahead, as numbers rather than bullet points. */}
-          <aside aria-label="What's ahead" className="card p-5 lg:sticky lg:top-24">
+          <aside aria-label="What's ahead" className="lg:sticky lg:top-24"><GlassCard className="p-5 h-full rounded-[22px]">
             <dl className="grid grid-cols-3 gap-3 text-center">
               {[
                 [c.checkpoints.length, 'dated checkpoints'],
@@ -398,10 +392,10 @@ function Brief({ c, onStart }: { c: Case; onStart: (s: SpoilerAnswer) => void })
             <div className="mt-5 border-t border-separator pt-4">
               <CheckpointLine t={teaserOf(c)} />
             </div>
-          </aside>
-          <button type="button" onClick={() => onStart(spoiler)} className="pressable t-headline min-h-12 w-full rounded-full btn-primary px-6 sm:w-auto lg:hidden">
-            Open the case file
-          </button>
+          </GlassCard></aside>
+          <div className="lg:hidden">
+            <GlassPress size="lg" onPress={() => onStart(spoiler)}>Open the case file</GlassPress>
+          </div>
         </section>
       )}
     </div>

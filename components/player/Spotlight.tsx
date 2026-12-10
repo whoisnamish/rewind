@@ -1,5 +1,7 @@
 'use client';
 
+import { Switch } from '@/components/liquid-glass/controls/Switch';
+
 import { useEffect, useState } from 'react';
 import { haptic, hapticsEnabled, setHapticsEnabled } from '@/lib/haptics';
 
@@ -55,18 +57,9 @@ export function useSpotlight() {
 
 export function SpotlightButton({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-pressed={on}
-      title={on ? 'Leave spotlight (Esc)' : 'Spotlight: full screen, no distractions'}
-      className="pressable t-caption inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full bg-surface-2 px-3 font-semibold"
-    >
-      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        {on ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" /> : <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />}
-      </svg>
-      {on ? 'Exit spotlight' : 'Spotlight'}
-    </button>
+    <span className="shrink-0" title={on ? 'Leave spotlight (Esc)' : 'Spotlight: full screen, no distractions'}>
+      <Switch size="sm" label="Spotlight" color="#ffd23f" checked={on} onChange={() => onToggle()} />
+    </span>
   );
 }
 
@@ -82,17 +75,18 @@ export function HapticsSwitch() {
   }, []);
   if (!show) return null;
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={() => {
-        setHapticsEnabled(!on);
-        setOnState(!on);
-        if (!on) haptic('select');
-      }}
-      className="pressable t-caption inline-flex min-h-8 shrink-0 items-center rounded-full bg-surface-2 px-3 font-semibold"
-    >
-      Haptics {on ? 'on' : 'off'}
-    </button>
+    <span className="shrink-0">
+      <Switch
+        size="sm"
+        label="Haptics"
+        color="#ffd23f"
+        checked={on}
+        onChange={(next) => {
+          setHapticsEnabled(next);
+          setOnState(next);
+          if (next) haptic('select');
+        }}
+      />
+    </span>
   );
 }

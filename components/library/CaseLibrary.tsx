@@ -1,4 +1,7 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+
+import { GlassPress, GlassSelect } from '@/components/site/Glass';
 
 import Link from 'next/link';
 import { CaseVisual } from '@/components/visual/CaseVisual';
@@ -45,7 +48,7 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
           const s = status(c.id);
           return (
             <li key={c.id} className="rise" style={{ ['--i' as string]: i }}>
-              <Link href={`/cases/${c.id}`} data-guide={buddyHint(c.id)} data-case-id={c.id} className="card card-hover group grid h-full gap-6 p-6 lg:grid-cols-[1fr_minmax(0,0.9fr)]">
+              <Link href={`/cases/${c.id}`} data-guide={buddyHint(c.id)} data-case-id={c.id} className="block h-full"><GlassCard className="group grid h-full gap-6 p-6 lg:grid-cols-[1fr_minmax(0,0.9fr)] h-full rounded-[22px]">
                 <div className="flex flex-col">
                 <div className="flex items-center justify-between gap-3">
                   <p className="t-eyebrow text-accent">{c.category === 'advisors-dilemma' ? "Bonus · Advisor's Dilemma" : c.meta.industry}</p>
@@ -67,7 +70,7 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
                 </dl>
                 </div>
                 <CaseVisual t={c.teaser} size="md" />
-              </Link>
+              </GlassCard></Link>
             </li>
           );
         })}
@@ -75,9 +78,7 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
       {shown.length === 0 && (
         <p className="t-callout mt-10 text-center text-label-2">
           No cases match those filters.{' '}
-          <button type="button" className="text-accent underline-offset-2 hover:underline" onClick={() => { setIndustry('All'); setDifficulty('All'); }}>
-            Clear filters
-          </button>
+          <GlassPress tone="neutral" size="sm" onPress={() => { setIndustry('All'); setDifficulty('All'); }}>Clear filters</GlassPress>
         </p>
       )}
     </>
@@ -85,15 +86,5 @@ export function CaseLibrary({ items }: { items: CaseSummary[] }) {
 }
 
 function Filter({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
-  const id = `filter-${label.toLowerCase()}`;
-  return (
-    <div>
-      <label htmlFor={id} className="t-footnote block font-semibold text-label-2">{label}</label>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="t-subhead mt-1 min-h-10 rounded-xl border border-separator bg-surface px-3 capitalize">
-        {options.map((o) => (
-          <option key={o} value={o}>{o.charAt(0).toUpperCase() + o.slice(1)}</option>
-        ))}
-      </select>
-    </div>
-  );
+  return <GlassSelect label={label} value={value} options={options} onChange={onChange} format={(o) => o.charAt(0).toUpperCase() + o.slice(1)} />;
 }

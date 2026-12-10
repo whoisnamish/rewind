@@ -1,3 +1,5 @@
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { GlassLink } from '@/components/site/Glass';
 import { HeroStart } from '@/components/site/HeroStart';
 import Link from 'next/link';
 import { cases, teaserOf } from '@/lib/content/cases';
@@ -44,9 +46,7 @@ export default function Home() {
 
         <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ ['--i' as string]: 3 }}>
           <HeroStart href={`/cases/${featured.id}`} />
-          <Link id="home-library" href="/cases" className="pressable t-headline inline-flex min-h-12 items-center rounded-full border border-label-3/50 bg-surface/40 px-6 backdrop-blur hover:border-label-2">
-            Browse the library
-          </Link>
+          <span id="home-library"><GlassLink size="lg" tone="neutral" href="/cases">Browse the library</GlassLink></span>
         </div>
 
         <div className="t-footnote absolute inset-x-0 bottom-6 mx-auto hidden max-w-[88rem] items-center justify-between px-6 text-label-2 md:flex">
@@ -69,12 +69,12 @@ export default function Home() {
             { n: '2', t: 'Decide', d: 'Pick a move, map who wins, set your confidence.', visual: 'decide' },
             { n: '3', t: 'Rewind', d: 'See what really happened. Reasoning and luck scored apart.', visual: 'rewind' },
           ].map((s) => (
-            <li key={s.n} className="card card-hover rise-on-scroll p-6">
+            <li key={s.n} className="rise-on-scroll"><GlassCard className="p-6 h-full rounded-[22px]">
               <StepVisual kind={s.visual} />
               <p className="t-eyebrow mt-6 text-accent">Step {s.n}</p>
               <h3 className="t-title-3 mt-1">{s.t}</h3>
               <p className="t-subhead mt-2 text-label-2">{s.d}</p>
-            </li>
+            </GlassCard></li>
           ))}
         </ol>
       </section>
@@ -85,7 +85,7 @@ export default function Home() {
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-hi" aria-hidden="true" />
           Featured case
         </h2>
-        <Link href={`/cases/${featured.id}`} className="group card card-hover rise-on-scroll mt-3 grid items-stretch gap-8 p-6 sm:p-8 md:grid-cols-[1fr_1fr]">
+        <Link href={`/cases/${featured.id}`} className="rise-on-scroll mt-3 block"><GlassCard className="group grid items-stretch gap-8 p-6 sm:p-8 md:grid-cols-[1fr_1fr] h-full rounded-[22px]">
           <div>
             <p className="t-eyebrow text-accent">{featured.meta.industry} · {featured.meta.era}</p>
             <p className="t-title-1 mt-2">{featured.meta.title}</p>
@@ -99,7 +99,7 @@ export default function Home() {
             <span className="t-headline mt-6 inline-block text-accent transition-transform group-hover:translate-x-1">Open the case →</span>
           </div>
           <CaseVisual t={teaserOf(featured)} />
-        </Link>
+        </GlassCard></Link>
       </section>
 
       {/* Why different */}

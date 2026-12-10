@@ -1,3 +1,4 @@
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IconTile, Icon, type IconName } from '@/components/visual/Icon';
@@ -79,10 +80,10 @@ export default function MethodologyPage() {
             ['0.25', 'always saying 50% on a coin flip'],
             [`±${Math.round(THRESHOLDS.calibratedWithin * 100)}`, 'points counts as well calibrated'],
           ].map(([n, l]) => (
-            <div key={l} className="card px-3 py-5">
+            <div key={l}><GlassCard className="px-3 py-5 h-full rounded-[22px]">
               <dd className="tabular figure-hi text-[2.5rem] leading-none font-bold tracking-[-0.03em]">{n}</dd>
               <dt className="t-footnote mt-2 text-label-2">{l}</dt>
-            </div>
+            </GlassCard></div>
           ))}
         </dl>
         <p>
@@ -106,13 +107,13 @@ export default function MethodologyPage() {
       <Section id="research" title="How cases are researched">
         <ul className="grid gap-3 sm:grid-cols-2">
           {RESEARCH.map(([icon, t, d]) => (
-            <li key={t} className="card flex gap-4 p-4">
+            <li key={t}><GlassCard className="flex gap-4 p-4 h-full rounded-[22px]">
               <IconTile name={icon} />
               <div>
                 <p className="t-headline text-label">{t}</p>
                 <p className="t-subhead mt-1">{d}</p>
               </div>
-            </li>
+            </GlassCard></li>
           ))}
         </ul>
         <p>
@@ -160,7 +161,7 @@ function AtAGlance() {
   ] as const;
   return (
     <aside aria-label="Scoring at a glance" className="hidden xl:block">
-      <div className="card sticky top-24 p-5">
+      <div className="sticky top-24"><GlassCard className="p-5 h-full rounded-[22px]">
         <p className="t-eyebrow text-hi-text">At a glance</p>
         <p className="t-headline mt-3">Decision quality</p>
         <ul className="mt-3 space-y-3">
@@ -184,7 +185,7 @@ function AtAGlance() {
           <div className="flex justify-between gap-3"><dt className="text-label-2">Red herring</dt><dd className="tabular font-semibold">−{EVIDENCE.redHerringPenalty} pts</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-label-2">So-what bonus</dt><dd className="tabular font-semibold">up to +{SO_WHAT.maxBonus}</dd></div>
         </dl>
-      </div>
+      </GlassCard></div>
     </aside>
   );
 }
@@ -226,7 +227,7 @@ function LookaheadDiagram() {
     </div>
   );
   return (
-    <figure className="card overflow-hidden p-5" aria-label="Diagram: evidence dated before the checkpoint is shown, evidence dated after it is hidden">
+    <figure aria-label="Diagram: evidence dated before the checkpoint is shown, evidence dated after it is hidden"><GlassCard className="overflow-hidden p-5 h-full rounded-[22px]">
       <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-4">
         <div className="grid gap-2">
           <p className="t-caption font-semibold text-benefits">Shown</p>
@@ -245,7 +246,7 @@ function LookaheadDiagram() {
         </div>
       </div>
       <figcaption className="t-footnote mt-4 text-label-2">An example. Anything published after the checkpoint stays hidden, even if it describes earlier events.</figcaption>
-    </figure>
+    </GlassCard></figure>
   );
 }
 
@@ -284,10 +285,10 @@ function BiasGrid() {
       <div>
         <ul className="grid grid-cols-2 gap-3">
           {cells.map(([t, d, tone]) => (
-            <li key={t} className="card p-4">
+            <li key={t}><GlassCard className="p-4 h-full rounded-[22px]">
               <p className={`t-headline ${tone}`}>{t}</p>
               <p className="t-footnote mt-1 text-label-2">{d}</p>
-            </li>
+            </GlassCard></li>
           ))}
         </ul>
         <p className="t-caption mt-2 text-center font-semibold tracking-wide text-label-3 uppercase">Decision quality →</p>

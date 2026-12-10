@@ -1,4 +1,7 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+
+import { GlassLink, GlassPress } from '@/components/site/Glass';
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -92,7 +95,7 @@ export function Debrief({
             accent
           />
           <ScoreTile label="Outcome match" value={score.outcomeMatch} note="Did your calls turn out right in hindsight? Partly luck." />
-          <div className="card p-5">
+          <div><GlassCard className="p-5 h-full rounded-[22px]">
             <p className="t-footnote font-semibold text-label-2">Calibration</p>
             <p className="tabular mt-1 text-[2.5rem] leading-none font-semibold tracking-[-0.03em]">{score.brier.toFixed(2)}</p>
             <p className="t-footnote mt-1 text-label-2">Brier score · 0 is perfect, 0.25 is a coin flip</p>
@@ -100,7 +103,7 @@ export function Debrief({
               You averaged <strong>{Math.round(cal.meanConfidence * 100)}%</strong> confidence; your calls scored <strong>{Math.round(cal.meanResult * 100)}%</strong> in hindsight.{' '}
               {cal.label === 'well calibrated' ? 'That’s well calibrated.' : `That’s ${cal.label} by ${Math.abs(Math.round(cal.gap * 100))} points.`}
             </p>
-          </div>
+          </GlassCard></div>
         </div>
       </section>
 
@@ -137,7 +140,7 @@ export function Debrief({
             const missedKey = d.keyEvidence.filter((k) => !a.evidenceIds.includes(k));
             const check = progress.soWhatChecks[d.id] ?? EMPTY_CHECK;
             return (
-              <article key={d.id} className="card overflow-hidden" aria-labelledby={`dq-${d.id}`}>
+              <article key={d.id} aria-labelledby={`dq-${d.id}`}><GlassCard className="overflow-hidden h-full rounded-[22px]">
                 <header className="border-b border-separator p-5">
                   <p className="t-eyebrow text-label-2">Decision {i + 1}</p>
                   <h3 id={`dq-${d.id}`} className="t-title-3 mt-1">{d.question}</h3>
@@ -177,7 +180,7 @@ export function Debrief({
                     </fieldset>
                   </div>
                 </div>
-              </article>
+              </GlassCard></article>
             );
           })}
         </div>
@@ -188,7 +191,7 @@ export function Debrief({
         <p className="t-subhead mt-1 text-label-2">What a sharp strategist could have spotted at the time.</p>
         <ul className="mt-5 space-y-3">
           {c.rewind.missedSignals.map((m, i) => (
-            <li key={i} className="card t-callout p-4">{m.text}</li>
+            <li key={i}><GlassCard className="t-callout p-4 h-full rounded-[22px]">{m.text}</GlassCard></li>
           ))}
         </ul>
       </section>
@@ -211,25 +214,10 @@ export function Debrief({
       </section>
 
       <div className="mt-10 flex flex-wrap gap-3">
-        <button type="button" onClick={share} className="pressable t-subhead min-h-11 rounded-full btn-primary px-5 font-semibold">
-          {copied ? 'Link copied' : 'Share result'}
-        </button>
-        <a
-          className="pressable t-subhead inline-flex min-h-11 items-center rounded-full bg-surface-2 px-5 font-semibold"
-          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Share on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        {nextCase && (
-          <Link href={`/cases/${nextCase.id}`} className="pressable t-subhead inline-flex min-h-11 items-center rounded-full bg-surface-2 px-5 font-semibold">
-            Next case: {nextCase.title}
-          </Link>
-        )}
-        <button type="button" onClick={onReplay} className="pressable t-subhead min-h-11 rounded-full px-5 font-semibold text-accent">
-          Replay this case
-        </button>
+        <GlassPress onPress={share}>{copied ? 'Link copied' : 'Share result'}</GlassPress>
+        <GlassLink tone="blue" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}>Share on LinkedIn</GlassLink>
+        {nextCase && <GlassLink tone="neutral" href={`/cases/${nextCase.id}`}>Next case: {nextCase.title}</GlassLink>}
+        <GlassPress tone="neutral" onPress={onReplay}>Replay this case</GlassPress>
       </div>
       <p className="t-footnote mt-3 text-label-2" role="status" aria-live="polite">{copied ? 'Share link copied to your clipboard.' : ''}</p>
 
@@ -260,14 +248,14 @@ export function Debrief({
 
 function ScoreTile({ label, value, note, accent }: { label: string; value: number; note: string; accent?: boolean }) {
   return (
-    <div className="card p-5">
+    <div><GlassCard className="p-5 h-full rounded-[22px]">
       <p className="t-footnote font-semibold text-label-2">{label}</p>
       <p className={`tabular mt-1 text-[2.5rem] leading-none font-semibold tracking-[-0.03em] ${accent ? 'text-accent' : ''}`}>
         {value}
         <span className="t-subhead font-normal text-label-2">/100</span>
       </p>
       <p className="t-footnote mt-2 text-label-2">{note}</p>
-    </div>
+    </GlassCard></div>
   );
 }
 

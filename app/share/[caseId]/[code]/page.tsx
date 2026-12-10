@@ -1,5 +1,6 @@
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { GlassLink } from '@/components/site/Glass';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { cases, getCase } from '@/lib/content/cases';
@@ -60,26 +61,26 @@ async function Shared({ params }: { params: Promise<{ caseId: string; code: stri
         <QuadrantChart quality={r.quality} outcome={r.outcome} />
       </div>
 
-      <div className="card mt-12 p-6 sm:p-8">
+      <div className="mt-12"><GlassCard className="p-6 sm:p-8 h-full rounded-[22px]">
         <p className="t-title-3">Think you&apos;d read it better?</p>
         <p className="t-callout mt-2 text-label-2">You&apos;ll see only what was public at the time. About {c.meta.estimatedMinutes} minutes.</p>
-        <Link href={`/cases/${c.id}`} className="pressable t-headline mt-5 inline-flex min-h-12 items-center rounded-full btn-primary px-6">
-          Play this case
-        </Link>
-      </div>
+        <div className="mt-5">
+          <GlassLink size="lg" href={`/cases/${c.id}`}>Play this case</GlassLink>
+        </div>
+      </GlassCard></div>
     </div>
   );
 }
 
 function Tile({ label, value, suffix, note }: { label: string; value: number | string; suffix?: string; note?: string }) {
   return (
-    <div className="card p-5">
+    <div><GlassCard className="p-5 h-full rounded-[22px]">
       <dt className="t-footnote font-semibold text-label-2">{label}</dt>
       <dd className="mt-1">
         <span className="tabular text-[2.25rem] leading-none font-semibold tracking-[-0.02em]">{value}</span>
         {suffix && <span className="t-footnote text-label-2">{suffix}</span>}
         {note && <span className="t-caption mt-1 block text-label-2">{note}</span>}
       </dd>
-    </div>
+    </GlassCard></div>
   );
 }

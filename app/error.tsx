@@ -1,6 +1,6 @@
 'use client'; // Error boundaries must be Client Components
 
-import Link from 'next/link';
+import { GlassLink, GlassPress } from '@/components/site/Glass';
 import { useEffect } from 'react';
 
 export default function Error({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
@@ -16,8 +16,8 @@ export default function Error({ error, retry }: { error: Error & { digest?: stri
         An unexpected error stopped this page. Your saved progress is kept in your browser, so trying again usually picks up where you left off.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <button type="button" onClick={() => retry()} className="pressable t-headline inline-flex min-h-12 items-center rounded-full btn-primary px-6">Try again</button>
-        <Link href="/cases" className="pressable t-headline inline-flex min-h-12 items-center rounded-full bg-surface-2 px-6">Back to the library</Link>
+        <GlassPress size="lg" onPress={() => retry()}>Try again</GlassPress>
+        <GlassLink size="lg" tone="neutral" href="/cases">Back to the library</GlassLink>
       </div>
       {error.digest && <p className="t-caption mt-6 text-label-3">Error reference: {error.digest}</p>}
     </div>

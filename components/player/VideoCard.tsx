@@ -1,4 +1,5 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 import { useEffect, useState } from 'react';
 import type { z } from 'zod';
@@ -29,7 +30,7 @@ export function VideoCard({ v, requireSeconds, onWatched }: { v: z.infer<typeof 
     return () => window.clearInterval(id);
   }, [playing, requireSeconds, onWatched]);
   return (
-    <figure className="card overflow-hidden">
+    <figure><GlassCard className="overflow-hidden h-full rounded-[22px]">
       <div className="relative aspect-video bg-surface-2">
         {playing ? (
           <iframe
@@ -61,6 +62,6 @@ export function VideoCard({ v, requireSeconds, onWatched }: { v: z.infer<typeof 
         </p>
         <p className="t-subhead mt-2 text-label-2">{v.why}</p>
       </figcaption>
-    </figure>
+    </GlassCard></figure>
   );
 }

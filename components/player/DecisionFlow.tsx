@@ -1,5 +1,8 @@
 'use client';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
+import { GlassButtonGroup, GlassButtonGroupItem } from '@/components/liquid-glass/glass-button-group';
+import { GlassPress } from '@/components/site/Glass';
 import { useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Case, Decision, Tag } from '@/lib/schema/case';
@@ -108,44 +111,37 @@ export function DecisionFlow({
       };
 
   return (
-    <section aria-labelledby={headingId} className="@container card overflow-hidden">
+    <section aria-labelledby={headingId}><GlassCard className="@container overflow-hidden h-full rounded-[22px]">
       <header className="relative border-b border-separator px-4 pt-5 pb-4 sm:px-6">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,var(--glow-a),var(--glow-b)_60%,transparent)]" aria-hidden="true" />
         <div className="relative">
           <p className="t-eyebrow text-accent">Decision point</p>
           <p className="t-title-3 mt-1">{decision.question}</p>
 
-          <ol className="mt-4 flex gap-1 rounded-2xl bg-surface-2/80 p-1" aria-label="Decision steps">
+          <GlassButtonGroup aria-label="Decision steps" size="lg" material="tinted" className="mt-4 w-full bg-[#2c2c2e] [&>*]:flex-1">
             {STEPS.map((s, i) => {
               const active = i === step;
               const ok = done[i] && !active;
               return (
-                <motion.li key={s.short} layout transition={SPRING} className={`relative min-w-0 ${active ? 'flex-[2.6]' : 'flex-1'} @[30rem]:flex-1`}>
-                  {active && (
-                    <motion.span layoutId={`${headingId}-pill`} transition={SPRING} className="absolute inset-0 rounded-xl bg-surface shadow-sm" aria-hidden="true" />
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => goto(i)}
-                    disabled={!reachable(i)}
-                    aria-current={active ? 'step' : undefined}
-                    className="pressable relative flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl px-1 disabled:cursor-not-allowed disabled:opacity-45"
+                <GlassButtonGroupItem
+                  key={s.short}
+                  onClick={() => goto(i)}
+                  disabled={!reachable(i)}
+                  aria-current={active ? 'step' : undefined}
+                  className={`gap-1.5 disabled:cursor-not-allowed disabled:opacity-45 ${active ? 'font-semibold text-label' : 'text-label-2'}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[0.6875rem] font-bold ${active ? 'bg-[#ffd23f] text-[#0a2a66]' : ok ? 'bg-accent text-bg' : 'bg-separator text-label-2'}`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[0.6875rem] font-bold transition-colors ${
-                        active ? 'btn-primary' : ok ? 'bg-benefits text-bg' : 'bg-separator text-label-2'
-                      }`}
-                    >
-                      {ok ? '✓' : i + 1}
-                    </span>
-                    <span className={`t-caption truncate ${active ? 'font-semibold text-label' : 'hidden text-label-2 @[30rem]:inline'}`}>{s.short}</span>
-                    <span className="sr-only">{ok ? ', done' : ''}</span>
-                  </button>
-                </motion.li>
+                    {ok ? '✓' : i + 1}
+                  </span>
+                  <span className={`t-caption truncate ${active ? '' : 'hidden @[30rem]:inline'}`}>{s.short}</span>
+                  <span className="sr-only">{ok ? ', done' : ''}</span>
+                </GlassButtonGroupItem>
               );
             })}
-          </ol>
+          </GlassButtonGroup>
         </div>
       </header>
 
@@ -190,14 +186,9 @@ export function DecisionFlow({
       </div>
 
       <footer className="flex items-center justify-between gap-3 border-t border-separator px-4 py-3 sm:px-6">
-        <button
-          type="button"
-          onClick={() => goto(Math.max(0, step - 1))}
-          disabled={step === 0}
-          className="pressable t-subhead min-h-11 rounded-full px-3 font-semibold text-accent disabled:invisible"
-        >
-          ← Back
-        </button>
+        <span className={step === 0 ? 'invisible' : ''}>
+          <GlassPress tone="neutral" size="sm" disabled={step === 0} onPress={() => goto(Math.max(0, step - 1))}>← Back</GlassPress>
+        </span>
         <div className="flex items-center gap-3">
           <AnimatePresence initial={false}>
             {!done[step] && blocker && (
@@ -214,40 +205,19 @@ export function DecisionFlow({
             )}
           </AnimatePresence>
           {step < 3 ? (
-            <button
-              type="button"
-              onClick={() => goto(step + 1)}
-              disabled={!done[step]}
-              className="btn-primary pressable t-subhead min-h-11 rounded-full px-5 font-semibold"
-            >
-              Next: {STEPS[step + 1].short} →
-            </button>
+            <GlassPress disabled={!done[step]} onPress={() => goto(step + 1)}>Next: {STEPS[step + 1].short}</GlassPress>
           ) : confirming ? (
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setConfirming(false)} className="pressable t-subhead min-h-11 rounded-full px-4 font-semibold text-label-2">
-                Cancel
-              </button>
-              <motion.button
-                type="button"
-                onClick={lock}
-                autoFocus
-                initial={reduce ? false : { scale: 0.92, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={SPRING}
-                className="btn-primary pressable t-subhead min-h-11 rounded-full px-5 font-semibold"
-              >
-                Yes, lock it in
-              </motion.button>
+              <GlassPress tone="neutral" onPress={() => setConfirming(false)}>Cancel</GlassPress>
+              <GlassPress tone="blue" autoFocus onPress={lock}>Yes, lock it in</GlassPress>
             </div>
           ) : (
-            <button type="button" onClick={() => setConfirming(true)} disabled={!canLock} className="btn-primary pressable t-subhead min-h-11 rounded-full px-5 font-semibold">
-              Lock decision
-            </button>
+            <GlassPress disabled={!canLock} onPress={() => setConfirming(true)}>Lock decision</GlassPress>
           )}
         </div>
       </footer>
       {!done[step] && blocker && <p className="t-footnote -mt-2 px-4 pb-3 text-right text-label-2 sm:hidden">{blocker}</p>}
-    </section>
+    </GlassCard></section>
   );
 }
 

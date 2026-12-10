@@ -8,6 +8,7 @@ import { scoreCase } from '@/lib/scoring/score';
 import { formatDate } from '@/lib/player/visibility';
 import { QUADRANT_COPY } from '@/components/charts/QuadrantChart';
 import { BigLine, Words, slideMs, type Tone } from '@/components/site/Cinematic';
+import { GlassPress } from '@/components/site/Glass';
 import { MARK_PATHS, MARK_TRANSFORM } from '@/lib/brand';
 
 /**
@@ -197,14 +198,7 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
                 animate={{ opacity: reportDone ? 1 : 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <button
-                  type="button"
-                  onClick={onDone}
-                  tabIndex={reportDone ? 0 : -1}
-                  className="min-h-12 rounded-full bg-white px-7 text-[1.0625rem] font-semibold text-black transition-transform active:scale-[0.97]"
-                >
-                  Rewind the tape
-                </button>
+                {reportDone && <GlassPress size="lg" autoFocus onPress={onDone}>Rewind the tape</GlassPress>}
               </motion.div>
             </div>
           </motion.section>
