@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored liquid-glass components, kept verbatim as the registry asks.
+    "components/liquid-glass/**",
   ]),
 ]);
 
