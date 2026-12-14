@@ -594,3 +594,8 @@ html[data-intro='play'] body {
   scrollbar-width: none;
 }
 html[data-intro='play']::-webkit-scrollbar { display: none; }
+
+/* Inline text links: a taller hit area (24px, WCAG 2.2) without moving the text. */
+@layer base {
+  :where(p, dd) a { padding-block: 0.2em; }
+}

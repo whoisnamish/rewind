@@ -107,3 +107,11 @@ describe('schema rejects incomplete cases', () => {
     expect(Case.safeParse(raw).success).toBe(false);
   });
 });
+
+describe('case id list', () => {
+  it('matches the registry', async () => {
+    const { CASE_IDS } = await import('@/lib/content/ids');
+    const { cases } = await import('@/lib/content/cases');
+    expect([...CASE_IDS].sort()).toEqual(cases.map((c) => c.id).sort());
+  });
+});
