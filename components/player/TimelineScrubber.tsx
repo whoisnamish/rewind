@@ -57,7 +57,15 @@ export function TimelineScrubber({
                     />
                   </span>
                   <span className={`t-caption tabular whitespace-nowrap ${current ? 'font-semibold text-label' : locked ? 'text-label-3' : 'text-label-2 group-hover:text-label'}`}>
-                    {formatDate(cp.date, 'month').replace(/^(\w{3})\w*/, '$1')}
+                    {current ? (
+                      formatDate(cp.date, 'month').replace(/^(\w{3})\w*/, '$1')
+                    ) : (
+                      <>
+                        {/* On a narrow phone the other stops show just the year, so labels don't collide. */}
+                        <span className="hidden min-[400px]:inline">{formatDate(cp.date, 'month').replace(/^(\w{3})\w*/, '$1')}</span>
+                        <span className="min-[400px]:hidden">’{cp.date.slice(2, 4)}</span>
+                      </>
+                    )}
                   </span>
                 </button>
               </li>

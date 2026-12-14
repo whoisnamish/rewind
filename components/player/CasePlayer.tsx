@@ -200,12 +200,16 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
             <Link href="/" aria-label="Rewind home" className="pressable shrink-0 self-center rounded-lg">
               <Lockup />
             </Link>
-            <span className="text-separator" aria-hidden="true">|</span>
-            <span className="truncate"><span className="font-semibold text-label">{c.meta.title}</span> · {c.meta.company}</span>
+            <span className="hidden text-separator sm:inline" aria-hidden="true">|</span>
+            <span className="hidden truncate sm:inline"><span className="font-semibold text-label">{c.meta.title}</span> · {c.meta.company}</span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <p className="t-footnote tabular text-label-2">
-              Checkpoint {p.reached + 1} of {c.checkpoints.length}
+            <p className="t-footnote tabular whitespace-nowrap text-label-2" aria-label={`Checkpoint ${p.reached + 1} of ${c.checkpoints.length}`}>
+              <span className="hidden sm:inline">Checkpoint </span>
+              {p.reached + 1}
+              <span className="sm:hidden">/</span>
+              <span className="hidden sm:inline"> of </span>
+              {c.checkpoints.length}
             </p>
             <HapticsSwitch />
             <SpotlightButton on={spotlight.on} onToggle={spotlight.toggle} />
@@ -273,14 +277,14 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
       {/* Floating action bar */}
       <div className="chrome fixed inset-x-0 bottom-0 z-30 border-t border-separator" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <p className="t-footnote text-label-2" aria-live="polite">
+          <p className="t-footnote min-w-0 text-pretty text-label-2" aria-live="polite">
             {viewing < p.reached
               ? 'You are looking back. Your decisions here are locked.'
               : pendingDecision
                 ? deciding ? 'Lock in your decision to move forward in time.' : 'Read the facts, then decide.'
                 : isLast
                   ? 'All decisions are locked. Time to see what really happened.'
-                  : `Next: ${formatDate(c.checkpoints[p.reached + 1].date, 'month')}`}
+                  : `Next: ${formatDate(c.checkpoints[p.reached + 1].date, 'month').replace(/^(\w{3})\w*/, '$1')}`}
           </p>
           {viewing < p.reached ? (
             <GlassPress id="back-btn" tone="neutral" className="shrink-0" onPress={() => setViewing(p.reached)}>Back to now</GlassPress>

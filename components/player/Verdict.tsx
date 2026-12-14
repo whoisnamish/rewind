@@ -170,6 +170,19 @@ export function Verdict({ c, answers, onDone }: { c: Case; answers: DecisionAnsw
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Your verdict" className="verdict fixed inset-0 z-[60] overflow-hidden bg-black">
+      {!reportDone && (
+        <button
+          type="button"
+          onClick={() => {
+            setPage(INTRO.length);
+            setReportDone(true);
+          }}
+          className="t-footnote absolute top-4 right-4 z-10 min-h-11 rounded-full px-4 font-semibold text-white/60 hover:text-white focus-visible:outline-2 focus-visible:outline-[#ffd23f]"
+          style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
+        >
+          Skip
+        </button>
+      )}
       <AnimatePresence mode="wait">
         {page < 0 ? (
           <Spinner key="spin" ms={spinMs} onDone={endSpin} />
