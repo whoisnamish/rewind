@@ -5,7 +5,7 @@ import { GlassPress } from '@/components/site/Glass';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { clearProgress, load, resetAll, storageAvailable, subscribe, type StoreData } from '@/lib/storage/store';
+import { clearProgress, exportData, importData, load, resetAll, storageAvailable, subscribe, type StoreData } from '@/lib/storage/store';
 import { calibrationSummary, quadrant } from '@/lib/scoring/score';
 import { QUADRANT_COPY } from '@/components/charts/QuadrantChart';
 import { CalibrationChart, SpoilerChart, TrendChart, type CalibrationBucket } from '@/components/charts/RecordCharts';
@@ -47,6 +47,7 @@ export function RecordView({ titles }: { titles: Record<string, string> }) {
         <Link href={inProgress[0] ? `/cases/${inProgress[0].caseId}` : '/cases'} className="pressable t-headline mt-6 inline-flex min-h-12 items-center rounded-full btn-primary px-6">
           {inProgress[0] ? `Resume ${titles[inProgress[0].caseId] ?? 'your case'}` : 'Pick a case'}
         </Link>
+        {inProgress.length === 0 && <div className="mt-6 flex justify-center"><BackupControls /></div>}
       </GlassCard></div>
       </>
     );
@@ -167,6 +168,33 @@ function StorageNote() {
 }
 
 /** Restart one case in progress, or wipe the whole record. Sits at the top so it is easy to find. */
+/** Keep a copy of the record as a file, and bring it back on another browser or after a wipe. */
+function BackupControls() {
+  const [note, setNote] = useState('');
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([exportData()], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `rewind-record-${new Date().toISOString().slice(0, 10)}.json` });
+    a.click();
+    URL.revokeObjectURL(url);
+    setNote('Saved a copy to your downloads.');
+  };
+  const restore = async (file: File | undefined) => {
+    if (!file) return;
+    setNote(file.size < 2_000_000 && importData(await file.text()) ? 'Record restored.' : "That file isn't a Rewind record.");
+  };
+  return (
+    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
+      <span className="t-subhead text-label-2">Your record lives only in this browser.</span>
+      <button type="button" onClick={download} className="t-subhead min-h-6 font-semibold text-accent underline-offset-2 hover:underline">Download a copy</button>
+      <label className="t-subhead min-h-6 cursor-pointer font-semibold text-accent underline-offset-2 hover:underline focus-within:underline">
+        Restore from file
+        <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ''; }} />
+      </label>
+      <span className="t-footnote text-label-2" role="status" aria-live="polite">{note}</span>
+    </div>
+  );
+}
+
 function RecordControls({
   inProgress,
   hasData,
@@ -192,6 +220,7 @@ function RecordControls({
           ))}
         </div>
       )}
+      {inProgress.length === 0 && <BackupControls />}
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:ml-auto lg:justify-end">
         {confirming ? (
           <>

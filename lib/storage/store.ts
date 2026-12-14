@@ -172,6 +172,23 @@ export function bestQuality(caseId: string): number | undefined {
   return scores.length ? Math.max(...scores) : undefined;
 }
 
+/** Everything saved, as a file's text, so a player can keep a copy outside the browser. */
+export function exportData(): string {
+  return JSON.stringify(load(), null, 2);
+}
+
+/** Load a file made by exportData. Returns false (and changes nothing) if it isn't one. */
+export function importData(text: string): boolean {
+  try {
+    const parsed = JSON.parse(text);
+    if (!isStoreData(parsed)) return false;
+    save(sanitize(parsed));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function resetAll(): void {
   memory = empty();
   if (typeof window !== 'undefined' && storageAvailable()) {

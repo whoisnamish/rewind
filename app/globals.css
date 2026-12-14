@@ -25,7 +25,7 @@
   --loses-soft: rgb(245 183 0 / 0.14);
   /* Chart series (validated with the dataviz palette checker: CVD and contrast pass in both modes). */
   --series-1: #0a5bd3;
-  --series-2: #eb6834;
+  --series-2: #c99a00;
   --neutral: #5f5f66;
   --warn: #8a5a00;
   --warn-soft: rgb(176 112 0 / 0.12);
@@ -67,7 +67,7 @@
     --loses: #ffd23f;
     --loses-soft: rgb(255 210 63 / 0.14);
     --series-1: #3987e5;
-    --series-2: #d95926;
+    --series-2: #ffd23f;
     --neutral: #a1a1a8;
     --warn: #ffc56b;
     --warn-soft: rgb(255 197 107 / 0.14);
