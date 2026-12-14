@@ -1,6 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
 import { GlassButtonGroup, GlassButtonGroupItem } from '@/components/liquid-glass/glass-button-group';
@@ -39,6 +40,7 @@ export function GlassPress({
   disabled,
   autoFocus,
   icon,
+  hidden,
 }: {
   children: ReactNode;
   onPress: () => unknown;
@@ -49,9 +51,13 @@ export function GlassPress({
   disabled?: boolean;
   autoFocus?: boolean;
   icon?: ReactNode;
+  /** Visual only: a link laid over it takes focus and clicks (see GlassLink). */
+  hidden?: boolean;
 }) {
   return (
     <GlassActionButton
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
       id={id}
       size={size}
       material={tone === 'neutral' ? 'clear' : 'tinted'}
@@ -60,7 +66,7 @@ export function GlassPress({
       autoFocus={autoFocus}
       icon={icon}
       resetAfter={700}
-      onAction={() => new Promise((r) => setTimeout(r, 320)).then(onPress)}
+      onAction={() => new Promise((r) => setTimeout(r, 180)).then(onPress)}
     >
       {children}
     </GlassActionButton>
@@ -130,12 +136,45 @@ export function GlassSelect({
   );
 }
 
+/**
+ * A real link laid over a glass button. Keyboard focus, screen readers, prefetch, middle-click,
+ * Cmd/Ctrl-click and "open in new tab" all see an ordinary <a>. A plain click is handed to the
+ * button underneath so the melt still plays before the page turns.
+ */
+export function LinkOverlay({ href, label, children }: { href: string; label: ReactNode; children: ReactNode }) {
+  const wrap = useRef<HTMLSpanElement>(null);
+  const external = /^https?:/.test(href);
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    wrap.current?.querySelector('button')?.click();
+  };
+  const cls = 'absolute inset-0 z-10 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd23f]';
+  const inner = <span className="sr-only">{label}</span>;
+  return (
+    <span ref={wrap} className="relative inline-flex">
+      {children}
+      {external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onClick}>
+          {inner}
+        </a>
+      ) : (
+        <Link href={href} className={cls} onClick={onClick}>
+          {inner}
+        </Link>
+      )}
+    </span>
+  );
+}
+
 /** A glass action that goes to a page. */
 export function GlassLink({ href, children, tone = 'primary', size = 'md', className = '' }: { href: string; children: ReactNode; tone?: GlassTone; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   const router = useRouter();
   return (
-    <GlassPress tone={tone} size={size} className={className} onPress={() => (/^https?:/.test(href) ? window.open(href, '_blank', 'noopener,noreferrer') : router.push(href))}>
-      {children}
-    </GlassPress>
+    <LinkOverlay href={href} label={children}>
+      <GlassPress hidden tone={tone} size={size} className={className} onPress={() => (/^https?:/.test(href) ? window.open(href, '_blank', 'noopener,noreferrer') : router.push(href))}>
+        {children}
+      </GlassPress>
+    </LinkOverlay>
   );
 }
