@@ -71,7 +71,36 @@ export function storageAvailable(): boolean {
 }
 
 function isStoreData(x: unknown): x is StoreData {
-  return !!x && typeof x === 'object' && (x as StoreData).version === 1 && typeof (x as StoreData).progress === 'object' && Array.isArray((x as StoreData).results);
+  return !!x && typeof x === 'object' && (x as StoreData).version === 1 && !!(x as StoreData).progress && typeof (x as StoreData).progress === 'object' && Array.isArray((x as StoreData).results);
+}
+
+const obj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+const isAnswer = (a: unknown): a is DecisionAnswer =>
+  obj(a) && typeof a.decisionId === 'string' && typeof a.optionId === 'string' && Array.isArray(a.evidenceIds) && obj(a.tags) && typeof a.confidence === 'number' && typeof a.soWhat === 'string';
+
+/**
+ * Saved data is user-editable and can be half-written by an old version, so every entry is
+ * checked before the app trusts it. Broken entries are dropped instead of crashing a page.
+ */
+function sanitize(data: StoreData): StoreData {
+  const progress: Record<string, CaseProgress> = {};
+  for (const [id, p] of Object.entries(data.progress)) {
+    if (!obj(p) || p.caseId !== id || !Number.isInteger(p.reached) || (p.reached as number) < 0 || !Array.isArray(p.answers)) continue;
+    if (!['yes', 'roughly', 'no'].includes(p.spoiler as string)) continue;
+    progress[id] = {
+      ...(p as unknown as CaseProgress),
+      answers: p.answers.filter(isAnswer),
+      finished: p.finished === true,
+      soWhatChecks: obj(p.soWhatChecks) ? (p.soWhatChecks as CaseProgress['soWhatChecks']) : {},
+      startedAt: typeof p.startedAt === 'string' ? p.startedAt : new Date(0).toISOString(),
+    };
+  }
+  const results = data.results.filter(
+    (r): r is CompletedResult =>
+      obj(r) && typeof r.caseId === 'string' && typeof r.attemptId === 'string' && typeof r.completedAt === 'string' &&
+      [r.decisionQuality, r.outcomeMatch, r.brier].every((n) => typeof n === 'number' && Number.isFinite(n)) && Array.isArray(r.calls),
+  );
+  return { version: 1, progress, results };
 }
 
 export function load(): StoreData {
@@ -80,7 +109,7 @@ export function load(): StoreData {
     const raw = window.localStorage.getItem(KEY);
     if (!raw) return empty();
     const parsed = JSON.parse(raw);
-    return isStoreData(parsed) ? parsed : empty();
+    return isStoreData(parsed) ? sanitize(parsed) : empty();
   } catch {
     return memory;
   }

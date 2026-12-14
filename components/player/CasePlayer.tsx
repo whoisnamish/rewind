@@ -53,7 +53,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
 
   // Resume saved progress after mount (localStorage only exists in the browser).
   useEffect(() => {
-    const saved = getProgress(c.id);
+    const saved = fitToCase(c, getProgress(c.id));
     /* eslint-disable react-hooks/set-state-in-effect -- one-time hydration from browser storage */
     setCanSave(storageAvailable());
     if (saved) {
@@ -63,7 +63,7 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     }
     setLoaded(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [c.id]);
+  }, [c]);
 
   const update = (next: CaseProgress) => {
     setP(next);
@@ -410,4 +410,18 @@ function PlayerSkeleton() {
       <div className="mt-8 h-40 rounded-2xl bg-surface-2" />
     </div>
   );
+}
+
+/**
+ * Saved progress must still fit this case: a checkpoint index in range, and answers that name
+ * decisions and options the case has. Anything else (an edited save, a case that changed since)
+ * is trimmed so the player resumes instead of crashing.
+ */
+function fitToCase(c: Case, saved: CaseProgress | undefined): CaseProgress | undefined {
+  if (!saved) return undefined;
+  const answers = saved.answers.filter((a) => c.decisions.some((d) => d.id === a.decisionId && d.options.some((o) => o.id === a.optionId)));
+  const reached = Math.min(saved.reached, c.checkpoints.length - 1);
+  const allLocked = c.decisions.every((d) => answers.some((a) => a.decisionId === d.id));
+  const draft = saved.draft && c.decisions.some((d) => d.id === saved.draft?.decisionId) ? saved.draft : undefined;
+  return { ...saved, answers, reached, draft, finished: saved.finished && allLocked };
 }

@@ -139,7 +139,7 @@ function DecisionBeat({ c, decisionId, answer }: { c: Case; decisionId: string; 
       <div className="grid sm:grid-cols-2">
         <div className="border-b border-separator p-4 sm:border-r sm:border-b-0">
           <p className="t-caption text-label-2">You chose</p>
-          <p className="t-headline mt-0.5">{mine?.label ?? '—'}</p>
+          <p className="t-headline mt-0.5">{mine?.label ?? 'No answer'}</p>
         </div>
         <div className={`p-4 ${same ? 'bg-benefits-soft' : 'bg-accent-soft'}`}>
           <p className="t-caption text-label-2">They chose{same ? ' (same call)' : ''}</p>
