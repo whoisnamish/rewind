@@ -130,6 +130,13 @@ const listeners = new Set<() => void>();
 function emit() {
   for (const l of listeners) l();
 }
+// Another tab saved: tell this tab's views so they show the same progress.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY || e.key === null) emit();
+  });
+}
+
 export function subscribe(fn: () => void): () => void {
   listeners.add(fn);
   return () => listeners.delete(fn);

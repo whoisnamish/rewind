@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Case } from '@/lib/schema/case';
 import { evidenceUpTo, cap, formatDate, stakeholdersAt } from '@/lib/player/visibility';
-import { clearProgress, getProgress, saveProgress, storageAvailable, type CaseProgress, type SpoilerAnswer } from '@/lib/storage/store';
+import { clearProgress, getProgress, saveProgress, storageAvailable, subscribe, type CaseProgress, type SpoilerAnswer } from '@/lib/storage/store';
 import type { DecisionAnswer } from '@/lib/scoring/types';
 import { Lockup } from '@/components/site/Logo';
 import { TimelineScrubber } from './TimelineScrubber';
@@ -64,6 +64,20 @@ export function CasePlayer({ c, nextCase }: { c: Case; nextCase?: { id: string; 
     setLoaded(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [c]);
+
+  // The same case open in another tab moved ahead: follow it rather than overwrite it later.
+  useEffect(
+    () =>
+      subscribe(() => {
+        const other = fitToCase(c, getProgress(c.id));
+        setP((mine) => {
+          if (!mine || !other || other.startedAt !== mine.startedAt) return mine;
+          const ahead = other.reached > mine.reached || other.answers.length > mine.answers.length || (other.finished && !mine.finished);
+          return ahead ? { ...other, draft: mine.draft } : mine;
+        });
+      }),
+    [c],
+  );
 
   const update = (next: CaseProgress) => {
     setP(next);
