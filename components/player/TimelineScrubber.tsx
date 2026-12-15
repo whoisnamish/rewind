@@ -63,7 +63,7 @@ export function TimelineScrubber({
                       <>
                         {/* On a narrow phone the other stops show just the year, so labels don't collide. */}
                         <span className="hidden min-[400px]:inline">{formatDate(cp.date, 'month').replace(/^(\w{3})\w*/, '$1')}</span>
-                        <span className="min-[400px]:hidden">’{cp.date.slice(2, 4)}</span>
+                        <span className="min-[400px]:hidden">{i > 0 && c.checkpoints[i - 1].date.slice(0, 4) === cp.date.slice(0, 4) ? formatDate(cp.date, 'month').slice(0, 3) : `’${cp.date.slice(2, 4)}`}</span>
                       </>
                     )}
                   </span>
